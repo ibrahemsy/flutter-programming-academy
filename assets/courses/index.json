@@ -1,6 +1,11 @@
 {
   "courses": [
     "dart.json",
-    "python.json"
+    "python.json",
+    "javascript.json",
+    "java.json",
+    "sql.json",
+    "ai.json",
+    "icdl.json"
   ]
 }
