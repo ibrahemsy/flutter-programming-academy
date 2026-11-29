@@ -39,11 +39,7 @@ class LevelBadge extends StatelessWidget {
   final String text;
   final Color color;
 
-  const LevelBadge({
-    super.key,
-    required this.text,
-    required this.color,
-  });
+  const LevelBadge({super.key, required this.text, required this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -57,58 +53,11 @@ class LevelBadge extends StatelessWidget {
       child: Text(
         text,
         style: GoogleFonts.cairo(
-          color: color,
+          fontSize: 12,
           fontWeight: FontWeight.bold,
-          fontSize: 13,
+          color: color,
         ),
       ),
-    );
-  }
-}
-
-class ProgressIndicatorWidget extends StatelessWidget {
-  final double progress;
-  final Color color;
-
-  const ProgressIndicatorWidget({
-    super.key,
-    required this.progress,
-    required this.color,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              'التقدم',
-              style: GoogleFonts.cairo(fontSize: 13, color: Colors.grey[600]),
-            ),
-            Text(
-              '${(progress * 100).toInt()}%',
-              style: GoogleFonts.cairo(
-                fontSize: 13,
-                fontWeight: FontWeight.bold,
-                color: color,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 6),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: LinearProgressIndicator(
-            value: progress,
-            backgroundColor: Colors.grey[200],
-            valueColor: AlwaysStoppedAnimation(color),
-            minHeight: 8,
-          ),
-        ),
-      ],
     );
   }
 }
@@ -122,18 +71,18 @@ class CodeBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.symmetric(vertical: 12),
+      margin: const EdgeInsets.symmetric(vertical: 8),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: const Color(0xFF1E1E2E),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white10),
       ),
       child: SelectableText(
         code,
-        style: GoogleFonts.jetBrainsMono(
-          color: const Color(0xFFA6E3A1),
+        style: const TextStyle(
+          fontFamily: 'monospace',
           fontSize: 13,
+          color: Color(0xFFA6E3A1),
           height: 1.5,
         ),
       ),
@@ -141,31 +90,28 @@ class CodeBlock extends StatelessWidget {
   }
 }
 
-class EmptyState extends StatelessWidget {
-  final String message;
-  final IconData icon;
+class SectionTitle extends StatelessWidget {
+  final String title;
+  final IconData? icon;
 
-  const EmptyState({
-    super.key,
-    required this.message,
-    this.icon = Icons.inbox_outlined,
-  });
+  const SectionTitle({super.key, required this.title, this.icon});
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12, top: 8),
+      child: Row(
         children: [
-          Icon(icon, size: 80, color: Colors.grey[300]),
-          const SizedBox(height: 16),
+          if (icon != null) ...[
+            Icon(icon, color: const Color(0xFF6C63FF), size: 22),
+            const SizedBox(width: 8),
+          ],
           Text(
-            message,
+            title,
             style: GoogleFonts.cairo(
-              fontSize: 16,
-              color: Colors.grey[500],
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
             ),
-            textAlign: TextAlign.center,
           ),
         ],
       ),
