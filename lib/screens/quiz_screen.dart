@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../models/models.dart';
+import '../services/progress_service.dart';
 
 class QuizScreen extends StatefulWidget {
   final ProgrammingLanguage language;
@@ -49,6 +50,9 @@ class _QuizScreenState extends State<QuizScreen> {
       setState(() {
         finished = true;
       });
+      final pct = score / questions.length;
+      ProgressService.markCompleted(widget.lesson.id);
+      ProgressService.saveScore(widget.lesson.id, pct);
     }
   }
 
