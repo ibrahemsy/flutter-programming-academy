@@ -57,7 +57,8 @@ class ProgressService {
   static Future<double> getLanguageProgress(List<String> allLessonIds) async {
     if (allLessonIds.isEmpty) return 0.0;
     final completed = await getCompletedLessons();
-    return allLessonIds.where((id) => completed.contains(id)).length / allLessonIds.length;
+    return allLessonIds.where((id) => completed.contains(id)).length /
+        allLessonIds.length;
   }
 
   static Future<void> clearAll() async {
