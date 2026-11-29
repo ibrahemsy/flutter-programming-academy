@@ -6,6 +6,7 @@ class ProgrammingLanguage {
   final String icon;
   final int colorValue;
   final List<Level> levels;
+  final List<Exam> exams;
 
   const ProgrammingLanguage({
     required this.id,
@@ -15,6 +16,7 @@ class ProgrammingLanguage {
     required this.icon,
     required this.colorValue,
     required this.levels,
+    this.exams = const [],
   });
 }
 
@@ -23,14 +25,18 @@ class Level {
   final String name;
   final String nameAr;
   final String description;
+  final int order;
   final List<Lesson> lessons;
+  final String? requiredExamId;
 
   const Level({
     required this.id,
     required this.name,
     required this.nameAr,
     required this.description,
+    required this.order,
     required this.lessons,
+    this.requiredExamId,
   });
 }
 
@@ -61,10 +67,26 @@ class Quiz {
   final String title;
   final List<Question> questions;
 
-  const Quiz({
+  const Quiz({required this.id, required this.title, required this.questions});
+}
+
+class Exam {
+  final String id;
+  final String title;
+  final String titleAr;
+  final String type;
+  final List<Question> questions;
+  final int passPercent;
+  final List<String> requiredLevelIds;
+
+  const Exam({
     required this.id,
     required this.title,
+    required this.titleAr,
+    required this.type,
     required this.questions,
+    this.passPercent = 60,
+    this.requiredLevelIds = const [],
   });
 }
 

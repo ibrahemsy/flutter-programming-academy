@@ -3,8 +3,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 class ProgressService {
   static const _completedKey = 'completed_lessons';
   static const _scoresKey = 'quiz_scores';
+  static const _examsKey = 'passed_exams';
 
-  /// Mark a lesson as completed
   static Future<void> markCompleted(String lessonId) async {
     final prefs = await SharedPreferences.getInstance();
     final list = prefs.getStringList(_completedKey) ?? [];
@@ -14,50 +14,55 @@ class ProgressService {
     }
   }
 
-  /// Check if a lesson is completed
   static Future<bool> isCompleted(String lessonId) async {
     final prefs = await SharedPreferences.getInstance();
-    final list = prefs.getStringList(_completedKey) ?? [];
-    return list.contains(lessonId);
+    return (prefs.getStringList(_completedKey) ?? []).contains(lessonId);
   }
 
-  /// Get all completed lesson IDs
   static Future<Set<String>> getCompletedLessons() async {
     final prefs = await SharedPreferences.getInstance();
-    final list = prefs.getStringList(_completedKey) ?? [];
-    return list.toSet();
+    return (prefs.getStringList(_completedKey) ?? []).toSet();
   }
 
-  /// Save quiz score for a lesson (0.0 - 1.0)
   static Future<void> saveScore(String lessonId, double score) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setDouble('$_scoresKey:$lessonId', score);
   }
 
-  /// Get quiz score for a lesson
-  static Future<double?> getScore(String lessonId) async {
+  static Future<void> markExamPassed(String examId, double score) async {
     final prefs = await SharedPreferences.getInstance();
-    return prefs.getDouble('$_scoresKey:$lessonId');
+    final list = prefs.getStringList(_examsKey) ?? [];
+    if (!list.contains(examId)) {
+      list.add(examId);
+      await prefs.setStringList(_examsKey, list);
+    }
+    await prefs.setDouble('$_scoresKey:exam:$examId', score);
   }
 
-  /// Get progress percentage for a language (0.0 - 1.0)
-  static Future<double> getLanguageProgress(
-    String languageId,
-    List<String> allLessonIds,
-  ) async {
+  static Future<bool> isExamPassed(String examId) async {
+    final prefs = await SharedPreferences.getInstance();
+    return (prefs.getStringList(_examsKey) ?? []).contains(examId);
+  }
+
+  static Future<Set<String>> getPassedExams() async {
+    final prefs = await SharedPreferences.getInstance();
+    return (prefs.getStringList(_examsKey) ?? []).toSet();
+  }
+
+  static Future<bool> isLevelUnlocked(String? requiredExamId) async {
+    if (requiredExamId == null || requiredExamId.isEmpty) return true;
+    return isExamPassed(requiredExamId);
+  }
+
+  static Future<double> getLanguageProgress(List<String> allLessonIds) async {
     if (allLessonIds.isEmpty) return 0.0;
     final completed = await getCompletedLessons();
-    final done = allLessonIds.where((id) => completed.contains(id)).length;
-    return done / allLessonIds.length;
+    return allLessonIds.where((id) => completed.contains(id)).length / allLessonIds.length;
   }
 
-  /// Clear all progress
   static Future<void> clearAll() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_completedKey);
-    final keys = prefs.getKeys().where((k) => k.startsWith('$_scoresKey:'));
-    for (final k in keys) {
-      await prefs.remove(k);
-    }
+    await prefs.remove(_examsKey);
   }
 }
