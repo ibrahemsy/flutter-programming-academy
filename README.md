@@ -1,51 +1,24 @@
-# 🎓 أكاديمية البرمجة | Programming Academy
+# SPA Programming
 
-تطبيق Flutter كامل لتعليم لغات البرمجة والذكاء الاصطناعي و ICDL.
+موسوعة تعليم البرمجيات ومهارات الحاسوب — تطبيق Flutter.
 
-## المميزات
+## الهوية
+- **الاسم:** SPA Programming
+- **الشعار:** `assets/icon/logo.png` (سوريين إيجابيين بالمطلق للتنمية والتدريب — المركز الرئيسي)
 
-- 📚 **13 مسار تعليمي**
-- 🎯 مستويات: مبتدئ · متوسط · متقدم
-- ✅ اختبارات تفاعلية مع تصحيح فوري
-- 📊 **شريط تقدم** لكل لغة + حفظ الإنجاز تلقائياً
-- 🌙 واجهة عربية كاملة (RTL)
-
-## المسارات
-
-| # | المسار | # | المسار |
-|---|--------|---|--------|
-| 1 | 🎯 Dart | 8 | 🐹 Go |
-| 2 | 🐍 Python | 9 | 🐘 PHP |
-| 3 | ⚡ JavaScript | 10 | 📘 TypeScript |
-| 4 | ☕ Java | 11 | 🗄️ SQL |
-| 5 | ⚙️ C++ | 12 | 🤖 الذكاء الاصطناعي |
-| 6 | 🔷 C# | 13 | 💻 ICDL |
-| 7 | 🟣 Kotlin | | |
+## المحتوى
+عشرات الدورات في:
+- مهارات الحاسوب والإنترنت والكتابة على لوحة المفاتيح
+- Office (Word / Excel / PowerPoint)
+- لغات البرمجة ومكتباتها
+- أطر العمل (Flutter, React, Vue, …)
+- بيانات، AI، أنظمة، شبكات، أمن سيبراني
 
 ## التشغيل
-
 ```bash
-git clone https://github.com/ibrahemsy/flutter-programming-academy.git
-cd flutter-programming-academy
 flutter pub get
 flutter run
 ```
 
-## الهيكل
-
-```
-lib/
-├── main.dart
-├── models/models.dart
-├── data/course_data.dart
-├── services/progress_service.dart
-├── screens/
-│   ├── home_screen.dart       ← شريط التقدم
-│   ├── language_screen.dart
-│   ├── level_screen.dart
-│   ├── lesson_screen.dart
-│   └── quiz_screen.dart       ← حفظ الإنجاز
-└── widgets/common_widgets.dart
-```
-
-MIT License · Grok × ibrahemsy
+## النشر
+انظر `store/PUBLISH_GUIDE_AR.md`
