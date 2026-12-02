@@ -1,2 +1,1 @@
-/// البيانات في assets/courses/*.json — استخدم CourseRepository.loadAll()
-export 'course_repository.dart';
+// Course data is loaded from assets/courses/*.json via CourseRepository
