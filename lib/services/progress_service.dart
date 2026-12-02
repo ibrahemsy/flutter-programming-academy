@@ -61,9 +61,20 @@ class ProgressService {
         allLessonIds.length;
   }
 
+  /// Removes all local learning progress, including per-lesson and exam scores.
   static Future<void> clearAll() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_completedKey);
     await prefs.remove(_examsKey);
+
+    // Scores are stored under individual keys, so removing only the summary
+    // keys above would leave old results behind after a reset.
+    final scoreKeys = prefs
+        .getKeys()
+        .where((key) => key.startsWith('$_scoresKey:'))
+        .toList(growable: false);
+    for (final key in scoreKeys) {
+      await prefs.remove(key);
+    }
   }
 }
