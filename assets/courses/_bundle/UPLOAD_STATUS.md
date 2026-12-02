@@ -1,9 +1,20 @@
-# حالة الرفع
+# حالة رفع المناهج
 
-- المناهج الكاملة (1200 درس) مُولَّدة محلياً.
-- يتم رفع أرشيف Base64 مجزأ (`frag_XXX.b64`) إلى هذا المجلد.
-- بعد اكتمال كل الأجزاء: `bash restore.sh`
-- النسخة المحلية: SPA_Programming_CURRICULUM_COMPLETE.zip
+## تم رفعه
+- frag_000.b64
+- frag_001.b64
+- restore.sh / README
 
-تم رفع أجزاء: frag_001 + c000_0 (بداية الأرشيف).
-الأجزاء المتبقية تُرفع تباعاً.
+## المتبقي
+frag_002 … frag_064 (حوالي 63 جزءاً)
+
+## بعد اكتمال كل الأجزاء
+```bash
+cd assets/courses/_bundle
+bash restore.sh
+```
+
+يستخرج 24 ملف JSON (1200 درس) إلى `assets/courses/`.
+
+## النسخة المحلية الكاملة
+`SPA_Programming_CURRICULUM_COMPLETE.zip`
