@@ -63,6 +63,10 @@
     "typescript_libs.json",
     "typing_skills.json",
     "vue.json",
-    "windows.json"
+    "windows.json",
+    "accounting_1.json",
+    "accounting_2.json",
+    "cost_accounting.json",
+    "alameen_software.json"
   ]
 }
