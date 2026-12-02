@@ -32,6 +32,25 @@ jobs:
       - name: Generate Android platform files
         run: flutter create --platforms=android --org org.spa.academy --project-name programming_academy .
 
+      # flutter create generates a template test that imports the obsolete
+      # material_ui package on recent Flutter versions. Replace it with a
+      # smoke test for this app before analysis and tests.
+      - name: Create app smoke test
+        run: |
+          mkdir -p test
+          cat > test/widget_test.dart <<'EOF'
+          import 'package:flutter/material.dart';
+          import 'package:flutter_test/flutter_test.dart';
+          import 'package:programming_academy/main.dart';
+
+          void main() {
+            testWidgets('programming academy app starts', (tester) async {
+              await tester.pumpWidget(const ProgrammingAcademyApp());
+              expect(find.byType(MaterialApp), findsOneWidget);
+            });
+          }
+          EOF
+
       - name: Install dependencies
         run: flutter pub get
 
