@@ -1,14 +1,15 @@
 # حالة الرفع
 
-## تم رفعه
-frag_000 … frag_008 ✓
+## تم
+frag_000 … frag_010 ✓ (~17٪)
 
 ## المتبقي
-frag_009 … frag_064 (~56 جزءاً)
+frag_011 … frag_064
 
-التقدم ≈ 14٪ من أرشيف المناهج (1200 درس)
+## البرنامج الكامل محلياً
+`SPA_Programming_CURRICULUM_COMPLETE.zip` — 24 منهجاً / 1200 درس
 
+## بعد اكتمال الأجزاء
 ```bash
 cd assets/courses/_bundle && bash restore.sh
 ```
-(بعد اكتمال كل الأجزاء)
