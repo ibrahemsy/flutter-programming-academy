@@ -23,6 +23,9 @@
     "python_libs.json",
     "sql.json",
     "typescript.json",
-    "windows.json"
+    "windows.json",
+    "accounting_1.json",
+    "accounting_2.json",
+    "cost_accounting.json"
   ]
 }
