@@ -3,6 +3,7 @@ class ProgrammingLanguage {
   final String name;
   final String nameAr;
   final String description;
+  final String categoryAr;
   final String icon;
   final int colorValue;
   final List<Level> levels;
@@ -13,6 +14,7 @@ class ProgrammingLanguage {
     required this.name,
     required this.nameAr,
     required this.description,
+    this.categoryAr = 'البرمجة والتقنية',
     required this.icon,
     required this.colorValue,
     required this.levels,
@@ -25,6 +27,7 @@ class ProgrammingLanguage {
       name: json['name'] as String,
       nameAr: json['nameAr'] as String,
       description: json['description'] as String,
+      categoryAr: json['categoryAr'] as String? ?? 'البرمجة والتقنية',
       icon: json['icon'] as String,
       colorValue: json['colorValue'] as int,
       levels: (json['levels'] as List)
