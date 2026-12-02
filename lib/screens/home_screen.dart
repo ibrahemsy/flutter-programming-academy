@@ -57,6 +57,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final groupedLanguages = <String, List<ProgrammingLanguage>>{};
+    for (final language in languages) {
+      groupedLanguages.putIfAbsent(language.categoryAr, () => []).add(language);
+    }
+    final categories = groupedLanguages.entries.toList();
     return Scaffold(
       body: CustomScrollView(
         slivers: [
@@ -91,11 +96,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ),
-          SliverToBoxAdapter(child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 24, 20, 8),
-            child: Text('اختر لغة البرمجة',
-              style: GoogleFonts.cairo(fontSize: 22, fontWeight: FontWeight.bold)),
-          )),
           SliverPadding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             sliver: loading
@@ -117,18 +117,32 @@ class _HomeScreenState extends State<HomeScreen> {
                   ))
                 : SliverList(delegate: SliverChildBuilderDelegate(
                     (context, index) {
-                      final lang = languages[index];
-                      return LanguageCard(
-                        language: lang,
-                        progress: progressMap[lang.id] ?? 0.0,
-                        onTap: () async {
-                          await Navigator.push(context, MaterialPageRoute(
-                            builder: (_) => LanguageScreen(language: lang)));
-                          _loadProgress();
-                        },
+                      final category = categories[index];
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 18),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(4, 12, 4, 10),
+                              child: Text(category.key,
+                                style: GoogleFonts.cairo(fontSize: 21,
+                                  fontWeight: FontWeight.bold)),
+                            ),
+                            ...category.value.map((lang) => LanguageCard(
+                              language: lang,
+                              progress: progressMap[lang.id] ?? 0.0,
+                              onTap: () async {
+                                await Navigator.push(context, MaterialPageRoute(
+                                  builder: (_) => LanguageScreen(language: lang)));
+                                _loadProgress();
+                              },
+                            )),
+                          ],
+                        ),
                       );
                     },
-                    childCount: languages.length,
+                    childCount: categories.length,
                   )),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 30)),
