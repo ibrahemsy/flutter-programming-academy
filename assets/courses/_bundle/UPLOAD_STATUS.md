@@ -1,20 +1,15 @@
-# حالة رفع المناهج
+# حالة الرفع
 
-## تم رفعه
-- frag_000.b64
-- frag_001.b64
-- restore.sh / README
+## تم (الأرشيف الجديد)
+- frag_000 … frag_005 ✓
 
 ## المتبقي
-frag_002 … frag_064 (حوالي 63 جزءاً)
+frag_006 … frag_064 (~59 جزءاً)
 
-## بعد اكتمال كل الأجزاء
+## الاستعادة بعد الاكتمال
 ```bash
-cd assets/courses/_bundle
-bash restore.sh
+cd assets/courses/_bundle && bash restore.sh
 ```
 
-يستخرج 24 ملف JSON (1200 درس) إلى `assets/courses/`.
-
-## النسخة المحلية الكاملة
-`SPA_Programming_CURRICULUM_COMPLETE.zip`
+## الفرع
+android-ready
