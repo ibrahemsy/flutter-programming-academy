@@ -194,7 +194,7 @@ class LanguageCard extends StatelessWidget {
             ]),
             const SizedBox(height: 8),
             Row(children: [
-              _chip('\${language.levels.length} مستويات', color),
+              _chip(language.levels.length.toString() + ' مستويات', color),
               const SizedBox(width: 8),
               _chip('$totalLessons دروس', color),
               if (progress > 0) ...[
