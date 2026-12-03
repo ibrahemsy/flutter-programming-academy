@@ -65,5 +65,10 @@ class ProgressService {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_completedKey);
     await prefs.remove(_examsKey);
+    for (final key in prefs.getKeys().where(
+      (key) => key.startsWith('$_scoresKey:'),
+    )) {
+      await prefs.remove(key);
+    }
   }
 }
