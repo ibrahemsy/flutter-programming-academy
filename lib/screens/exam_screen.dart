@@ -148,6 +148,48 @@ class _ExamScreenState extends State<ExamScreen> {
               ),
             ),
             if (answered)
+              Container(
+                width: double.infinity,
+                margin: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: (selectedOption == q.correctIndex
+                          ? Colors.green
+                          : Colors.orange)
+                      .withOpacity(0.10),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: selectedOption == q.correctIndex
+                        ? Colors.green
+                        : Colors.orange,
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      selectedOption == q.correctIndex
+                          ? 'إجابة صحيحة'
+                          : 'إجابة غير صحيحة',
+                      style: GoogleFonts.cairo(
+                        fontWeight: FontWeight.bold,
+                        color: selectedOption == q.correctIndex
+                            ? Colors.green[800]
+                            : Colors.orange[900],
+                      ),
+                    ),
+                    if (q.explanationAr.trim().isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(
+                          q.explanationAr,
+                          style: GoogleFonts.cairo(fontSize: 13),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            if (answered)
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
