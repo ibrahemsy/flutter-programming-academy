@@ -1,15 +1,23 @@
-# حالة الرفع
+# حالة الرفع على GitHub
 
-## تم
-frag_000 … frag_010 ✓ (~17٪)
+## تم رفعه
+- frag_000 … frag_013 ✓
+- restore.sh + manifest
+
+## التقدم
+~14 / 65 جزءاً (~22٪ من أرشيف المناهج الكاملة)
 
 ## المتبقي
-frag_011 … frag_064
+frag_014 … frag_064
 
-## البرنامج الكامل محلياً
-`SPA_Programming_CURRICULUM_COMPLETE.zip` — 24 منهجاً / 1200 درس
+## الملفات المختصرة على المستودع حالياً
+ملفات JSON في assets/courses/ موجودة كنسخ مختصرة (~5–11KB).
+النسخة الكاملة (1200 درس) تُستعاد بعد اكتمال كل frag_*.b64 عبر:
 
-## بعد اكتمال الأجزاء
 ```bash
-cd assets/courses/_bundle && bash restore.sh
+cd assets/courses/_bundle
+bash restore.sh
 ```
+
+## الأرشيف المحلي الكامل
+SPA_Programming_CURRICULUM_COMPLETE.zip
