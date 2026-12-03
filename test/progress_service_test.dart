@@ -30,3 +30,27 @@ void main() {
     expect(prefs.getKeys().where((key) => key.startsWith('quiz_scores:')), isEmpty);
   });
 }
+
+  test('keeps the latest lesson quiz score', () async {
+    await ProgressService.saveScore('lesson_2', 0.4);
+    await ProgressService.saveScore('lesson_2', 0.8);
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getDouble('quiz_scores:lesson_2'), 0.8);
+  });
+
+  test('unlocks a level only after its required exam is passed', () async {
+    expect(await ProgressService.isLevelUnlocked('exam_2'), isFalse);
+    expect(await ProgressService.isLevelUnlocked(null), isTrue);
+
+    await ProgressService.markExamPassed('exam_2', 0.7);
+
+    expect(await ProgressService.isLevelUnlocked('exam_2'), isTrue);
+    expect(await ProgressService.isExamPassed('exam_2'), isTrue);
+  });
+
+  test('does not unlock a level when a different exam is passed', () async {
+    await ProgressService.markExamPassed('exam_1', 0.9);
+
+    expect(await ProgressService.isLevelUnlocked('exam_2'), isFalse);
+  });
