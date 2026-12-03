@@ -39,21 +39,26 @@ class _QuizScreenState extends State<QuizScreen> {
     });
   }
 
-  void nextQuestion() {
+  Future<void> nextQuestion() async {
     if (currentIndex < questions.length - 1) {
       setState(() {
         currentIndex++;
         selectedOption = null;
         answered = false;
       });
-    } else {
-      setState(() {
-        finished = true;
-      });
-      final pct = score / questions.length;
-      ProgressService.markCompleted(widget.lesson.id);
-      ProgressService.saveScore(widget.lesson.id, pct);
+      return;
     }
+
+    final pct = score / questions.length;
+    await ProgressService.saveScore(widget.lesson.id, pct);
+    // A lesson is counted as completed only after passing its quiz.
+    if (pct >= 0.6) {
+      await ProgressService.markCompleted(widget.lesson.id);
+    }
+    if (!mounted) return;
+    setState(() {
+      finished = true;
+    });
   }
 
   void restartQuiz() {
