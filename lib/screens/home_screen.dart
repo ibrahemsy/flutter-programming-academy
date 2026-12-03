@@ -27,6 +27,12 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _loadCourses() async {
+    if (mounted) {
+      setState(() {
+        loading = true;
+        loadError = null;
+      });
+    }
     try {
       final loadedCourses = await CourseRepository.loadAll();
       final completed = await ProgressService.getCompletedLessons();
@@ -140,8 +146,11 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     return Scaffold(
-      body: CustomScrollView(
-        slivers: [
+      body: RefreshIndicator(
+        onRefresh: _loadCourses,
+        child: CustomScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          slivers: [
           SliverAppBar(
             expandedHeight: 220,
             pinned: true,
@@ -250,6 +259,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 30)),
         ],
+        ),
       ),
     );
   }
