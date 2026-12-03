@@ -6,7 +6,13 @@ import '../services/progress_service.dart';
 class ExamScreen extends StatefulWidget {
   final ProgrammingLanguage language;
   final Exam exam;
-  const ExamScreen({super.key, required this.language, required this.exam});
+
+  const ExamScreen({
+    super.key,
+    required this.language,
+    required this.exam,
+  });
+
   @override
   State<ExamScreen> createState() => _ExamScreenState();
 }
@@ -17,12 +23,15 @@ class _ExamScreenState extends State<ExamScreen> {
   bool answered = false;
   int score = 0;
   bool finished = false;
+  bool isFinishing = false;
 
   Color get color => Color(widget.language.colorValue);
   List<Question> get questions => widget.exam.questions;
 
   void selectOption(int index) {
-    if (answered) return;
+    if (answered || isFinishing || index < 0 || index >= questions[currentIndex].optionsAr.length) {
+      return;
+    }
     setState(() {
       selectedOption = index;
       answered = true;
@@ -30,30 +39,67 @@ class _ExamScreenState extends State<ExamScreen> {
     });
   }
 
-  void nextQuestion() {
+  Future<void> nextQuestion() async {
+    if (isFinishing || !answered) return;
+
     if (currentIndex < questions.length - 1) {
       setState(() {
         currentIndex++;
         selectedOption = null;
         answered = false;
       });
-    } else {
-      final pct = (score / questions.length * 100).round();
-      final passed = pct >= widget.exam.passPercent;
-      setState(() => finished = true);
-      if (passed) {
-        ProgressService.markExamPassed(widget.exam.id, score / questions.length);
-      }
+      return;
     }
+
+    if (questions.isEmpty) return;
+    final percentage = score / questions.length;
+    final passed = percentage * 100 >= widget.exam.passPercent;
+
+    setState(() => isFinishing = true);
+    try {
+      if (passed) {
+        await ProgressService.markExamPassed(widget.exam.id, percentage);
+      }
+      if (!mounted) return;
+      setState(() => finished = true);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'تعذر حفظ نتيجة الاختبار. تحقق من مساحة التخزين ثم حاول مجدداً.',
+            style: GoogleFonts.cairo(),
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => isFinishing = false);
+    }
+  }
+
+  void restartExam() {
+    setState(() {
+      currentIndex = 0;
+      selectedOption = null;
+      answered = false;
+      score = 0;
+      finished = false;
+      isFinishing = false;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
+    if (questions.isEmpty) return _emptyExam();
     if (finished) return _result();
+
     final q = questions[currentIndex];
     final progress = (currentIndex + 1) / questions.length;
     return Scaffold(
-      appBar: AppBar(title: Text(widget.exam.titleAr), backgroundColor: color),
+      appBar: AppBar(
+        title: Text(widget.exam.titleAr),
+        backgroundColor: color,
+      ),
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -62,25 +108,69 @@ class _ExamScreenState extends State<ExamScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('السؤال ${currentIndex + 1} / ${questions.length}', style: GoogleFonts.cairo(color: Colors.grey[600])),
-                Text('النجاح من ${widget.exam.passPercent}%', style: GoogleFonts.cairo(fontWeight: FontWeight.bold, color: color)),
+                Text(
+                  'السؤال ${currentIndex + 1} / ${questions.length}',
+                  style: GoogleFonts.cairo(color: Colors.grey[600]),
+                ),
+                Text(
+                  'النجاح من ${widget.exam.passPercent}%',
+                  style: GoogleFonts.cairo(
+                    fontWeight: FontWeight.bold,
+                    color: color,
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 8),
-            LinearProgressIndicator(value: progress, color: color, backgroundColor: Colors.grey[200]),
+            LinearProgressIndicator(
+              value: progress,
+              color: color,
+              backgroundColor: Colors.grey[200],
+            ),
             const SizedBox(height: 24),
-            Text(q.questionAr, style: GoogleFonts.cairo(fontSize: 18, fontWeight: FontWeight.bold)),
+            Text(
+              q.questionAr,
+              style: GoogleFonts.cairo(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
             const SizedBox(height: 6),
-            Text(q.question, style: GoogleFonts.cairo(fontSize: 13, color: Colors.grey[500])),
+            Text(
+              q.question,
+              style: GoogleFonts.cairo(fontSize: 13, color: Colors.grey[500]),
+            ),
             const SizedBox(height: 24),
-            Expanded(child: ListView.builder(itemCount: q.optionsAr.length, itemBuilder: (_, i) => _option(q, i))),
+            Expanded(
+              child: ListView.builder(
+                itemCount: q.optionsAr.length,
+                itemBuilder: (_, i) => _option(q, i),
+              ),
+            ),
             if (answered)
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: nextQuestion,
-                  style: ElevatedButton.styleFrom(backgroundColor: color, padding: const EdgeInsets.symmetric(vertical: 14)),
-                  child: Text(currentIndex < questions.length - 1 ? 'التالي' : 'إنهاء الاختبار', style: GoogleFonts.cairo(fontWeight: FontWeight.bold)),
+                  onPressed: isFinishing ? null : nextQuestion,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: color,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                  ),
+                  child: isFinishing
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : Text(
+                          currentIndex < questions.length - 1
+                              ? 'التالي'
+                              : 'إنهاء الاختبار',
+                          style: GoogleFonts.cairo(fontWeight: FontWeight.bold),
+                        ),
                 ),
               ),
           ],
@@ -95,16 +185,54 @@ class _ExamScreenState extends State<ExamScreen> {
     Color border = Colors.grey[300]!;
     Color bg = Colors.white;
     if (answered) {
-      if (isCorrect) { border = Colors.green; bg = Colors.green.withOpacity(0.1); }
-      else if (isSelected) { border = Colors.red; bg = Colors.red.withOpacity(0.1); }
-    } else if (isSelected) { border = color; bg = color.withOpacity(0.08); }
+      if (isCorrect) {
+        border = Colors.green;
+        bg = Colors.green.withOpacity(0.1);
+      } else if (isSelected) {
+        border = Colors.red;
+        bg = Colors.red.withOpacity(0.1);
+      }
+    } else if (isSelected) {
+      border = color;
+      bg = color.withOpacity(0.08);
+    }
+
     return GestureDetector(
-      onTap: () => selectOption(index),
+      onTap: isFinishing ? null : () => selectOption(index),
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(12), border: Border.all(color: border, width: 1.5)),
-        child: Text(q.optionsAr[index], style: GoogleFonts.cairo(fontSize: 15, fontWeight: FontWeight.w600)),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: border, width: 1.5),
+        ),
+        child: Text(
+          q.optionsAr[index],
+          style: GoogleFonts.cairo(
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _emptyExam() {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(widget.exam.titleAr),
+        backgroundColor: color,
+      ),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(
+            'لا توجد أسئلة متاحة لهذا الاختبار حالياً.',
+            textAlign: TextAlign.center,
+            style: GoogleFonts.cairo(fontSize: 16),
+          ),
+        ),
       ),
     );
   }
@@ -113,7 +241,11 @@ class _ExamScreenState extends State<ExamScreen> {
     final pct = (score / questions.length * 100).round();
     final passed = pct >= widget.exam.passPercent;
     return Scaffold(
-      appBar: AppBar(title: const Text('نتيجة الاختبار'), backgroundColor: color, automaticallyImplyLeading: false),
+      appBar: AppBar(
+        title: const Text('نتيجة الاختبار'),
+        backgroundColor: color,
+        automaticallyImplyLeading: false,
+      ),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(32),
@@ -122,22 +254,43 @@ class _ExamScreenState extends State<ExamScreen> {
             children: [
               Text(passed ? '🎉' : '😔', style: const TextStyle(fontSize: 64)),
               const SizedBox(height: 16),
-              Text(passed ? 'نجحت! يمكنك المتابعة' : 'لم تنجح — أعد المحاولة',
-                  style: GoogleFonts.cairo(fontSize: 22, fontWeight: FontWeight.bold), textAlign: TextAlign.center),
+              Text(
+                passed ? 'نجحت! يمكنك المتابعة' : 'لم تنجح — أعد المحاولة',
+                style: GoogleFonts.cairo(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                ),
+                textAlign: TextAlign.center,
+              ),
               const SizedBox(height: 12),
-              Text('$score / ${questions.length}  ($pct%)', style: GoogleFonts.cairo(fontSize: 18, color: Colors.grey[600])),
-              Text('المطلوب: ${widget.exam.passPercent}%', style: GoogleFonts.cairo(fontSize: 14, color: Colors.grey[500])),
+              Text(
+                '$score / ${questions.length}  ($pct%)',
+                style: GoogleFonts.cairo(fontSize: 18, color: Colors.grey[600]),
+              ),
+              Text(
+                'المطلوب: ${widget.exam.passPercent}%',
+                style: GoogleFonts.cairo(fontSize: 14, color: Colors.grey[500]),
+              ),
               const SizedBox(height: 32),
               if (!passed)
                 ElevatedButton(
-                  onPressed: () => setState(() { currentIndex = 0; selectedOption = null; answered = false; score = 0; finished = false; }),
+                  onPressed: restartExam,
                   style: ElevatedButton.styleFrom(backgroundColor: color),
-                  child: Text('إعادة المحاولة', style: GoogleFonts.cairo(fontWeight: FontWeight.bold)),
+                  child: Text(
+                    'إعادة المحاولة',
+                    style: GoogleFonts.cairo(fontWeight: FontWeight.bold),
+                  ),
                 ),
               const SizedBox(height: 12),
               OutlinedButton(
                 onPressed: () => Navigator.pop(context),
-                child: Text('رجوع', style: GoogleFonts.cairo(fontWeight: FontWeight.bold, color: color)),
+                child: Text(
+                  'رجوع',
+                  style: GoogleFonts.cairo(
+                    fontWeight: FontWeight.bold,
+                    color: color,
+                  ),
+                ),
               ),
             ],
           ),
