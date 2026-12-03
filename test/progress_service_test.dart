@@ -29,7 +29,6 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getKeys().where((key) => key.startsWith('quiz_scores:')), isEmpty);
   });
-}
 
   test('keeps the latest lesson quiz score', () async {
     await ProgressService.saveScore('lesson_2', 0.4);
@@ -54,3 +53,4 @@ void main() {
 
     expect(await ProgressService.isLevelUnlocked('exam_2'), isFalse);
   });
+}
