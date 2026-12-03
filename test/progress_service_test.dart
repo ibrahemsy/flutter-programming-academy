@@ -26,16 +26,22 @@ void main() {
 
     expect(await ProgressService.getCompletedLessons(), isEmpty);
     expect(await ProgressService.getPassedExams(), isEmpty);
+    expect(await ProgressService.getScore('lesson_1'), isNull);
+    expect(await ProgressService.getExamScore('exam_1'), isNull);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getKeys().where((key) => key.startsWith('quiz_scores:')), isEmpty);
   });
 
-  test('keeps the latest lesson quiz score', () async {
+  test('keeps the latest lesson quiz score and exposes it through the service', () async {
     await ProgressService.saveScore('lesson_2', 0.4);
     await ProgressService.saveScore('lesson_2', 0.8);
 
-    final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getDouble('quiz_scores:lesson_2'), 0.8);
+    expect(await ProgressService.getScore('lesson_2'), 0.8);
+  });
+
+  test('returns null when a lesson or exam has no saved score', () async {
+    expect(await ProgressService.getScore('missing_lesson'), isNull);
+    expect(await ProgressService.getExamScore('missing_exam'), isNull);
   });
 
   test('unlocks a level only after its required exam is passed', () async {
@@ -46,6 +52,7 @@ void main() {
 
     expect(await ProgressService.isLevelUnlocked('exam_2'), isTrue);
     expect(await ProgressService.isExamPassed('exam_2'), isTrue);
+    expect(await ProgressService.getExamScore('exam_2'), 0.7);
   });
 
   test('does not unlock a level when a different exam is passed', () async {
