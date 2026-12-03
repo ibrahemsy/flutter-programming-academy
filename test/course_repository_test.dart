@@ -69,9 +69,17 @@ void main() {
       );
     }
 
-    void validateQuestion(Question question, String context) {
+    void validateQuestion(
+      Question question,
+      String context,
+      Set<String> questionIds,
+    ) {
       expect(question.id.trim(), isNotEmpty, reason: '$context has an empty ID');
-      registerId(question.id, '$context question');
+      expect(
+        questionIds.add(question.id),
+        isTrue,
+        reason: 'Duplicate question ID inside $context: ${question.id}',
+      );
       expect(question.question.trim(), isNotEmpty,
           reason: '$context has an empty question');
       expect(question.questionAr.trim(), isNotEmpty,
@@ -93,8 +101,13 @@ void main() {
         for (final lesson in level.lessons) {
           registerId(lesson.id, 'lesson');
           registerId(lesson.quiz.id, 'lesson quiz');
+          final lessonQuestionIds = <String>{};
           for (final question in lesson.quiz.questions) {
-            validateQuestion(question, 'Lesson ${lesson.id}');
+            validateQuestion(
+              question,
+              'Lesson ${lesson.id}',
+              lessonQuestionIds,
+            );
           }
         }
       }
@@ -102,8 +115,9 @@ void main() {
         registerId(exam.id, 'exam');
         expect(exam.questions, isNotEmpty,
             reason: 'Exam ${exam.id} has no questions');
+        final examQuestionIds = <String>{};
         for (final question in exam.questions) {
-          validateQuestion(question, 'Exam ${exam.id}');
+          validateQuestion(question, 'Exam ${exam.id}', examQuestionIds);
         }
       }
     }
