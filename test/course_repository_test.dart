@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:programming_academy/data/course_repository.dart';
+import 'package:programming_academy/models/models.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -68,7 +69,7 @@ void main() {
       );
     }
 
-    void validateQuestion(dynamic question, String context) {
+    void validateQuestion(Question question, String context) {
       expect(question.id.trim(), isNotEmpty, reason: '$context has an empty ID');
       registerId(question.id, '$context question');
       expect(question.question.trim(), isNotEmpty,
