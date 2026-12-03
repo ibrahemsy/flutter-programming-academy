@@ -54,4 +54,57 @@ void main() {
       isTrue,
     );
   });
+
+  test('all curricula have unique IDs and valid quiz answer data', () async {
+    final courses = await CourseRepository.loadAll();
+    final identifiers = <String>{};
+
+    void registerId(String id, String kind) {
+      expect(id.trim(), isNotEmpty, reason: '$kind has an empty ID');
+      expect(
+        identifiers.add(id),
+        isTrue,
+        reason: 'Duplicate $kind ID: $id',
+      );
+    }
+
+    void validateQuestion(dynamic question, String context) {
+      expect(question.id.trim(), isNotEmpty, reason: '$context has an empty ID');
+      registerId(question.id, '$context question');
+      expect(question.question.trim(), isNotEmpty,
+          reason: '$context has an empty question');
+      expect(question.questionAr.trim(), isNotEmpty,
+          reason: '$context has an empty Arabic question');
+      expect(question.options, isNotEmpty,
+          reason: '$context has no answer options');
+      expect(question.options.length, question.optionsAr.length,
+          reason: '$context has mismatched Arabic options');
+      expect(question.options.every((option) => option.trim().isNotEmpty), isTrue,
+          reason: '$context has an empty answer option');
+      expect(question.correctIndex, inInclusiveRange(0, question.options.length - 1),
+          reason: '$context has an invalid correct answer index');
+    }
+
+    for (final course in courses) {
+      registerId(course.id, 'course');
+      for (final level in course.levels) {
+        registerId(level.id, 'level');
+        for (final lesson in level.lessons) {
+          registerId(lesson.id, 'lesson');
+          registerId(lesson.quiz.id, 'lesson quiz');
+          for (final question in lesson.quiz.questions) {
+            validateQuestion(question, 'Lesson ${lesson.id}');
+          }
+        }
+      }
+      for (final exam in course.exams) {
+        registerId(exam.id, 'exam');
+        expect(exam.questions, isNotEmpty,
+            reason: 'Exam ${exam.id} has no questions');
+        for (final question in exam.questions) {
+          validateQuestion(question, 'Exam ${exam.id}');
+        }
+      }
+    }
+  });
 }
