@@ -17,6 +17,46 @@ void main() {
     expect(courses.map((course) => course.id).toSet(), hasLength(28));
   });
 
+  test('exam level requirements reference levels in the same curriculum', () async {
+    final courses = await CourseRepository.loadAll();
+
+    for (final course in courses) {
+      final levelIds = course.levels.map((level) => level.id).toSet();
+      final examIds = course.exams.map((exam) => exam.id).toSet();
+
+      for (final level in course.levels) {
+        final requiredExamId = level.requiredExamId;
+        if (requiredExamId != null && requiredExamId.isNotEmpty) {
+          expect(
+            examIds.contains(requiredExamId),
+            isTrue,
+            reason: 'Level ${level.id} references missing exam $requiredExamId',
+          );
+        }
+      }
+
+      for (final exam in course.exams) {
+        expect(
+          exam.passPercent,
+          inInclusiveRange(1, 100),
+          reason: 'Exam ${exam.id} has an invalid pass percentage',
+        );
+        expect(
+          exam.requiredLevelIds.toSet(),
+          hasLength(exam.requiredLevelIds.length),
+          reason: 'Exam ${exam.id} repeats a required level',
+        );
+        for (final requiredLevelId in exam.requiredLevelIds) {
+          expect(
+            levelIds.contains(requiredLevelId),
+            isTrue,
+            reason: 'Exam ${exam.id} references missing level $requiredLevelId',
+          );
+        }
+      }
+    }
+  });
+
   test('includes the three accounting curricula and Al-Ameen', () async {
     final courses = await CourseRepository.loadAll();
     final byId = {for (final course in courses) course.id: course};
