@@ -199,7 +199,34 @@ class _HomeScreenState extends State<HomeScreen> {
                     ? SliverToBoxAdapter(
                         child: Padding(
                           padding: const EdgeInsets.all(24),
-                          child: Text(loadError!, textAlign: TextAlign.center),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(
+                                Icons.cloud_off_rounded,
+                                size: 44,
+                                color: Colors.grey,
+                              ),
+                              const SizedBox(height: 12),
+                              Text(
+                                loadError!,
+                                textAlign: TextAlign.center,
+                                style: GoogleFonts.cairo(),
+                              ),
+                              const SizedBox(height: 16),
+                              FilledButton.icon(
+                                onPressed: () {
+                                  setState(() => loading = true);
+                                  _loadCourses();
+                                },
+                                icon: const Icon(Icons.refresh_rounded),
+                                label: Text(
+                                  'إعادة المحاولة',
+                                  style: GoogleFonts.cairo(),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       )
                     : SliverList(
