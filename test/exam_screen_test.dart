@@ -57,6 +57,31 @@ void main() {
     expect(await ProgressService.getExamScore('exam_test'), 1.0);
   });
 
+  testWidgets('does not mark a failed attempt and allows a retry', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(home: ExamScreen(language: _language(), exam: _exam())),
+    );
+
+    await tester.tap(find.text('إجابة خاطئة'));
+    await tester.pump();
+    expect(find.text('إجابة غير صحيحة'), findsOneWidget);
+    await tester.tap(find.text('إنهاء الاختبار'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('لم تنجح — أعد المحاولة'), findsOneWidget);
+    expect(await ProgressService.isExamPassed('exam_test'), isFalse);
+
+    await tester.tap(find.text('إعادة المحاولة'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('إجابة صحيحة'));
+    await tester.pump();
+    await tester.tap(find.text('إنهاء الاختبار'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('نجحت! يمكنك المتابعة'), findsOneWidget);
+    expect(await ProgressService.isExamPassed('exam_test'), isTrue);
+  });
+
   testWidgets('shows a safe message for an exam without questions', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
