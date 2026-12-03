@@ -44,6 +44,30 @@ void main() {
     expect(await ProgressService.getExamScore('missing_exam'), isNull);
   });
 
+  test('calculates language progress from completed lessons only', () async {
+    await ProgressService.markCompleted('lesson_1');
+    await ProgressService.markCompleted('lesson_3');
+
+    expect(
+      await ProgressService.getLanguageProgress(
+        ['lesson_1', 'lesson_2', 'lesson_3', 'lesson_4'],
+      ),
+      0.5,
+    );
+  });
+
+  test('returns zero progress when a course has no lessons', () async {
+    expect(await ProgressService.getLanguageProgress([]), 0.0);
+  });
+
+  test('updates the saved exam score when the exam is passed again', () async {
+    await ProgressService.markExamPassed('exam_1', 0.7);
+    await ProgressService.markExamPassed('exam_1', 1.0);
+
+    expect(await ProgressService.getPassedExams(), {'exam_1'});
+    expect(await ProgressService.getExamScore('exam_1'), 1.0);
+  });
+
   test('unlocks a level only after its required exam is passed', () async {
     expect(await ProgressService.isLevelUnlocked('exam_2'), isFalse);
     expect(await ProgressService.isLevelUnlocked(null), isTrue);
