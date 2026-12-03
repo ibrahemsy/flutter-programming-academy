@@ -1,15 +1,15 @@
-# حالة الرفع
+# حالة الرفع على GitHub
 
 ## تم
-frag_000 … frag_016 ✓ (~26٪)
+frag_000 … frag_018 ✓ (~29٪)
 
 ## المتبقي
-frag_017 … frag_064
+frag_019 … frag_064
 
-## الاستعادة بعد الاكتمال
+## الاستعادة
 ```bash
 cd assets/courses/_bundle && bash restore.sh
 ```
 
-## الأرشيف المحلي الكامل
-SPA_Programming_CURRICULUM_COMPLETE.zip (24 منهج / 1200 درس)
+## الأرشيف المحلي
+SPA_Programming_CURRICULUM_COMPLETE.zip
