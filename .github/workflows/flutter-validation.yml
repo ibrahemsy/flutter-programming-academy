@@ -47,3 +47,14 @@ jobs:
           path: build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Build Android release-mode test APK
+        run: flutter build apk --release
+
+      - name: Upload Android release-mode test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: academy-accounting-release-test-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
