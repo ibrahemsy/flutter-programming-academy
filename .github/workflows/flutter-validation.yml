@@ -9,11 +9,6 @@ on:
 permissions:
   contents: read
 
-# Avoid spending two runners on the same branch when push and PR events overlap.
-concurrency:
-  group: flutter-validation-${{ github.event.pull_request.head.ref || github.ref_name }}
-  cancel-in-progress: true
-
 jobs:
   analyze-and-build:
     runs-on: ubuntu-latest
