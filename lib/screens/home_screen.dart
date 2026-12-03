@@ -56,7 +56,7 @@ class _HomeScreenState extends State<HomeScreen> {
         loading = false;
         loadError = null;
       });
-    } catch (error) {
+    } catch (_) {
       if (!mounted) return;
       setState(() {
         loading = false;
@@ -66,25 +66,40 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _refreshProgress() async {
-    final completed = await ProgressService.getCompletedLessons();
-    final map = <String, double>{};
-    int allLessons = 0;
-    int allDone = 0;
+    try {
+      final completed = await ProgressService.getCompletedLessons();
+      final map = <String, double>{};
+      int allLessons = 0;
+      int allDone = 0;
 
-    for (final course in courses) {
-      final ids = course.levels.expand((level) => level.lessons).map((lesson) => lesson.id).toList();
-      allLessons += ids.length;
-      final done = ids.where((id) => completed.contains(id)).length;
-      allDone += done;
-      map[course.id] = ids.isEmpty ? 0.0 : done / ids.length;
+      for (final course in courses) {
+        final ids = course.levels
+            .expand((level) => level.lessons)
+            .map((lesson) => lesson.id)
+            .toList();
+        allLessons += ids.length;
+        final done = ids.where((id) => completed.contains(id)).length;
+        allDone += done;
+        map[course.id] = ids.isEmpty ? 0.0 : done / ids.length;
+      }
+
+      if (!mounted) return;
+      setState(() {
+        progressMap = map;
+        totalCompleted = allDone;
+        totalLessons = allLessons;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'تعذر تحديث تقدم التعلم. حاول فتح الصفحة مجدداً.',
+            style: GoogleFonts.cairo(),
+          ),
+        ),
+      );
     }
-
-    if (!mounted) return;
-    setState(() {
-      progressMap = map;
-      totalCompleted = allDone;
-      totalLessons = allLessons;
-    });
   }
 
   @override
@@ -117,7 +132,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   builder: (_) => LanguageScreen(language: course),
                 ),
               );
-              _refreshProgress();
+              if (mounted) await _refreshProgress();
             },
           ),
         );
