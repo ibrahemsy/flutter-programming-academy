@@ -1,0 +1,80 @@
+name: Flutter validation
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, feature/accounting-alameen-content, develop/unified-curriculum]
+
+permissions:
+  contents: read
+
+# Keep push and pull-request validation independent, while cancelling superseded runs of the same event on a branch.
+concurrency:
+  group: flutter-validation-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  analyze-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Show Flutter version
+        run: flutter --version
+
+      - name: Resolve dependencies
+        run: flutter pub get
+
+      - name: Analyze Dart code
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run automated curriculum tests
+        run: flutter test
+
+      - name: Generate Android platform files
+        run: flutter create --platforms=android .
+
+      - name: Build Android debug APK
+        run: flutter build apk --debug
+
+      - name: Upload Android debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: academy-accounting-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Build Android release-mode test APK
+        run: flutter build apk --release
+
+      - name: Upload Android release-mode test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: academy-accounting-release-test-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      # Build an Android App Bundle for release-pipeline verification.
+      # This is unsigned unless production signing secrets are configured.
+      - name: Build Android App Bundle test
+        run: flutter build appbundle --release
+
+      - name: Upload Android App Bundle test
+        uses: actions/upload-artifact@v4
+        with:
+          name: academy-accounting-release-test-aab
+          path: build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 14

@@ -1,1 +1,1221 @@
-{"id":"github","name":"Git & GitHub","nameAr":"جيت وGitHub","description":"التحكم بالإصدارات والتعاون","icon":"🐙","colorValue":4280496686,"levels":[{"id":"gh_l0","name":"أساسيات","nameAr":"أساسيات","description":"أساسيات","order":0,"requiredExamId":null,"lessons":[{"id":"gh_01","title":"ما هو Git؟","titleAr":"ما هو Git؟","content":"ما هو Git؟","contentAr":"نظام تحكم بالإصدارات يتتبع تغييرات الملفات ويتيح التعاون.","codeExamples":["git init","git --version"],"durationMinutes":12,"quiz":{"id":"quiz_gh_01","title":"اختبار: ما هو Git؟","questions":[{"id":"a","question":"Git؟","questionAr":"Git؟","options":["تحكم بالإصدارات","متصفح"],"optionsAr":["تحكم بالإصدارات","متصفح"],"correctIndex":0,"explanation":"تحكم بالإصدارات","explanationAr":"تحكم بالإصدارات"},{"id":"b","question":"بدء مستودع؟","questionAr":"بدء مستودع؟","options":["git init","git end"],"optionsAr":["git init","git end"],"correctIndex":0,"explanation":"git init","explanationAr":"git init"}]}},{"id":"gh_02","title":"ما هو GitHub؟","titleAr":"ما هو GitHub؟","content":"ما هو GitHub؟","contentAr":"منصة لاستضافة مستودعات Git ومراجعة الكود.","codeExamples":["github.com","git remote add origin URL"],"durationMinutes":12,"quiz":{"id":"quiz_gh_02","title":"اختبار","questions":[{"id":"a","question":"GitHub؟","questionAr":"GitHub؟","options":["استضافة Git","نظام تشغيل"],"optionsAr":["استضافة Git","نظام تشغيل"],"correctIndex":0,"explanation":"استضافة Git","explanationAr":"استضافة Git"}]}}]},{"id":"gh_l1","name":"مبتدئ","nameAr":"مبتدئ","description":"مبتدئ","order":1,"requiredExamId":"gh_q1","lessons":[{"id":"gh_11","title":"add و commit","titleAr":"add و commit","content":"add و commit","contentAr":"git add للمرحلة، commit للحفظ مع رسالة.","codeExamples":["git add .","git commit -m 'وصف التغيير'"],"durationMinutes":12,"quiz":{"id":"quiz_gh_11","title":"اختبار","questions":[{"id":"a","question":"حفظ نسخة؟","questionAr":"حفظ نسخة؟","options":["commit","delete"],"optionsAr":["commit","delete"],"correctIndex":0,"explanation":"commit","explanationAr":"commit"}]}},{"id":"gh_12","title":"push و pull","titleAr":"push و pull","content":"push و pull","contentAr":"push يرفع للبعيد، pull يجلب التحديثات.","codeExamples":["git push -u origin main","git pull"],"durationMinutes":12,"quiz":{"id":"quiz_gh_12","title":"اختبار","questions":[{"id":"a","question":"رفع؟","questionAr":"رفع؟","options":["push","drop"],"optionsAr":["push","drop"],"correctIndex":0,"explanation":"push","explanationAr":"push"}]}}]},{"id":"gh_l2","name":"متوسط","nameAr":"متوسط","description":"متوسط","order":2,"requiredExamId":"gh_q1","lessons":[{"id":"gh_21","title":"الفروع Branches","titleAr":"الفروع Branches","content":"الفروع","contentAr":"اعمل على فرع feature ثم ادمجه مع main.","codeExamples":["git checkout -b feature/login","git merge feature/login"],"durationMinutes":12,"quiz":{"id":"quiz_gh_21","title":"اختبار","questions":[{"id":"a","question":"فرع جديد؟","questionAr":"فرع جديد؟","options":["checkout -b","delete -b"],"optionsAr":["checkout -b","delete -b"],"correctIndex":0,"explanation":"checkout -b","explanationAr":"checkout -b"}]}},{"id":"gh_22","title":"حل التعارضات","titleAr":"حل التعارضات","content":"حل التعارضات","contentAr":"عند تعارض الدمج عدّل الملف ثم add و commit.","codeExamples":["git status"],"durationMinutes":12,"quiz":{"id":"quiz_gh_22","title":"اختبار","questions":[{"id":"a","question":"بعد حل التعارض؟","questionAr":"بعد حل التعارض؟","options":["add ثم commit","حذف المستودع"],"optionsAr":["add ثم commit","حذف المستودع"],"correctIndex":0,"explanation":"add ثم commit","explanationAr":"add ثم commit"}]}}]},{"id":"gh_l3","name":"متقدم","nameAr":"متقدم","description":"متقدم","order":3,"requiredExamId":"gh_q2","lessons":[{"id":"gh_31","title":"Pull Request","titleAr":"Pull Request","content":"Pull Request","contentAr":"اطلب مراجعة الكود قبل الدمج على GitHub.","codeExamples":["gh pr create"],"durationMinutes":12,"quiz":{"id":"quiz_gh_31","title":"اختبار","questions":[{"id":"a","question":"مراجعة على GitHub؟","questionAr":"مراجعة على GitHub؟","options":["Pull Request","Force push دائماً"],"optionsAr":["Pull Request","Force push دائماً"],"correctIndex":0,"explanation":"Pull Request","explanationAr":"Pull Request"}]}},{"id":"gh_32","title":"gitignore","titleAr":"gitignore","content":"gitignore","contentAr":"تجاهل ملفات البناء والأسرار.","codeExamples":[".gitignore","node_modules/",".env"],"durationMinutes":12,"quiz":{"id":"quiz_gh_32","title":"اختبار","questions":[{"id":"a","question":"تجاهل ملفات؟","questionAr":"تجاهل ملفات؟","options":[".gitignore",".deleteall"],"optionsAr":[".gitignore",".deleteall"],"correctIndex":0,"explanation":".gitignore","explanationAr":".gitignore"}]}}]},{"id":"gh_l4","name":"احترافي","nameAr":"احترافي","description":"احترافي","order":4,"requiredExamId":"gh_q3","lessons":[{"id":"gh_41","title":"GitHub Actions","titleAr":"GitHub Actions","content":"GitHub Actions","contentAr":"CI/CD: اختبار وبناء عند كل push.","codeExamples":["on: [push]","jobs: build:"],"durationMinutes":12,"quiz":{"id":"quiz_gh_41","title":"اختبار","questions":[{"id":"a","question":"أتمتة GitHub؟","questionAr":"أتمتة GitHub؟","options":["Actions","Paint"],"optionsAr":["Actions","Paint"],"correctIndex":0,"explanation":"Actions","explanationAr":"Actions"}]}},{"id":"gh_42","title":"الأمان في المستودع","titleAr":"الأمان في المستودع","content":"الأمان","contentAr":"لا ترفع مفاتيح. استخدم Secrets.","codeExamples":["Settings → Secrets"],"durationMinutes":12,"quiz":{"id":"quiz_gh_42","title":"اختبار","questions":[{"id":"a","question":"أسرار CI؟","questionAr":"أسرار CI؟","options":["Secrets","README فقط"],"optionsAr":["Secrets","README فقط"],"correctIndex":0,"explanation":"Secrets","explanationAr":"Secrets"}]}}]}],"exams":[{"id":"gh_q1","title":"q1","titleAr":"اختبار الربع الأول","type":"q1","passPercent":60,"requiredLevelIds":["gh_l0"],"questions":[{"id":"a","question":"Git؟","questionAr":"Git؟","options":["تحكم بالإصدارات","متصفح"],"optionsAr":["تحكم بالإصدارات","متصفح"],"correctIndex":0,"explanation":"تحكم بالإصدارات","explanationAr":"تحكم بالإصدارات"}]},{"id":"gh_q2","title":"q2","titleAr":"اختبار الربع الثاني","type":"q2","passPercent":60,"requiredLevelIds":["gh_l1","gh_l2"],"questions":[{"id":"a","question":"فرع جديد؟","questionAr":"فرع جديد؟","options":["checkout -b","delete -b"],"optionsAr":["checkout -b","delete -b"],"correctIndex":0,"explanation":"checkout -b","explanationAr":"checkout -b"}]},{"id":"gh_q3","title":"q3","titleAr":"اختبار الربع الثالث","type":"q3","passPercent":65,"requiredLevelIds":["gh_l3"],"questions":[{"id":"a","question":"مراجعة؟","questionAr":"مراجعة؟","options":["Pull Request","Force push"],"optionsAr":["Pull Request","Force push"],"correctIndex":0,"explanation":"Pull Request","explanationAr":"Pull Request"}]},{"id":"gh_final","title":"final","titleAr":"الاختبار النهائي","type":"final","passPercent":70,"requiredLevelIds":["gh_l4"],"questions":[{"id":"a","question":"أتمتة؟","questionAr":"أتمتة؟","options":["Actions","Paint"],"optionsAr":["Actions","Paint"],"correctIndex":0,"explanation":"Actions","explanationAr":"Actions"}]}]}
+{
+  "id": "github",
+  "name": "Git & GitHub",
+  "nameAr": "جيت وGitHub",
+  "description": "التحكم بالإصدارات والتعاون",
+  "icon": "🐙",
+  "colorValue": 4280496686,
+  "levels": [
+    {
+      "id": "gh_l0",
+      "name": "أساسيات",
+      "nameAr": "أساسيات",
+      "description": "أساسيات",
+      "order": 0,
+      "requiredExamId": null,
+      "lessons": [
+        {
+          "id": "gh_01",
+          "title": "ما هو Git؟",
+          "titleAr": "ما هو Git؟",
+          "content": "ما هو Git؟",
+          "contentAr": "Git نظام موزع للتحكم بالإصدارات يسجل تاريخ التغييرات في ملفات المشروع. يتيح لك العودة إلى نسخة سابقة ومقارنة التعديلات والعمل على فروع مستقلة دون نسخ المشروع يدوياً. كل مستودع محلي يحتفظ بتاريخ commits، ويمكن مزامنة العمل مع مستودع بعيد عند التعاون.\n\nافهم الفرق بين working tree وstaging area وrepository: تعدّل الملفات أولاً، ثم تختار ما تريد إدخاله في commit، وبعدها تحفظ لقطة موثقة. لا يعني commit أنه رفع التغييرات إلى GitHub؛ الرفع يتم لاحقاً عبر push.",
+          "codeExamples": [
+            "git init\n\ngit status"
+          ],
+          "durationMinutes": 16,
+          "quiz": {
+            "id": "quiz_gh_01",
+            "title": "اختبار: ما هو Git؟",
+            "questions": [
+              {
+                "id": "a",
+                "question": "Git؟",
+                "questionAr": "Git؟",
+                "options": [
+                  "تحكم بالإصدارات",
+                  "متصفح"
+                ],
+                "optionsAr": [
+                  "تحكم بالإصدارات",
+                  "متصفح"
+                ],
+                "correctIndex": 0,
+                "explanation": "تحكم بالإصدارات",
+                "explanationAr": "تحكم بالإصدارات"
+              },
+              {
+                "id": "b",
+                "question": "بدء مستودع؟",
+                "questionAr": "بدء مستودع؟",
+                "options": [
+                  "git init",
+                  "git end"
+                ],
+                "optionsAr": [
+                  "git init",
+                  "git end"
+                ],
+                "correctIndex": 0,
+                "explanation": "git init",
+                "explanationAr": "git init"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_02",
+          "title": "ما هو GitHub؟",
+          "titleAr": "ما هو GitHub؟",
+          "content": "ما هو GitHub؟",
+          "contentAr": "GitHub منصة لاستضافة مستودعات Git والتعاون حول الشيفرة. توفر Pull Requests لمراجعة التغييرات وIssues لتتبع العمل وActions لأتمتة الاختبارات والبناء. يبقى Git أداة التحكم بالإصدارات الأساسية، بينما GitHub يوفر خدمات التعاون والاستضافة وإدارة المشروع.\n\nأنشئ مستودعاً خاصاً أو عاماً وفق طبيعة المشروع، واكتب README يشرح طريقة التشغيل. لا ترفع كلمات مرور أو مفاتيح API أو ملفات بناء كبيرة دون حاجة. اضبط صلاحيات الوصول بأقل مستوى مطلوب، وراجع من يستطيع قراءة المستودع أو الكتابة إليه.",
+          "codeExamples": [
+            "git remote add origin https://github.com/USER/PROJECT.git"
+          ],
+          "durationMinutes": 16,
+          "quiz": {
+            "id": "quiz_gh_02",
+            "title": "اختبار",
+            "questions": [
+              {
+                "id": "a",
+                "question": "GitHub؟",
+                "questionAr": "GitHub؟",
+                "options": [
+                  "استضافة Git",
+                  "نظام تشغيل"
+                ],
+                "optionsAr": [
+                  "استضافة Git",
+                  "نظام تشغيل"
+                ],
+                "correctIndex": 0,
+                "explanation": "استضافة Git",
+                "explanationAr": "استضافة Git"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_l0_config",
+          "title": "إعداد هوية Git",
+          "titleAr": "إعداد هوية Git",
+          "content": "إعداد هوية Git",
+          "contentAr": "يستخدم Git الاسم والبريد المسجلين في إعدادات المستخدم لإسناد commits. اضبطهما قبل بدء العمل حتى يظهر سجل التغييرات بهوية صحيحة. يمكن ضبط الإعداد على مستوى الجهاز أو لمستودع واحد فقط، وهذا مفيد عند الفصل بين حساب شخصي وبيئة عمل.\n\nلا تضع بيانات اعتماد GitHub في إعدادات الاسم أو البريد. المصادقة تتم عبر HTTPS token أو SSH key أو مدير اعتماد آمن. افحص الإعدادات قبل مشاركة المستودع حتى لا تنسب commits إلى بريد غير مقصود.",
+          "codeExamples": [
+            "git config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\""
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_gh_l0_config",
+            "title": "اختبار: إعداد هوية Git",
+            "questions": [
+              {
+                "id": "q_gh_l0_config",
+                "question": "أي أمر يضبط اسم المستخدم لجميع المستودعات؟",
+                "questionAr": "أي أمر يضبط اسم المستخدم لجميع المستودعات؟",
+                "options": [
+                  "git config --global user.name",
+                  "git status --name",
+                  "git init --user"
+                ],
+                "optionsAr": [
+                  "git config --global user.name",
+                  "git status --name",
+                  "git init --user"
+                ],
+                "correctIndex": 0,
+                "explanation": "git config --global user.name",
+                "explanationAr": "الإجابة الصحيحة: git config --global user.name"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_l0_status",
+          "title": "فهم حالة الملفات",
+          "titleAr": "فهم حالة الملفات",
+          "content": "فهم حالة الملفات",
+          "contentAr": "يعرض git status الفرع الحالي والملفات المعدلة وغير المتتبعة وما إذا كانت هناك commits لم ترفع. استخدمه قبل وبعد كل عملية مهمة؛ فهو أسرع طريقة لمعرفة ما إذا كان لديك عمل غير محفوظ أو تعارض يحتاج إلى معالجة.\n\nتختلف الملفات المعدلة عن الملفات المجهزة في staging area. استخدم git diff لمراجعة التغييرات غير المجهزة، وgit diff --staged لمراجعة ما سيذهب إلى commit. لا تعتمد على الذاكرة لمعرفة الملفات التي تغيرت.",
+          "codeExamples": [
+            "git status\ngit diff --staged"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_gh_l0_status",
+            "title": "اختبار: فهم حالة الملفات",
+            "questions": [
+              {
+                "id": "q_gh_l0_status",
+                "question": "أي أمر يعرض التغييرات المجهزة للـ commit؟",
+                "questionAr": "أي أمر يعرض التغييرات المجهزة للـ commit؟",
+                "options": [
+                  "git diff --staged",
+                  "git log --oneline",
+                  "git remote -v"
+                ],
+                "optionsAr": [
+                  "git diff --staged",
+                  "git log --oneline",
+                  "git remote -v"
+                ],
+                "correctIndex": 0,
+                "explanation": "git diff --staged",
+                "explanationAr": "الإجابة الصحيحة: git diff --staged"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_l0_history",
+          "title": "قراءة سجل commits",
+          "titleAr": "قراءة سجل commits",
+          "content": "قراءة سجل commits",
+          "contentAr": "يعرض git log تاريخ commits مع المؤلف والوقت والرسالة. استخدم --oneline لعرض مختصر، و--graph لرؤية تفرع المسارات ودمجها. تساعد قراءة التاريخ على فهم سبب تغيير ملف ومتى دخل التعديل إلى الفرع.\n\nلا تعدّل التاريخ المشترك باستخدام reset أو rebase دون فهم أثر ذلك على زملائك. عند التحقيق في خطأ، ابحث عن commit الذي أدخل السلوك ثم افحص الفرق قبل تغييره.",
+          "codeExamples": [
+            "git log --oneline --graph --decorate -20"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_gh_l0_history",
+            "title": "اختبار: قراءة سجل commits",
+            "questions": [
+              {
+                "id": "q_gh_l0_history",
+                "question": "أي خيار يعرض كل commit في سطر مختصر؟",
+                "questionAr": "أي خيار يعرض كل commit في سطر مختصر؟",
+                "options": [
+                  "--oneline",
+                  "--staged",
+                  "--remote"
+                ],
+                "optionsAr": [
+                  "--oneline",
+                  "--staged",
+                  "--remote"
+                ],
+                "correctIndex": 0,
+                "explanation": "--oneline",
+                "explanationAr": "الإجابة الصحيحة: --oneline"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_l0_clone",
+          "title": "استنساخ مستودع",
+          "titleAr": "استنساخ مستودع",
+          "content": "استنساخ مستودع",
+          "contentAr": "ينشئ git clone نسخة محلية من مستودع بعيد، ويضبط عادةً remote باسم origin. بعد الاستنساخ افحص الفروع والملفات وشغّل تعليمات README قبل تعديل المشروع. لا تحتاج إلى git init داخل مجلد تم استنساخه لأنه أصبح مستودعاً بالفعل.\n\nإذا كان المستودع خاصاً، تأكد من أن حسابك يملك صلاحية القراءة وأن طريقة المصادقة مضبوطة. استخدم SSH أو HTTPS مع مدير اعتماد آمن ولا تضع رمز الوصول داخل رابط محفوظ في سجل الأوامر.",
+          "codeExamples": [
+            "git clone https://github.com/owner/project.git"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_gh_l0_clone",
+            "title": "اختبار: استنساخ مستودع",
+            "questions": [
+              {
+                "id": "q_gh_l0_clone",
+                "question": "ما الأمر الذي ينشئ نسخة محلية من مستودع بعيد؟",
+                "questionAr": "ما الأمر الذي ينشئ نسخة محلية من مستودع بعيد؟",
+                "options": [
+                  "git clone",
+                  "git fork-local",
+                  "git download"
+                ],
+                "optionsAr": [
+                  "git clone",
+                  "git fork-local",
+                  "git download"
+                ],
+                "correctIndex": 0,
+                "explanation": "git clone",
+                "explanationAr": "الإجابة الصحيحة: git clone"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gh_l1",
+      "name": "مبتدئ",
+      "nameAr": "مبتدئ",
+      "description": "مبتدئ",
+      "order": 1,
+      "requiredExamId": "gh_q1",
+      "lessons": [
+        {
+          "id": "gh_11",
+          "title": "add و commit",
+          "titleAr": "add و commit",
+          "content": "add و commit",
+          "contentAr": "يسجل git add التغييرات المختارة في staging area، ثم يحفظ git commit هذه التغييرات في تاريخ المستودع مع رسالة تشرح سبب التعديل. لا تضف كل الملفات تلقائياً دون مراجعة؛ استخدم git status وgit diff لتعرف ما الذي تغير، ثم أضف الملفات المقصودة فقط.\n\nاكتب رسائل commit قصيرة بصيغة فعلية وتوضح النتيجة، مثل fix: handle empty course list. اجعل كل commit وحدة منطقية صغيرة قدر الإمكان حتى يسهل مراجعتها أو التراجع عنها.",
+          "codeExamples": [
+            "git add lib/main.dart\ngit commit -m \"fix: improve app startup\""
+          ],
+          "durationMinutes": 16,
+          "quiz": {
+            "id": "quiz_gh_11",
+            "title": "اختبار",
+            "questions": [
+              {
+                "id": "a",
+                "question": "حفظ نسخة؟",
+                "questionAr": "حفظ نسخة؟",
+                "options": [
+                  "commit",
+                  "delete"
+                ],
+                "optionsAr": [
+                  "commit",
+                  "delete"
+                ],
+                "correctIndex": 0,
+                "explanation": "commit",
+                "explanationAr": "commit"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_12",
+          "title": "push و pull",
+          "titleAr": "push و pull",
+          "content": "push و pull",
+          "contentAr": "يرفع git push commits المحلية إلى الفرع البعيد، بينما يجلب git pull التغييرات البعيدة ويدمجها في الفرع الحالي. قبل العمل المشترك، افحص git status والفرع الحالي وتأكد من عدم وجود تعديلات غير محفوظة. عند أول رفع لفرع جديد استخدم -u لربطه بالفرع البعيد.\n\nقد ينتج تعارض إذا تغيرت الأسطر نفسها في نسختين. لا تستخدم force push على فرع مشترك دون فهم أثره وموافقة الفريق؛ قد يحذف تاريخاً وصل إلى الآخرين.",
+          "codeExamples": [
+            "git push -u origin feature/login\ngit pull --rebase origin main"
+          ],
+          "durationMinutes": 16,
+          "quiz": {
+            "id": "quiz_gh_12",
+            "title": "اختبار",
+            "questions": [
+              {
+                "id": "a",
+                "question": "رفع؟",
+                "questionAr": "رفع؟",
+                "options": [
+                  "push",
+                  "drop"
+                ],
+                "optionsAr": [
+                  "push",
+                  "drop"
+                ],
+                "correctIndex": 0,
+                "explanation": "push",
+                "explanationAr": "push"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_l1_staging",
+          "title": "اختيار أجزاء من التعديل",
+          "titleAr": "اختيار أجزاء من التعديل",
+          "content": "اختيار أجزاء من التعديل",
+          "contentAr": "يمكن تجهيز ملف كامل باستخدام git add، أو اختيار أجزاء من الملف تفاعلياً عبر git add -p. هذه الطريقة مفيدة عندما يحتوي الملف على تعديلات تخص أكثر من موضوع وتريد فصلها إلى commits منطقية.\n\nراجع git diff --staged قبل commit للتأكد من أن staging area تحتوي ما تقصده فقط. لا تضف ملفات إعداد محلية أو مخرجات بناء بالخطأ، واستخدم .gitignore للملفات التي لا ينبغي تتبعها مستقبلاً.",
+          "codeExamples": [
+            "git add -p"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_gh_l1_staging",
+            "title": "اختبار: اختيار أجزاء من التعديل",
+            "questions": [
+              {
+                "id": "q_gh_l1_staging",
+                "question": "ما فائدة git add -p؟",
+                "questionAr": "ما فائدة git add -p؟",
+                "options": [
+                  "اختيار أجزاء من التغييرات بشكل تفاعلي",
+                  "حذف كل الفروع",
+                  "رفع الملفات مباشرة إلى GitHub"
+                ],
+                "optionsAr": [
+                  "اختيار أجزاء من التغييرات بشكل تفاعلي",
+                  "حذف كل الفروع",
+                  "رفع الملفات مباشرة إلى GitHub"
+                ],
+                "correctIndex": 0,
+                "explanation": "اختيار أجزاء من التغييرات بشكل تفاعلي",
+                "explanationAr": "الإجابة الصحيحة: اختيار أجزاء من التغييرات بشكل تفاعلي"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_l1_remote",
+          "title": "إدارة المستودعات البعيدة",
+          "titleAr": "إدارة المستودعات البعيدة",
+          "content": "إدارة المستودعات البعيدة",
+          "contentAr": "يمثل remote اسماً مختصراً لعنوان مستودع بعيد، وغالباً يسمى origin. استخدم git remote -v لرؤية عناوين الجلب والرفع، وgit remote add لإضافة مستودع، وgit fetch لجلب معلوماته دون دمجها تلقائياً.\n\nقد تستخدم upstream للإشارة إلى المستودع الأصلي عند العمل عبر fork. تحقق من وجهة push قبل رفع commits، خاصة إذا كان لديك أكثر من remote أو نسخ خاصة وعامة من المشروع.",
+          "codeExamples": [
+            "git remote -v\ngit remote add upstream https://github.com/original/project.git"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_gh_l1_remote",
+            "title": "اختبار: إدارة المستودعات البعيدة",
+            "questions": [
+              {
+                "id": "q_gh_l1_remote",
+                "question": "أي أمر يعرض عناوين remotes؟",
+                "questionAr": "أي أمر يعرض عناوين remotes؟",
+                "options": [
+                  "git remote -v",
+                  "git branch -a",
+                  "git show --stat"
+                ],
+                "optionsAr": [
+                  "git remote -v",
+                  "git branch -a",
+                  "git show --stat"
+                ],
+                "correctIndex": 0,
+                "explanation": "git remote -v",
+                "explanationAr": "الإجابة الصحيحة: git remote -v"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_l1_fetch",
+          "title": "جلب التحديثات دون دمج",
+          "titleAr": "جلب التحديثات دون دمج",
+          "content": "جلب التحديثات دون دمج",
+          "contentAr": "يجلب git fetch commits ومراجع الفروع البعيدة إلى المستودع المحلي دون تعديل ملفات العمل الحالية. يمنحك فرصة لمراجعة ما وصل قبل الدمج أو إعادة ترتيب commits. بعد fetch يمكنك مقارنة HEAD مع origin/main أو فتح سجل الفرع البعيد.\n\nهذه الخطوة أكثر أماناً عندما تريد معرفة ما تغير قبل تحديث فرعك. لا تخلط بين fetch وpull؛ فالأخير يجلب ثم يدمج أو يعيد ترتيب التغييرات وفق الإعداد.",
+          "codeExamples": [
+            "git fetch origin\ngit log HEAD..origin/main --oneline"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_gh_l1_fetch",
+            "title": "اختبار: جلب التحديثات دون دمج",
+            "questions": [
+              {
+                "id": "q_gh_l1_fetch",
+                "question": "هل يغير git fetch ملفات العمل مباشرة؟",
+                "questionAr": "هل يغير git fetch ملفات العمل مباشرة؟",
+                "options": [
+                  "لا، يجلب المراجع والتاريخ فقط",
+                  "نعم، يستبدل كل الملفات",
+                  "يحذف الفرع الحالي"
+                ],
+                "optionsAr": [
+                  "لا، يجلب المراجع والتاريخ فقط",
+                  "نعم، يستبدل كل الملفات",
+                  "يحذف الفرع الحالي"
+                ],
+                "correctIndex": 0,
+                "explanation": "لا، يجلب المراجع والتاريخ فقط",
+                "explanationAr": "الإجابة الصحيحة: لا، يجلب المراجع والتاريخ فقط"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_l1_restore",
+          "title": "استعادة التغييرات",
+          "titleAr": "استعادة التغييرات",
+          "content": "استعادة التغييرات",
+          "contentAr": "تستطيع git restore إعادة ملف إلى نسخة من working tree أو staging area بحسب الخيارات. استخدم --staged لإخراج ملف من staging دون حذف تعديلاته المحلية، واستخدمه بحذر لأن استعادة ملف من دون مصدر آخر قد تفقد تغييرات غير محفوظة.\n\nقبل الاستعادة راجع git diff أو أنشئ commit أو stash إذا كانت التغييرات مهمة. لا تستخدم أوامر حذف جماعية دون معرفة الملفات التي ستتأثر.",
+          "codeExamples": [
+            "git restore --staged lib/main.dart"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_gh_l1_restore",
+            "title": "اختبار: استعادة التغييرات",
+            "questions": [
+              {
+                "id": "q_gh_l1_restore",
+                "question": "ما أثر git restore --staged؟",
+                "questionAr": "ما أثر git restore --staged؟",
+                "options": [
+                  "إلغاء تجهيز الملف مع إبقاء تعديلاته",
+                  "حذف الملف نهائياً",
+                  "رفع الملف إلى remote"
+                ],
+                "optionsAr": [
+                  "إلغاء تجهيز الملف مع إبقاء تعديلاته",
+                  "حذف الملف نهائياً",
+                  "رفع الملف إلى remote"
+                ],
+                "correctIndex": 0,
+                "explanation": "إلغاء تجهيز الملف مع إبقاء تعديلاته",
+                "explanationAr": "الإجابة الصحيحة: إلغاء تجهيز الملف مع إبقاء تعديلاته"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gh_l2",
+      "name": "متوسط",
+      "nameAr": "متوسط",
+      "description": "متوسط",
+      "order": 2,
+      "requiredExamId": "gh_q1",
+      "lessons": [
+        {
+          "id": "gh_21",
+          "title": "الفروع Branches",
+          "titleAr": "الفروع Branches",
+          "content": "الفروع Branches",
+          "contentAr": "الفرع مؤشر متحرك إلى commit يسمح بتطوير ميزة بمعزل عن الفرع الرئيسي. أنشئ فرعاً باسم واضح، ونفذ التغييرات والاختبارات عليه، ثم افتح Pull Request للمراجعة. لا تجعل كل الأعمال مباشرة على main، لأن ذلك يصعّب عزل المخاطر ومراجعة التغييرات.\n\nاستخدم أسماء مثل feature/course-search أو fix/quiz-score، واحذف الفروع المؤقتة بعد دمجها عندما لا تعود مطلوبة. تذكر أن إنشاء فرع لا ينسخ الملفات فعلياً؛ إنه يشير إلى تاريخ مشترك حتى تضيف commits جديدة.",
+          "codeExamples": [
+            "git switch -c feature/course-search"
+          ],
+          "durationMinutes": 16,
+          "quiz": {
+            "id": "quiz_gh_21",
+            "title": "اختبار",
+            "questions": [
+              {
+                "id": "a",
+                "question": "فرع جديد؟",
+                "questionAr": "فرع جديد؟",
+                "options": [
+                  "checkout -b",
+                  "delete -b"
+                ],
+                "optionsAr": [
+                  "checkout -b",
+                  "delete -b"
+                ],
+                "correctIndex": 0,
+                "explanation": "checkout -b",
+                "explanationAr": "checkout -b"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_22",
+          "title": "حل التعارضات",
+          "titleAr": "حل التعارضات",
+          "content": "حل التعارضات",
+          "contentAr": "يحدث التعارض عندما لا يستطيع Git دمج تغييرات متزامنة تلقائياً. افتح الملفات التي أشار إليها git status، وافهم التعديلين قبل اختيار النتيجة؛ لا تحذف علامات التعارض آلياً دون مراجعة المنطق. بعد الحل شغّل الاختبارات ثم أضف الملفات وحضّر commit الدمج.\n\nقد يكون الاحتفاظ بكلا التعديلين هو الصحيح، أو اختيار أحدهما، أو إعادة كتابة جزء ثالث يجمع السلوكين. أخبر صاحب التغيير الآخر إذا كان القرار يؤثر على تصميم متفق عليه، ولا تعتبر اختفاء علامات التعارض دليلاً على صحة الحل.",
+          "codeExamples": [
+            "git status\ngit diff"
+          ],
+          "durationMinutes": 16,
+          "quiz": {
+            "id": "quiz_gh_22",
+            "title": "اختبار",
+            "questions": [
+              {
+                "id": "a",
+                "question": "بعد حل التعارض؟",
+                "questionAr": "بعد حل التعارض؟",
+                "options": [
+                  "add ثم commit",
+                  "حذف المستودع"
+                ],
+                "optionsAr": [
+                  "add ثم commit",
+                  "حذف المستودع"
+                ],
+                "correctIndex": 0,
+                "explanation": "add ثم commit",
+                "explanationAr": "add ثم commit"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_l2_merge",
+          "title": "دمج الفروع",
+          "titleAr": "دمج الفروع",
+          "content": "دمج الفروع",
+          "contentAr": "ينقل git merge تغييرات فرع إلى الفرع الحالي، وقد ينشئ merge commit يحفظ تاريخ التفرع. قبل الدمج حدّث معلومات remote وافحص الفرق وشغّل الاختبارات. الدمج ليس مجرد إنهاء عمل؛ يجب التأكد من أن السلوك الناتج يجمع التغييرات دون كسر المتطلبات.\n\nإذا حدث تعارض، حلّه في الملفات ثم أضفها وأكمل الدمج. لا تستخدم --no-ff أو --squash إلا وفق سياسة المشروع لأن لكل خيار أثراً على شكل التاريخ.",
+          "codeExamples": [
+            "git switch main\ngit merge --no-ff feature/search"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_gh_l2_merge",
+            "title": "اختبار: دمج الفروع",
+            "questions": [
+              {
+                "id": "q_gh_l2_merge",
+                "question": "ما الذي يحفظه merge commit عادةً؟",
+                "questionAr": "ما الذي يحفظه merge commit عادةً؟",
+                "options": [
+                  "تاريخ دمج الفرعين",
+                  "نسخة من الملفات فقط دون تاريخ",
+                  "إعدادات محرر النصوص"
+                ],
+                "optionsAr": [
+                  "تاريخ دمج الفرعين",
+                  "نسخة من الملفات فقط دون تاريخ",
+                  "إعدادات محرر النصوص"
+                ],
+                "correctIndex": 0,
+                "explanation": "تاريخ دمج الفرعين",
+                "explanationAr": "الإجابة الصحيحة: تاريخ دمج الفرعين"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_l2_rebase",
+          "title": "إعادة ترتيب commits",
+          "titleAr": "إعادة ترتيب commits",
+          "content": "إعادة ترتيب commits",
+          "contentAr": "يعيد git rebase تطبيق commits فرعك فوق قاعدة أحدث، ما ينتج تاريخاً خطياً غالباً. استخدمه لتحديث فرع feature محلياً عندما لا يكون تاريخ commits قد شارك مع آخرين. أثناء rebase قد تظهر تعارضات يجب حلها لكل commit متأثر.\n\nلا تعِد كتابة تاريخ فرع مشترك دون تنسيق، لأن ذلك يغير معرفات commits ويجعل نسخ الآخرين متباعدة. بعد نجاح rebase شغّل الاختبارات، واستخدم force-with-lease فقط عند الضرورة وبعد فهم سياسة الفريق.",
+          "codeExamples": [
+            "git fetch origin\ngit rebase origin/main"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_gh_l2_rebase",
+            "title": "اختبار: إعادة ترتيب commits",
+            "questions": [
+              {
+                "id": "q_gh_l2_rebase",
+                "question": "متى يكون rebase مناسباً غالباً؟",
+                "questionAr": "متى يكون rebase مناسباً غالباً؟",
+                "options": [
+                  "لتحديث فرع شخصي غير مشترك",
+                  "لمحو كل تاريخ المشروع",
+                  "لرفع ملفات دون commit"
+                ],
+                "optionsAr": [
+                  "لتحديث فرع شخصي غير مشترك",
+                  "لمحو كل تاريخ المشروع",
+                  "لرفع ملفات دون commit"
+                ],
+                "correctIndex": 0,
+                "explanation": "لتحديث فرع شخصي غير مشترك",
+                "explanationAr": "الإجابة الصحيحة: لتحديث فرع شخصي غير مشترك"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_l2_stash",
+          "title": "حفظ العمل مؤقتاً",
+          "titleAr": "حفظ العمل مؤقتاً",
+          "content": "حفظ العمل مؤقتاً",
+          "contentAr": "يحفظ git stash التعديلات المحلية مؤقتاً عندما تحتاج إلى الانتقال إلى فرع آخر دون إنشاء commit غير مكتمل. استخدم stash push مع رسالة وصفية، ثم stash list لمعرفة العناصر المحفوظة وstash pop لاستعادتها.\n\nلا تعتبر stash نسخة احتياطية دائمة؛ قد تنسى محتواها أو يحدث تعارض عند استعادتها. عندما يكون العمل مهماً أو طويلاً، يفضل إنشاء commit واضح على فرع مؤقت بدلاً من الاعتماد على stash وحده.",
+          "codeExamples": [
+            "git stash push -m \"work in progress\"\ngit stash list"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_gh_l2_stash",
+            "title": "اختبار: حفظ العمل مؤقتاً",
+            "questions": [
+              {
+                "id": "q_gh_l2_stash",
+                "question": "أي أمر يعيد آخر stash ويحذفه من القائمة عند النجاح؟",
+                "questionAr": "أي أمر يعيد آخر stash ويحذفه من القائمة عند النجاح؟",
+                "options": [
+                  "git stash pop",
+                  "git stash clear",
+                  "git stash show"
+                ],
+                "optionsAr": [
+                  "git stash pop",
+                  "git stash clear",
+                  "git stash show"
+                ],
+                "correctIndex": 0,
+                "explanation": "git stash pop",
+                "explanationAr": "الإجابة الصحيحة: git stash pop"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_l2_tags",
+          "title": "وسوم الإصدارات",
+          "titleAr": "وسوم الإصدارات",
+          "content": "وسوم الإصدارات",
+          "contentAr": "تستخدم Git tags للإشارة إلى نقطة ثابتة في تاريخ المشروع، وغالباً لتحديد إصدار مثل v1.2.0. الوسم المشروح annotated tag يخزن معلومات إضافية عن الإصدار ويمكن توقيعه، بينما lightweight tag مجرد مرجع بسيط.\n\nأنشئ الوسم بعد اكتمال الاختبارات ومراجعة سجل التغييرات. ارفع الوسوم إلى remote عند الحاجة باستخدام git push origin tagName أو git push --tags، ولا تعِد استخدام اسم إصدار سبق نشره.",
+          "codeExamples": [
+            "git tag -a v1.0.0 -m \"First release\""
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_gh_l2_tags",
+            "title": "اختبار: وسوم الإصدارات",
+            "questions": [
+              {
+                "id": "q_gh_l2_tags",
+                "question": "أي نوع Tag يخزن رسالة ومعلومات المؤلف والتاريخ؟",
+                "questionAr": "أي نوع Tag يخزن رسالة ومعلومات المؤلف والتاريخ؟",
+                "options": [
+                  "Annotated tag",
+                  "Lightweight branch",
+                  "Remote alias"
+                ],
+                "optionsAr": [
+                  "Annotated tag",
+                  "Lightweight branch",
+                  "Remote alias"
+                ],
+                "correctIndex": 0,
+                "explanation": "Annotated tag",
+                "explanationAr": "الإجابة الصحيحة: Annotated tag"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gh_l3",
+      "name": "متقدم",
+      "nameAr": "متقدم",
+      "description": "متقدم",
+      "order": 3,
+      "requiredExamId": "gh_q2",
+      "lessons": [
+        {
+          "id": "gh_31",
+          "title": "Pull Request",
+          "titleAr": "Pull Request",
+          "content": "Pull Request",
+          "contentAr": "يقدم Pull Request مقارنة بين فرع مصدر وفرع هدف ويتيح مناقشة التغيير ومراجعة الكود وتشغيل الفحوصات قبل الدمج. اكتب وصفاً يوضح المشكلة والحل وطريقة الاختبار والمخاطر المحتملة. اربط الطلب بـ Issue إن كان مرتبطاً بعمل متتبع.\n\nقسّم التغيير الكبير إلى طلبات صغيرة عندما يمكن ذلك، وأرفق لقطات شاشة للتعديلات المرئية. لا تدمج PR لمجرد أن الفحوصات نجحت؛ راجع المنطق والتوافق والاختبارات وطلبات المراجعين أولاً.",
+          "codeExamples": [
+            "# افتح Pull Request من فرع feature إلى main"
+          ],
+          "durationMinutes": 16,
+          "quiz": {
+            "id": "quiz_gh_31",
+            "title": "اختبار",
+            "questions": [
+              {
+                "id": "a",
+                "question": "مراجعة على GitHub؟",
+                "questionAr": "مراجعة على GitHub؟",
+                "options": [
+                  "Pull Request",
+                  "Force push دائماً"
+                ],
+                "optionsAr": [
+                  "Pull Request",
+                  "Force push دائماً"
+                ],
+                "correctIndex": 0,
+                "explanation": "Pull Request",
+                "explanationAr": "Pull Request"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_32",
+          "title": "gitignore",
+          "titleAr": "gitignore",
+          "content": "gitignore",
+          "contentAr": "يحدد .gitignore الملفات والمجلدات التي لا ينبغي تتبعها، مثل ملفات البناء والملفات المحلية والأسرار. أضف القواعد مبكراً، لكن تذكر أن gitignore لا يوقف تتبع ملف سبق إضافته إلى Git؛ تحتاج إلى إزالته من الفهرس مع إبقائه محلياً.\n\nلا تستخدم .gitignore كوسيلة لإخفاء سر تم رفعه بالفعل. إذا تسرب مفتاح، أبطله ودوّره فوراً ثم عالج تاريخ المستودع وفق سياسة الفريق. افصل الإعدادات العامة عن ملفات الأسرار المحلية.",
+          "codeExamples": [
+            "build/\n.env\n*.jks"
+          ],
+          "durationMinutes": 16,
+          "quiz": {
+            "id": "quiz_gh_32",
+            "title": "اختبار",
+            "questions": [
+              {
+                "id": "a",
+                "question": "تجاهل ملفات؟",
+                "questionAr": "تجاهل ملفات؟",
+                "options": [
+                  ".gitignore",
+                  ".deleteall"
+                ],
+                "optionsAr": [
+                  ".gitignore",
+                  ".deleteall"
+                ],
+                "correctIndex": 0,
+                "explanation": ".gitignore",
+                "explanationAr": ".gitignore"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_l3_reviews",
+          "title": "مراجعة الكود",
+          "titleAr": "مراجعة الكود",
+          "content": "مراجعة الكود",
+          "contentAr": "تراجع مراجعة الكود صحة التغيير ووضوحه وقابليته للصيانة والاختبار، ولا تقتصر على تنسيق الأسطر. اكتب تعليقاً محدداً يشرح المشكلة والأثر والاقتراح، وميّز بين خطأ يمنع الدمج واقتراح تحسين اختياري.\n\nعلى صاحب التغيير الرد على الملاحظات وتحديث الفرع ثم إعادة تشغيل الفحوصات. راجع السياق الكامل ولا تكتفِ بمقتطف diff عندما يتطلب الحكم فهم تدفق البيانات أو سلوك النظام.",
+          "codeExamples": [
+            "# اطلب مراجعة من تبويب Reviewers في Pull Request"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_gh_l3_reviews",
+            "title": "اختبار: مراجعة الكود",
+            "questions": [
+              {
+                "id": "q_gh_l3_reviews",
+                "question": "ما الهدف الأساسي من مراجعة Pull Request؟",
+                "questionAr": "ما الهدف الأساسي من مراجعة Pull Request؟",
+                "options": [
+                  "تقليل الأخطاء وتحسين جودة التغيير",
+                  "زيادة عدد commits",
+                  "استبدال الاختبارات دائماً"
+                ],
+                "optionsAr": [
+                  "تقليل الأخطاء وتحسين جودة التغيير",
+                  "زيادة عدد commits",
+                  "استبدال الاختبارات دائماً"
+                ],
+                "correctIndex": 0,
+                "explanation": "تقليل الأخطاء وتحسين جودة التغيير",
+                "explanationAr": "الإجابة الصحيحة: تقليل الأخطاء وتحسين جودة التغيير"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_l3_checks",
+          "title": "الفحوصات المطلوبة",
+          "titleAr": "الفحوصات المطلوبة",
+          "content": "الفحوصات المطلوبة",
+          "contentAr": "يمكن حماية الفرع بجعل فحوصات CI ومراجعة واحدة أو أكثر شروطاً للدمج. شغّل الاختبارات والتحليل والبناء تلقائياً عند فتح Pull Request، واجعل أسماء الفحوصات مستقرة حتى يمكن اختيارها في قواعد الحماية.\n\nلا تتجاهل فشل CI لمجرد أن التغيير يبدو بسيطاً. افحص سجل الخطأ وأعد إنتاجه محلياً عند الحاجة، ثم أصلح السبب. الفحوصات الآلية لا تغني عن مراجعة منطقية أو اختبار يدوي للواجهات والأجهزة.",
+          "codeExamples": [
+            "flutter test\nflutter analyze"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_gh_l3_checks",
+            "title": "اختبار: الفحوصات المطلوبة",
+            "questions": [
+              {
+                "id": "q_gh_l3_checks",
+                "question": "ما فائدة Required status checks؟",
+                "questionAr": "ما فائدة Required status checks؟",
+                "options": [
+                  "منع الدمج قبل نجاح فحوصات محددة",
+                  "حذف التعليقات",
+                  "تغيير اسم الفرع"
+                ],
+                "optionsAr": [
+                  "منع الدمج قبل نجاح فحوصات محددة",
+                  "حذف التعليقات",
+                  "تغيير اسم الفرع"
+                ],
+                "correctIndex": 0,
+                "explanation": "منع الدمج قبل نجاح فحوصات محددة",
+                "explanationAr": "الإجابة الصحيحة: منع الدمج قبل نجاح فحوصات محددة"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_l3_release",
+          "title": "إصدار نسخة",
+          "titleAr": "إصدار نسخة",
+          "content": "إصدار نسخة",
+          "contentAr": "يتطلب إصدار نسخة موثوقة اختيار رقم إصدار واضح، وإنشاء tag، وكتابة ملاحظات توضح الميزات والإصلاحات والتغييرات غير المتوافقة. اربط الإصدار بملفات البناء المناسبة، واحتفظ بمصدر قابل لإعادة البناء من commit معروف.\n\nلا تنشر Artifact تجريبياً على أنه إصدار إنتاجي. تحقق من التوقيع ومصدر الملف والاختبارات، واحتفظ بخطة للرجوع أو إصدار تصحيح عند اكتشاف مشكلة بعد النشر.",
+          "codeExamples": [
+            "git tag -a v1.0.0 -m \"Release 1.0.0\"\ngit push origin v1.0.0"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_gh_l3_release",
+            "title": "اختبار: إصدار نسخة",
+            "questions": [
+              {
+                "id": "q_gh_l3_release",
+                "question": "ما الذي يحدد نقطة مصدر الإصدار في Git؟",
+                "questionAr": "ما الذي يحدد نقطة مصدر الإصدار في Git؟",
+                "options": [
+                  "Tag على commit محدد",
+                  "اسم مجلد محلي",
+                  "رسالة بريد إلكتروني"
+                ],
+                "optionsAr": [
+                  "Tag على commit محدد",
+                  "اسم مجلد محلي",
+                  "رسالة بريد إلكتروني"
+                ],
+                "correctIndex": 0,
+                "explanation": "Tag على commit محدد",
+                "explanationAr": "الإجابة الصحيحة: Tag على commit محدد"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_l3_issue_templates",
+          "title": "إدارة Issues",
+          "titleAr": "إدارة Issues",
+          "content": "إدارة Issues",
+          "contentAr": "تساعد Issues على توثيق العيوب والميزات والمهام. اكتب خطوات إعادة إنتاج واضحة، والسلوك المتوقع والفعلي، وبيئة التشغيل، ولقطات أو سجلات منزوعة الأسرار عند الحاجة. استخدم Labels وMilestones لتنظيم الأولويات وربط العمل بطلبات السحب.\n\nلا تضع كلمات مرور أو بيانات مستخدمين أو رموز وصول داخل Issue عام. اختر مستودعاً خاصاً أو قناة آمنة عند مشاركة تفاصيل حساسة، وقلل المعلومات الشخصية في التقارير.",
+          "codeExamples": [
+            "# Bug report: steps, expected result, actual result"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_gh_l3_issue_templates",
+            "title": "اختبار: إدارة Issues",
+            "questions": [
+              {
+                "id": "q_gh_l3_issue_templates",
+                "question": "ما أهم عنصر يجعل تقرير العطل قابلاً لإعادة الإنتاج؟",
+                "questionAr": "ما أهم عنصر يجعل تقرير العطل قابلاً لإعادة الإنتاج؟",
+                "options": [
+                  "خطوات واضحة وبيئة التشغيل",
+                  "اسم صاحب التقرير فقط",
+                  "لون شعار المشروع"
+                ],
+                "optionsAr": [
+                  "خطوات واضحة وبيئة التشغيل",
+                  "اسم صاحب التقرير فقط",
+                  "لون شعار المشروع"
+                ],
+                "correctIndex": 0,
+                "explanation": "خطوات واضحة وبيئة التشغيل",
+                "explanationAr": "الإجابة الصحيحة: خطوات واضحة وبيئة التشغيل"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gh_l4",
+      "name": "احترافي",
+      "nameAr": "احترافي",
+      "description": "احترافي",
+      "order": 4,
+      "requiredExamId": "gh_q3",
+      "lessons": [
+        {
+          "id": "gh_41",
+          "title": "GitHub Actions",
+          "titleAr": "GitHub Actions",
+          "content": "GitHub Actions",
+          "contentAr": "تسمح GitHub Actions بتشغيل workflows عند أحداث مثل push وpull_request. يحدد ملف YAML الوظائف والخطوات والبيئة، ويمكن تشغيل تحليل الكود والاختبارات والبناء تلقائياً. اجعل الفحوصات المطلوبة جزءاً من مراجعة PR حتى لا يندمج تغيير يكسر التطبيق.\n\nاستخدم صلاحيات workflow الأقل حاجة، وثبّت إصدارات Actions عند الحاجة إلى تحكم أكبر في سلسلة التوريد. لا تطبع الأسرار في السجلات، واستخدم GitHub Secrets أو OIDC وفق نوع الخدمة. راقب مدة التشغيل وتجنب إعادة بناء الشيء نفسه دون داعٍ.",
+          "codeExamples": [
+            "name: tests\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4"
+          ],
+          "durationMinutes": 16,
+          "quiz": {
+            "id": "quiz_gh_41",
+            "title": "اختبار",
+            "questions": [
+              {
+                "id": "a",
+                "question": "أتمتة GitHub؟",
+                "questionAr": "أتمتة GitHub؟",
+                "options": [
+                  "Actions",
+                  "Paint"
+                ],
+                "optionsAr": [
+                  "Actions",
+                  "Paint"
+                ],
+                "correctIndex": 0,
+                "explanation": "Actions",
+                "explanationAr": "Actions"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_42",
+          "title": "الأمان في المستودع",
+          "titleAr": "الأمان في المستودع",
+          "content": "الأمان في المستودع",
+          "contentAr": "عامل المستودع كجزء من سطح الهجوم: راجع صلاحيات الأعضاء، وفعل المصادقة متعددة العوامل، واحمِ الفروع المهمة بقواعد مراجعة وفحوصات مطلوبة. استخدم Dependabot أو أدوات فحص الاعتماديات لمتابعة الثغرات، ولا تقبل تحديثاً آلياً دون تشغيل الاختبارات.\n\nإذا رُفع سر بالخطأ، أبطله فوراً حتى لو حذفت الملف في commit لاحق؛ التاريخ قد يبقى متاحاً. استخدم Secrets للـ CI، وراجع صلاحيات الرموز الممنوحة للتطبيقات الخارجية دورياً.",
+          "codeExamples": [
+            "# لا تضع مفاتيح الوصول في المستودع\n# استخدم Secrets وإدارة صلاحيات دقيقة"
+          ],
+          "durationMinutes": 16,
+          "quiz": {
+            "id": "quiz_gh_42",
+            "title": "اختبار",
+            "questions": [
+              {
+                "id": "a",
+                "question": "أسرار CI؟",
+                "questionAr": "أسرار CI؟",
+                "options": [
+                  "Secrets",
+                  "README فقط"
+                ],
+                "optionsAr": [
+                  "Secrets",
+                  "README فقط"
+                ],
+                "correctIndex": 0,
+                "explanation": "Secrets",
+                "explanationAr": "Secrets"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_l4_branch_protection",
+          "title": "حماية الفروع",
+          "titleAr": "حماية الفروع",
+          "content": "حماية الفروع",
+          "contentAr": "تمنع قواعد حماية الفروع التغييرات غير المراجعة على فروع مهمة. يمكن اشتراط Pull Request وفحوصات ناجحة ومنع force push والحذف، وتحديد عدد المراجعات المطلوبة. اختر السياسة وفق حجم الفريق ومخاطر المشروع حتى لا تتحول إلى عائق غير ضروري.\n\nراجع صلاحيات bypass بعناية، لأن منح تجاوز الحماية يضعف القاعدة. اختبر إعدادات الحماية على فرع تجريبي قبل تطبيقها على الفرع الرئيسي، ووثق طريقة التعامل مع الإصلاحات الطارئة.",
+          "codeExamples": [
+            "# Require pull requests and passing checks on main"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_gh_l4_branch_protection",
+            "title": "اختبار: حماية الفروع",
+            "questions": [
+              {
+                "id": "q_gh_l4_branch_protection",
+                "question": "ما الإجراء الذي يقلل خطر استبدال تاريخ main قسراً؟",
+                "questionAr": "ما الإجراء الذي يقلل خطر استبدال تاريخ main قسراً؟",
+                "options": [
+                  "منع force push",
+                  "السماح للجميع بالكتابة",
+                  "حذف الفحوصات"
+                ],
+                "optionsAr": [
+                  "منع force push",
+                  "السماح للجميع بالكتابة",
+                  "حذف الفحوصات"
+                ],
+                "correctIndex": 0,
+                "explanation": "منع force push",
+                "explanationAr": "الإجابة الصحيحة: منع force push"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_l4_dependabot",
+          "title": "تحديث الاعتماديات",
+          "titleAr": "تحديث الاعتماديات",
+          "content": "تحديث الاعتماديات",
+          "contentAr": "تساعد أدوات مثل Dependabot على اكتشاف تحديثات الاعتماديات وفتح Pull Requests تلقائياً. لا تدمج كل تحديث دون فحص؛ راجع سجل التغيير والتوافق وشغّل الاختبارات وتحليل الثغرات. صنف التحديثات الأمنية بحسب الخطورة وسرعة المعالجة المطلوبة.\n\nثبّت نسخ الاعتماديات عبر ملفات lock حيث ينطبق ذلك، وقلل الاعتماديات غير الضرورية. عند ظهور ثغرة، حدّث الحزمة إلى نسخة آمنة وتحقق من عدم إدخال تغيير سلوكي يكسر التطبيق.",
+          "codeExamples": [
+            "# Enable dependency update alerts and version updates"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_gh_l4_dependabot",
+            "title": "اختبار: تحديث الاعتماديات",
+            "questions": [
+              {
+                "id": "q_gh_l4_dependabot",
+                "question": "ما الذي يجب فعله قبل دمج تحديث اعتماد آلي؟",
+                "questionAr": "ما الذي يجب فعله قبل دمج تحديث اعتماد آلي؟",
+                "options": [
+                  "مراجعة التغيير وتشغيل الاختبارات",
+                  "دمجه دائماً دون فحص",
+                  "حذف ملف lock"
+                ],
+                "optionsAr": [
+                  "مراجعة التغيير وتشغيل الاختبارات",
+                  "دمجه دائماً دون فحص",
+                  "حذف ملف lock"
+                ],
+                "correctIndex": 0,
+                "explanation": "مراجعة التغيير وتشغيل الاختبارات",
+                "explanationAr": "الإجابة الصحيحة: مراجعة التغيير وتشغيل الاختبارات"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_l4_secrets",
+          "title": "إدارة الأسرار",
+          "titleAr": "إدارة الأسرار",
+          "content": "إدارة الأسرار",
+          "contentAr": "استخدم GitHub Secrets أو متغيرات بيئة محمية لتمرير مفاتيح CI إلى خطوات محددة. امنح الرمز أقل صلاحيات ممكنة وحدد نطاقه ومدة صلاحيته، ولا تطبع قيمته في السجلات. عند تسرب سر، أبطله ودوّره فوراً ولا تعتمد على حذفه من آخر commit.\n\nافصل أسرار التطوير والاختبار والإنتاج، ولا تشارك مفاتيح التوقيع في Issues أو Pull Requests من مساهمين غير موثوقين. استخدم OIDC عندما تدعم الخدمة ذلك لتجنب تخزين مفاتيح طويلة العمر.",
+          "codeExamples": [
+            "${{ secrets.DEPLOY_TOKEN }}"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_gh_l4_secrets",
+            "title": "اختبار: إدارة الأسرار",
+            "questions": [
+              {
+                "id": "q_gh_l4_secrets",
+                "question": "أين تحفظ قيمة سر CI؟",
+                "questionAr": "أين تحفظ قيمة سر CI؟",
+                "options": [
+                  "GitHub Secrets",
+                  "ملف README عام",
+                  "اسم الفرع"
+                ],
+                "optionsAr": [
+                  "GitHub Secrets",
+                  "ملف README عام",
+                  "اسم الفرع"
+                ],
+                "correctIndex": 0,
+                "explanation": "GitHub Secrets",
+                "explanationAr": "الإجابة الصحيحة: GitHub Secrets"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gh_l4_contributing",
+          "title": "قواعد المساهمة",
+          "titleAr": "قواعد المساهمة",
+          "content": "قواعد المساهمة",
+          "contentAr": "يحدد CONTRIBUTING.md طريقة إعداد بيئة التطوير وتشغيل الاختبارات ومعايير الرسائل وفتح Pull Requests. تساعد القواعد الواضحة المساهمين الجدد على إرسال تغييرات متوافقة مع أسلوب المشروع، وتقلل النقاش المتكرر حول التنسيق والتسمية.\n\nأضف تعليمات خاصة بالمشروع فقط، وحدثها عندما تتغير أوامر البناء. اجعل README يشرح البدء السريع، بينما يوضح دليل المساهمة تفاصيل سير العمل والمراجعة والإبلاغ عن المشكلات.",
+          "codeExamples": [
+            "# See CONTRIBUTING.md for setup, tests and PR guidelines"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_gh_l4_contributing",
+            "title": "اختبار: قواعد المساهمة",
+            "questions": [
+              {
+                "id": "q_gh_l4_contributing",
+                "question": "ما الغرض من CONTRIBUTING.md؟",
+                "questionAr": "ما الغرض من CONTRIBUTING.md؟",
+                "options": [
+                  "توحيد طريقة المساهمة بالمشروع",
+                  "تخزين مفاتيح الإنتاج",
+                  "استبدال README"
+                ],
+                "optionsAr": [
+                  "توحيد طريقة المساهمة بالمشروع",
+                  "تخزين مفاتيح الإنتاج",
+                  "استبدال README"
+                ],
+                "correctIndex": 0,
+                "explanation": "توحيد طريقة المساهمة بالمشروع",
+                "explanationAr": "الإجابة الصحيحة: توحيد طريقة المساهمة بالمشروع"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "id": "gh_q1",
+      "title": "q1",
+      "titleAr": "اختبار الربع الأول",
+      "type": "q1",
+      "passPercent": 60,
+      "requiredLevelIds": [
+        "gh_l0"
+      ],
+      "questions": [
+        {
+          "id": "a",
+          "question": "Git؟",
+          "questionAr": "Git؟",
+          "options": [
+            "تحكم بالإصدارات",
+            "متصفح"
+          ],
+          "optionsAr": [
+            "تحكم بالإصدارات",
+            "متصفح"
+          ],
+          "correctIndex": 0,
+          "explanation": "تحكم بالإصدارات",
+          "explanationAr": "تحكم بالإصدارات"
+        }
+      ]
+    },
+    {
+      "id": "gh_q2",
+      "title": "q2",
+      "titleAr": "اختبار الربع الثاني",
+      "type": "q2",
+      "passPercent": 60,
+      "requiredLevelIds": [
+        "gh_l1",
+        "gh_l2"
+      ],
+      "questions": [
+        {
+          "id": "a",
+          "question": "فرع جديد؟",
+          "questionAr": "فرع جديد؟",
+          "options": [
+            "checkout -b",
+            "delete -b"
+          ],
+          "optionsAr": [
+            "checkout -b",
+            "delete -b"
+          ],
+          "correctIndex": 0,
+          "explanation": "checkout -b",
+          "explanationAr": "checkout -b"
+        }
+      ]
+    },
+    {
+      "id": "gh_q3",
+      "title": "q3",
+      "titleAr": "اختبار الربع الثالث",
+      "type": "q3",
+      "passPercent": 65,
+      "requiredLevelIds": [
+        "gh_l3"
+      ],
+      "questions": [
+        {
+          "id": "a",
+          "question": "مراجعة؟",
+          "questionAr": "مراجعة؟",
+          "options": [
+            "Pull Request",
+            "Force push"
+          ],
+          "optionsAr": [
+            "Pull Request",
+            "Force push"
+          ],
+          "correctIndex": 0,
+          "explanation": "Pull Request",
+          "explanationAr": "Pull Request"
+        }
+      ]
+    },
+    {
+      "id": "gh_final",
+      "title": "final",
+      "titleAr": "الاختبار النهائي",
+      "type": "final",
+      "passPercent": 70,
+      "requiredLevelIds": [
+        "gh_l4"
+      ],
+      "questions": [
+        {
+          "id": "a",
+          "question": "أتمتة؟",
+          "questionAr": "أتمتة؟",
+          "options": [
+            "Actions",
+            "Paint"
+          ],
+          "optionsAr": [
+            "Actions",
+            "Paint"
+          ],
+          "correctIndex": 0,
+          "explanation": "Actions",
+          "explanationAr": "Actions"
+        }
+      ]
+    }
+  ]
+}

@@ -23,6 +23,7 @@ class _QuizScreenState extends State<QuizScreen> {
   bool answered = false;
   int score = 0;
   bool finished = false;
+  bool isFinishing = false;
 
   Color get color => Color(widget.language.colorValue);
 
@@ -39,20 +40,42 @@ class _QuizScreenState extends State<QuizScreen> {
     });
   }
 
-  void nextQuestion() {
+  Future<void> nextQuestion() async {
+    if (isFinishing) return;
     if (currentIndex < questions.length - 1) {
       setState(() {
         currentIndex++;
         selectedOption = null;
         answered = false;
       });
-    } else {
+      return;
+    }
+
+    if (questions.isEmpty) return;
+    final pct = score / questions.length;
+    setState(() => isFinishing = true);
+    try {
+      await ProgressService.saveScore(widget.lesson.id, pct);
+      // A lesson is counted as completed only after passing its quiz.
+      if (pct >= 0.6) {
+        await ProgressService.markCompleted(widget.lesson.id);
+      }
+      if (!mounted) return;
       setState(() {
         finished = true;
       });
-      final pct = score / questions.length;
-      ProgressService.markCompleted(widget.lesson.id);
-      ProgressService.saveScore(widget.lesson.id, pct);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'تعذر حفظ النتيجة. تحقق من مساحة التخزين ثم حاول مجدداً.',
+            style: GoogleFonts.cairo(),
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => isFinishing = false);
     }
   }
 
@@ -68,6 +91,7 @@ class _QuizScreenState extends State<QuizScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (questions.isEmpty) return _buildEmptyQuizScreen();
     if (finished) {
       return _buildResultScreen();
     }
@@ -191,7 +215,7 @@ class _QuizScreenState extends State<QuizScreen> {
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: nextQuestion,
+                  onPressed: isFinishing ? null : nextQuestion,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: color,
                     padding: const EdgeInsets.symmetric(vertical: 14),
@@ -199,18 +223,58 @@ class _QuizScreenState extends State<QuizScreen> {
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  child: Text(
-                    currentIndex < questions.length - 1
-                        ? 'السؤال التالي'
-                        : 'عرض النتيجة',
-                    style: GoogleFonts.cairo(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+                  child: isFinishing
+                      ? const SizedBox(
+                          width: 22,
+                          height: 22,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : Text(
+                          currentIndex < questions.length - 1
+                              ? 'السؤال التالي'
+                              : 'عرض النتيجة',
+                          style: GoogleFonts.cairo(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                 ),
               ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEmptyQuizScreen() {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('الاختبار غير متاح'),
+        backgroundColor: color,
+      ),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.quiz_outlined, size: 56, color: Colors.grey),
+              const SizedBox(height: 16),
+              Text(
+                'لا توجد أسئلة في هذا الاختبار حالياً.',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.cairo(fontSize: 18),
+              ),
+              const SizedBox(height: 16),
+              OutlinedButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text('العودة إلى الدرس', style: GoogleFonts.cairo()),
+              ),
+            ],
+          ),
         ),
       ),
     );

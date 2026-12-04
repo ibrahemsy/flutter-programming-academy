@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../data/course_data.dart';
+import '../data/course_repository.dart';
 import '../models/models.dart';
 import '../services/progress_service.dart';
 import 'language_screen.dart';
@@ -13,51 +13,159 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  List<ProgrammingLanguage> courses = [];
   Map<String, double> progressMap = {};
   int totalCompleted = 0;
   int totalLessons = 0;
   bool loading = true;
+  String? loadError;
+  String searchQuery = '';
+  final TextEditingController _searchController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    _loadProgress();
+    _loadCourses();
   }
 
-  Future<void> _loadProgress() async {
-    final completed = await ProgressService.getCompletedLessons();
-    final map = <String, double>{};
-    int allLessons = 0;
-    int allDone = 0;
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
-    for (final lang in allLanguages) {
-      final ids = <String>[];
-      for (final level in lang.levels) {
-        for (final lesson in level.lessons) {
-          ids.add(lesson.id);
-        }
-      }
-      allLessons += ids.length;
-      final done = ids.where((id) => completed.contains(id)).length;
-      allDone += done;
-      map[lang.id] = ids.isEmpty ? 0.0 : done / ids.length;
-    }
-
+  Future<void> _loadCourses() async {
     if (mounted) {
       setState(() {
+        loading = true;
+        loadError = null;
+      });
+    }
+    try {
+      final loadedCourses = await CourseRepository.loadAll();
+      final completed = await ProgressService.getCompletedLessons();
+      final map = <String, double>{};
+      int allLessons = 0;
+      int allDone = 0;
+
+      for (final course in loadedCourses) {
+        final ids = <String>[];
+        for (final level in course.levels) {
+          for (final lesson in level.lessons) {
+            ids.add(lesson.id);
+          }
+        }
+        allLessons += ids.length;
+        final done = ids.where((id) => completed.contains(id)).length;
+        allDone += done;
+        map[course.id] = ids.isEmpty ? 0.0 : done / ids.length;
+      }
+
+      if (!mounted) return;
+      setState(() {
+        courses = loadedCourses;
         progressMap = map;
         totalCompleted = allDone;
         totalLessons = allLessons;
         loading = false;
+        loadError = null;
       });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        loading = false;
+        loadError = 'تعذر تحميل المناهج. تحقق من ملفات المحتوى ثم أعد المحاولة.';
+      });
+    }
+  }
+
+  Future<void> _refreshProgress() async {
+    try {
+      final completed = await ProgressService.getCompletedLessons();
+      final map = <String, double>{};
+      int allLessons = 0;
+      int allDone = 0;
+
+      for (final course in courses) {
+        final ids = course.levels
+            .expand((level) => level.lessons)
+            .map((lesson) => lesson.id)
+            .toList();
+        allLessons += ids.length;
+        final done = ids.where((id) => completed.contains(id)).length;
+        allDone += done;
+        map[course.id] = ids.isEmpty ? 0.0 : done / ids.length;
+      }
+
+      if (!mounted) return;
+      setState(() {
+        progressMap = map;
+        totalCompleted = allDone;
+        totalLessons = allLessons;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'تعذر تحديث تقدم التعلم. حاول فتح الصفحة مجدداً.',
+            style: GoogleFonts.cairo(),
+          ),
+        ),
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final query = searchQuery.trim().toLowerCase();
+    final filteredCourses = courses.where((course) {
+      if (query.isEmpty) return true;
+      return [course.nameAr, course.name, course.description, course.categoryAr]
+          .any((value) => value.toLowerCase().contains(query));
+    }).toList();
+
+    final grouped = <String, List<ProgrammingLanguage>>{};
+    for (final course in filteredCourses) {
+      grouped.putIfAbsent(course.categoryAr, () => []).add(course);
+    }
+
+    final courseWidgets = <Widget>[];
+    for (final section in grouped.entries) {
+      courseWidgets.add(
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 18, 4, 10),
+          child: Text(
+            section.key,
+            style: GoogleFonts.cairo(fontSize: 19, fontWeight: FontWeight.bold),
+          ),
+        ),
+      );
+      for (final course in section.value) {
+        courseWidgets.add(
+          LanguageCard(
+            language: course,
+            progress: progressMap[course.id] ?? 0.0,
+            onTap: () async {
+              await Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => LanguageScreen(language: course),
+                ),
+              );
+              if (mounted) await _refreshProgress();
+            },
+          ),
+        );
+      }
+    }
+
     return Scaffold(
-      body: CustomScrollView(
-        slivers: [
+      body: RefreshIndicator(
+        onRefresh: _loadCourses,
+        child: CustomScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          slivers: [
           SliverAppBar(
             expandedHeight: 220,
             pinned: true,
@@ -87,10 +195,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       const SizedBox(height: 6),
                       Text(
                         'تعلّم البرمجة خطوة بخطوة',
-                        style: GoogleFonts.cairo(
-                          color: Colors.white70,
-                          fontSize: 14,
-                        ),
+                        style: GoogleFonts.cairo(color: Colors.white70, fontSize: 14),
                       ),
                       if (!loading && totalLessons > 0) ...[
                         const SizedBox(height: 10),
@@ -113,18 +218,51 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 24, 20, 8),
               child: Text(
-                'اختر لغة البرمجة',
-                style: GoogleFonts.cairo(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
+                'اختر المجال الذي تريد تعلمه',
+                style: GoogleFonts.cairo(fontSize: 22, fontWeight: FontWeight.bold),
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+              child: TextField(
+                controller: _searchController,
+                textDirection: TextDirection.rtl,
+                onChanged: (value) => setState(() => searchQuery = value),
+                decoration: InputDecoration(
+                  hintText: 'ابحث عن منهج أو مجال...',
+                  hintStyle: GoogleFonts.cairo(color: Colors.grey[500]),
+                  prefixIcon: const Icon(Icons.search_rounded),
+                  suffixIcon: searchQuery.isEmpty
+                      ? null
+                      : IconButton(
+                          tooltip: 'مسح البحث',
+                          onPressed: () {
+                            _searchController.clear();
+                            setState(() => searchQuery = '');
+                          },
+                          icon: const Icon(Icons.close_rounded),
+                        ),
+                  filled: true,
+                  fillColor: Colors.grey[100],
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide.none,
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 14,
+                  ),
                 ),
+                style: GoogleFonts.cairo(fontSize: 15),
               ),
             ),
           ),
           SliverPadding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             sliver: loading
-                ? const ofiverToBoxAdapter(
+                ? const SliverToBoxAdapter(
                     child: Center(
                       child: Padding(
                         padding: EdgeInsets.all(40),
@@ -132,30 +270,63 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                   )
-                : SliverList(
-                    delegate: SliverChildBuilderDelegate(
-                      (context, index) {
-                        final lang = allLanguages[index];
-                        return LanguageCard(
-                          language: lang,
-                          progress: progressMap[lang.id] ?? 0.0,
-                          onTap: () async {
-                            await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => LanguageScreen(language: lang),
+                : loadError != null
+                    ? SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(
+                                Icons.cloud_off_rounded,
+                                size: 44,
+                                color: Colors.grey,
                               ),
-                            );
-                            _loadProgress();
-                          },
-                        );
-                      },
-                      childCount: allLanguages.length,
-                    ),
-                  ),
+                              const SizedBox(height: 12),
+                              Text(
+                                loadError!,
+                                textAlign: TextAlign.center,
+                                style: GoogleFonts.cairo(),
+                              ),
+                              const SizedBox(height: 16),
+                              FilledButton.icon(
+                                onPressed: () {
+                                  setState(() => loading = true);
+                                  _loadCourses();
+                                },
+                                icon: const Icon(Icons.refresh_rounded),
+                                label: Text(
+                                  'إعادة المحاولة',
+                                  style: GoogleFonts.cairo(),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      )
+                    : filteredCourses.isEmpty
+                        ? SliverToBoxAdapter(
+                            child: Padding(
+                              padding: const EdgeInsets.all(32),
+                              child: Column(
+                                children: [
+                                  const Icon(Icons.search_off_rounded, size: 42, color: Colors.grey),
+                                  const SizedBox(height: 10),
+                                  Text(
+                                    'لا توجد مناهج تطابق البحث',
+                                    style: GoogleFonts.cairo(color: Colors.grey[700]),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          )
+                        : SliverList(
+                            delegate: SliverChildListDelegate(courseWidgets),
+                          ),
           ),
-          const ofiverToBoxAdapter(child: SizedBox(height: 30)),
+          const SliverToBoxAdapter(child: SizedBox(height: 30)),
         ],
+        ),
       ),
     );
   }
