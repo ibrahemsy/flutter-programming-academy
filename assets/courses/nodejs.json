@@ -1678,8 +1678,7 @@
       "requiredLevelIds": [
         "nodejs_level_1",
         "nodejs_level_2",
-        "nodejs_level_3",
-        "nodejs_level_4"
+        "nodejs_level_3"
       ],
       "questions": [
         {
@@ -1874,8 +1873,7 @@
         "nodejs_level_1",
         "nodejs_level_2",
         "nodejs_level_3",
-        "nodejs_level_4",
-        "nodejs_level_5"
+        "nodejs_level_4"
       ],
       "questions": [
         {
