@@ -47,6 +47,10 @@
     "django.json",
     "go_libs.json",
     "kotlin_libs.json",
-    "nodejs.json"
+    "nodejs.json",
+    "email_professional.json",
+    "internet_skills.json",
+    "pc_maintenance.json",
+    "php_libs.json"
   ]
 }
