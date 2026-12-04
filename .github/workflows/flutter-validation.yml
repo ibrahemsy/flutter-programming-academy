@@ -9,9 +9,9 @@ on:
 permissions:
   contents: read
 
-# Keep only the newest validation run for each branch/event pair.
+# Keep push and pull-request validation independent, while cancelling superseded runs of the same event on a branch.
 concurrency:
-  group: flutter-validation-${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref_name }}
+  group: flutter-validation-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
