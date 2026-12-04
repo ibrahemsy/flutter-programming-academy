@@ -20,11 +20,18 @@ class _HomeScreenState extends State<HomeScreen> {
   bool loading = true;
   String? loadError;
   String searchQuery = '';
+  final TextEditingController _searchController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
     _loadCourses();
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   Future<void> _loadCourses() async {
@@ -220,6 +227,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
               child: TextField(
+                controller: _searchController,
                 textDirection: TextDirection.rtl,
                 onChanged: (value) => setState(() => searchQuery = value),
                 decoration: InputDecoration(
@@ -230,7 +238,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       ? null
                       : IconButton(
                           tooltip: 'مسح البحث',
-                          onPressed: () => setState(() => searchQuery = ''),
+                          onPressed: () {
+                            _searchController.clear();
+                            setState(() => searchQuery = '');
+                          },
                           icon: const Icon(Icons.close_rounded),
                         ),
                   filled: true,
