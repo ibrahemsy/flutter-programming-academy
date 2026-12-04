@@ -39,6 +39,10 @@
     "office_excel.json",
     "office_powerpoint.json",
     "data_entry.json",
-    "typing_skills.json"
+    "typing_skills.json",
+    "dart_libs.json",
+    "java_libs.json",
+    "js_libs.json",
+    "typescript_libs.json"
   ]
 }
