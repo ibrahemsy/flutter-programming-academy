@@ -19,11 +19,11 @@
           "title": "ما هو Flutter؟",
           "titleAr": "ما هو Flutter؟",
           "content": "ما هو Flutter؟",
-          "contentAr": "إطار عمل لبناء تطبيقات متعددة المنصات من كود واحد.",
+          "contentAr": "Flutter إطار واجهات مفتوح المصدر من Google لبناء تطبيقات Android وiOS والويب وسطح المكتب من قاعدة شيفرة مشتركة. يرسم Flutter واجهاته بنفسه عبر محرك العرض، لذلك يمكن الحفاظ على تصميم متقارب بين المنصات مع الاستفادة من خصائص كل منصة عند الحاجة. لا يعني ذلك أن كل ميزة تعمل تلقائياً على كل نظام؛ يجب التحقق من دعم الحزم والأذونات وسلوك الجهاز المستهدف.\n\nابدأ بفهم دورة التطوير: اكتب Widgets بلغة Dart، شغّل التطبيق على محاكي أو جهاز حقيقي، ثم استخدم Hot Reload لمعاينة تغييرات الواجهة بسرعة. قبل اختيار Flutter لمشروع فعلي، حدّد المنصات المطلوبة، تكاملات الجهاز، ومتطلبات الأداء وإمكانية الوصول.",
           "codeExamples": [
-            "flutter create my_app"
+            "flutter doctor\nflutter create hello_app\ncd hello_app\nflutter run"
           ],
-          "durationMinutes": 12,
+          "durationMinutes": 18,
           "quiz": {
             "id": "quiz_flutter_ls0",
             "title": "اختبار: ما هو Flutter؟",
@@ -237,11 +237,11 @@
           "title": "Widgets",
           "titleAr": "Widgets",
           "content": "Widgets",
-          "contentAr": "كل شيء في Flutter هو Widget.",
+          "contentAr": "كل عنصر مرئي أو جزء من تخطيط Flutter هو Widget؛ من النص والأيقونة إلى الصفحات الكاملة. Widgets غالباً غير قابلة للتغيير، وعند تغير البيانات يعيد Flutter بناء الجزء المطلوب من شجرة الواجهة. يساعد تقسيم الشاشة إلى Widgets صغيرة ذات مسؤوليات واضحة على إعادة الاستخدام والاختبار والصيانة.\n\nاستخدم StatelessWidget عندما تعتمد الواجهة على بيانات ثابتة تأتي من constructor، واستخدم StatefulWidget عندما تحتاج إلى حالة محلية تتغير أثناء الاستخدام. لا تجعل كل المشروع Widget واحدة كبيرة؛ افصل العناصر المتكررة مثل بطاقة الدرس وزر الإجراء ومؤشر التقدم.",
           "codeExamples": [
-            "Text('مرحباً')"
+            "class Greeting extends StatelessWidget {\n  const Greeting({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return const Text('مرحباً بك');\n  }\n}"
           ],
-          "durationMinutes": 12,
+          "durationMinutes": 18,
           "quiz": {
             "id": "quiz_flutter_ls1",
             "title": "اختبار: Widgets",
@@ -455,11 +455,11 @@
           "title": "State",
           "titleAr": "State",
           "content": "State",
-          "contentAr": "StatefulWidget لإدارة الحالة.",
+          "contentAr": "الحالة State هي البيانات التي تؤثر في شكل الواجهة أو سلوكها. استخدم StatefulWidget للحالة المحلية البسيطة، ثم setState لإبلاغ Flutter بتغيرها. لا تستخدم setState لكل حالة مشتركة بين شاشات كثيرة؛ عند توسع التطبيق اختر نمط إدارة حالة مناسباً مثل ChangeNotifier أو Provider أو Riverpod أو Bloc بعد مقارنة احتياجات المشروع.\n\nتجنب تعديل الحالة بعد إزالة الشاشة. العمليات غير المتزامنة قد تنتهي بعد مغادرة المستخدم، لذلك تحقق من mounted قبل setState، وألغِ الاشتراكات والمؤقتات في dispose. اجعل حالات التحميل والنجاح والخطأ واضحة بدلاً من ترك الشاشة بلا استجابة.",
           "codeExamples": [
-            "setState(() {})"
+            "setState(() {\n  counter++;\n});"
           ],
-          "durationMinutes": 12,
+          "durationMinutes": 20,
           "quiz": {
             "id": "quiz_flutter_ls2",
             "title": "اختبار: State",
@@ -673,11 +673,11 @@
           "title": "Navigation",
           "titleAr": "Navigation",
           "content": "Navigation",
-          "contentAr": "التنقل بين الشاشات.",
+          "contentAr": "يسمح Navigator بالانتقال بين الشاشات وإدارة مكدس الصفحات. استخدم push لفتح شاشة جديدة وpop للعودة، ومرّر البيانات المطلوبة بوضوح. يمكن للشاشة الجديدة إعادة نتيجة إلى الشاشة السابقة، مثل اختيار عنصر أو تأكيد عملية. عند بناء تطبيق أكبر، نظّم المسارات بأسماء أو بحل توجيه declarative لتسهيل الروابط العميقة والتعامل مع الرجوع.\n\nلا تضع منطق العمل داخل callback التنقل؛ استدعِ خدمة أو controller ثم انتقل عند نجاح العملية. اختبر زر الرجوع على Android وiOS والويب لأن سلوك التنقل قد يختلف بحسب المنصة.",
           "codeExamples": [
-            "Navigator.push(...)"
+            "Navigator.push(\n  context,\n  MaterialPageRoute(builder: (_) => const DetailsPage()),\n);"
           ],
-          "durationMinutes": 12,
+          "durationMinutes": 20,
           "quiz": {
             "id": "quiz_flutter_ls3",
             "title": "اختبار: Navigation",
@@ -891,11 +891,11 @@
           "title": "State Management",
           "titleAr": "State Management",
           "content": "State Management",
-          "contentAr": "Provider / Riverpod / Bloc.",
+          "contentAr": "إدارة الحالة تنظّم مصدر البيانات وكيفية تحديث الواجهة عند تغيرها. ابدأ بالحالة المحلية عبر setState عندما تكون القيمة محصورة في Widget أو شاشة واحدة. عند مشاركة البيانات بين عدة شاشات، استخدم مستودعاً أو controller ونمطاً مثل Provider أو Riverpod أو Bloc بحسب حجم التطبيق والفريق.\n\nقارن الحلول وفق سهولة الاختبار ووضوح تدفق البيانات وحقن الاعتماديات، لا وفق الشهرة وحدها. تجنب تخزين كل شيء في حالة عالمية واحدة؛ احتفظ بالحالة في أقرب نطاق يحتاجها، وافصل بيانات الخادم عن حالة الواجهة مثل اختيار التبويب أو فتح مربع حوار.",
           "codeExamples": [
-            "Provider.of<T>(context)"
+            "class CounterController extends ChangeNotifier {\n  int value = 0;\n  void increment() {\n    value++;\n    notifyListeners();\n  }\n}"
           ],
-          "durationMinutes": 12,
+          "durationMinutes": 22,
           "quiz": {
             "id": "quiz_flutter_ls4",
             "title": "اختبار: State Management",
