@@ -1,18 +1,7 @@
-# Pending curriculum authoring
+# اكتمل إعداد فهرس المناهج
 
-## Current progress
+تمت إضافة المناهج الأربعين التي كانت ناقصة إلى فرع التطوير، وأصبح فهرس التطبيق يحتوي على 68 منهجاً (28 منهجاً سابقاً + 40 منهجاً جديداً).
 
-Thirty-six new curricula have been authored and registered on this branch. The course index contains 64 curricula in total (28 existing plus 36 newly authored).
+هذه المناهج الجديدة محتوى تعليمي عربي أُنشئ للمشروع، وليست استعادة حرفية لأرشيف أصلي غير متوفر. لكل منهج خمسة مستويات، ودروس تطبيقية واختبارات للدروس، وأربعة اختبارات تراكمية تتضمن عشرة أسئلة لكل اختبار.
 
-## Remaining 4 curricula
-
-- `spring.json`
-- `swift.json`
-- `swift_libs.json`
-- `vue.json`
-
-The new curricula are original Arabic educational material, not recovered copies of unavailable archive files.
-
-## Release validation
-
-Run JSON/schema checks, Flutter analysis and tests, and Android builds after all curricula are added. Production signing, privacy/store disclosures, and real-device acceptance testing remain release gates.
+الخطوات المتبقية قبل اعتماد الإصدار: التحقق الآلي الكامل، مراجعة جودة المحتوى واللغة والأمثلة، بناء Android، اختبار على أجهزة فعلية، إعداد توقيع إنتاجي، واستكمال سياسة الخصوصية وبيانات المتجر.
