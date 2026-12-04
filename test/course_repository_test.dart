@@ -187,6 +187,42 @@ void main() {
     }
   });
 
+  test('the seven practical curricula contain authored lesson bodies, not generic templates', () async {
+    final courses = await CourseRepository.loadAll();
+    const authoredCourseIds = {
+      'accounting_1',
+      'accounting_2',
+      'cost_accounting',
+      'office_excel',
+      'office_powerpoint',
+      'data_entry',
+      'typing_skills',
+    };
+    final selected = courses.where((course) => authoredCourseIds.contains(course.id));
+    expect(selected, hasLength(authoredCourseIds.length));
+
+    for (final course in selected) {
+      for (final lesson in course.levels.expand((level) => level.lessons)) {
+        final body = lesson.contentAr.trim();
+        expect(
+          body.length,
+          greaterThan(350),
+          reason: '${course.id}/${lesson.id} needs a substantive lesson body',
+        );
+        expect(
+          body,
+          isNot(contains('يركز هذا الدرس على')),
+          reason: '${course.id}/${lesson.id} still uses the old generic template',
+        );
+        expect(
+          body,
+          isNot(contains('ستتعلم الهدف من المهارة')),
+          reason: '${course.id}/${lesson.id} still uses generic learning outcomes',
+        );
+      }
+    }
+  });
+
   test('all curricula have unique IDs and valid quiz answer data', () async {
     final courses = await CourseRepository.loadAll();
     final identifiers = <String>{};
