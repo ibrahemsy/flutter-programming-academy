@@ -61,7 +61,7 @@ class Level {
       id: json['id'] as String,
       name: json['name'] as String,
       nameAr: json['nameAr'] as String,
-      description: json['description'] as String,
+      description: json['description'] as String? ?? '',
       order: json['order'] as int? ?? 0,
       requiredExamId: json['requiredExamId'] as String?,
       lessons: (json['lessons'] as List)
