@@ -35,6 +35,10 @@
     "c_libs.json",
     "cpp_libs.json",
     "html_css.json",
-    "office_word.json"
+    "office_word.json",
+    "office_excel.json",
+    "office_powerpoint.json",
+    "data_entry.json",
+    "typing_skills.json"
   ]
 }
