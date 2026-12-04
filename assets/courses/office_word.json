@@ -1503,8 +1503,7 @@
       "requiredLevelIds": [
         "office_word_level_1",
         "office_word_level_2",
-        "office_word_level_3",
-        "office_word_level_4"
+        "office_word_level_3"
       ],
       "questions": [
         {
@@ -1699,8 +1698,7 @@
         "office_word_level_1",
         "office_word_level_2",
         "office_word_level_3",
-        "office_word_level_4",
-        "office_word_level_5"
+        "office_word_level_4"
       ],
       "questions": [
         {
