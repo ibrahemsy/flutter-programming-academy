@@ -1678,8 +1678,7 @@
       "requiredLevelIds": [
         "react_level_1",
         "react_level_2",
-        "react_level_3",
-        "react_level_4"
+        "react_level_3"
       ],
       "questions": [
         {
@@ -1874,8 +1873,7 @@
         "react_level_1",
         "react_level_2",
         "react_level_3",
-        "react_level_4",
-        "react_level_5"
+        "react_level_4"
       ],
       "questions": [
         {
