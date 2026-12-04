@@ -1503,8 +1503,7 @@
       "requiredLevelIds": [
         "cpp_libs_level_1",
         "cpp_libs_level_2",
-        "cpp_libs_level_3",
-        "cpp_libs_level_4"
+        "cpp_libs_level_3"
       ],
       "questions": [
         {
@@ -1699,8 +1698,7 @@
         "cpp_libs_level_1",
         "cpp_libs_level_2",
         "cpp_libs_level_3",
-        "cpp_libs_level_4",
-        "cpp_libs_level_5"
+        "cpp_libs_level_4"
       ],
       "questions": [
         {
