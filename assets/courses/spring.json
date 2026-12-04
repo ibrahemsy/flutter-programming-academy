@@ -1678,8 +1678,7 @@
       "requiredLevelIds": [
         "spring_level_1",
         "spring_level_2",
-        "spring_level_3",
-        "spring_level_4"
+        "spring_level_3"
       ],
       "questions": [
         {
@@ -1874,8 +1873,7 @@
         "spring_level_1",
         "spring_level_2",
         "spring_level_3",
-        "spring_level_4",
-        "spring_level_5"
+        "spring_level_4"
       ],
       "questions": [
         {
