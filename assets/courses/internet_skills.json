@@ -1678,8 +1678,7 @@
       "requiredLevelIds": [
         "internet_skills_level_1",
         "internet_skills_level_2",
-        "internet_skills_level_3",
-        "internet_skills_level_4"
+        "internet_skills_level_3"
       ],
       "questions": [
         {
@@ -1874,8 +1873,7 @@
         "internet_skills_level_1",
         "internet_skills_level_2",
         "internet_skills_level_3",
-        "internet_skills_level_4",
-        "internet_skills_level_5"
+        "internet_skills_level_4"
       ],
       "questions": [
         {
