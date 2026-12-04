@@ -1678,8 +1678,7 @@
       "requiredLevelIds": [
         "typescript_libs_level_1",
         "typescript_libs_level_2",
-        "typescript_libs_level_3",
-        "typescript_libs_level_4"
+        "typescript_libs_level_3"
       ],
       "questions": [
         {
@@ -1874,8 +1873,7 @@
         "typescript_libs_level_1",
         "typescript_libs_level_2",
         "typescript_libs_level_3",
-        "typescript_libs_level_4",
-        "typescript_libs_level_5"
+        "typescript_libs_level_4"
       ],
       "questions": [
         {
