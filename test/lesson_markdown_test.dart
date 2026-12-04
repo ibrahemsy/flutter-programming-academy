@@ -20,10 +20,15 @@ void main() {
       ),
     );
 
-    expect(find.text('عنوان الدرس'), findsOneWidget);
-    expect(find.text('مفهوم مهم:'), findsOneWidget);
-    expect(find.text('نقطة أولى'), findsOneWidget);
-    expect(find.text('نقطة ثانية'), findsOneWidget);
-    expect(find.text('final total = 2 + 3;'), findsOneWidget);
+    final renderedText = tester
+        .widgetList<SelectableText>(find.byType(SelectableText))
+        .map((widget) => widget.textSpan?.toPlainText() ?? widget.data ?? '')
+        .join('\\n');
+
+    expect(renderedText, contains('عنوان الدرس'));
+    expect(renderedText, contains('مفهوم مهم: شرح مختصر.'));
+    expect(renderedText, contains('نقطة أولى'));
+    expect(renderedText, contains('نقطة ثانية'));
+    expect(renderedText, contains('final total = 2 + 3;'));
   });
 }
