@@ -94,7 +94,7 @@
       "file": "cloud_db.json"
     },
     {
-      "id": "comp_basics",
+      "id": "computer_basics",
       "name": "Computer Basics",
       "nameAr": "أساسيات الحاسوب",
       "description": "عتاد ونظام وملفات",
@@ -166,7 +166,7 @@
       "file": "data_entry.json"
     },
     {
-      "id": "digital_lit",
+      "id": "digital_literacy",
       "name": "Digital Literacy",
       "nameAr": "الثقافة الرقمية",
       "description": "مواطنة رقمية واعية",
@@ -202,7 +202,7 @@
       "file": "electronics.json"
     },
     {
-      "id": "email_pro",
+      "id": "email_professional",
       "name": "Professional Email",
       "nameAr": "البريد الاحترافي",
       "description": "تواصل مكتبي فعّال",
@@ -283,7 +283,7 @@
       "file": "java.json"
     },
     {
-      "id": "javalib",
+      "id": "java_libs",
       "name": "Java Libraries",
       "nameAr": "مكتبات جافا",
       "description": "أدوات النظام البيئي لجافا",
@@ -301,7 +301,7 @@
       "file": "javascript.json"
     },
     {
-      "id": "jslib",
+      "id": "js_libs",
       "name": "JS Libraries",
       "nameAr": "مكتبات جافاسكريبت",
       "description": "مكتبات النظام البيئي",
@@ -364,7 +364,7 @@
       "file": "office_excel.json"
     },
     {
-      "id": "office_ppt",
+      "id": "office_powerpoint",
       "name": "PowerPoint",
       "nameAr": "بوربوينت",
       "description": "عروض تقديمية مؤثرة",
@@ -382,7 +382,7 @@
       "file": "office_word.json"
     },
     {
-      "id": "pc_maint",
+      "id": "pc_maintenance",
       "name": "PC Maintenance",
       "nameAr": "صيانة الحاسوب",
       "description": "تنظيف وتحديث وأعطال شائعة",
@@ -454,7 +454,7 @@
       "file": "react.json"
     },
     {
-      "id": "rn",
+      "id": "react_native",
       "name": "React Native",
       "nameAr": "رياكت نيتف",
       "description": "تطبيقات موبايل بـ React",
@@ -517,7 +517,7 @@
       "file": "scala_libs.json"
     },
     {
-      "id": "sol",
+      "id": "solidity",
       "name": "Solidity",
       "nameAr": "سوليدتي",
       "description": "عقود ذكية على إيثريوم",
@@ -526,7 +526,7 @@
       "file": "solidity.json"
     },
     {
-      "id": "sol_libs",
+      "id": "solidity_libs",
       "name": "Solidity Ecosystem",
       "nameAr": "مكتبات سوليدتي",
       "description": "OpenZeppelin و Foundry",
@@ -571,7 +571,7 @@
       "file": "swift_libs.json"
     },
     {
-      "id": "ts_libs",
+      "id": "typescript_libs",
       "name": "TypeScript Libraries",
       "nameAr": "مكتبات تايب سكريبت",
       "description": "أنواع وأدوات نظام TS",
@@ -589,7 +589,7 @@
       "file": "typescript.json"
     },
     {
-      "id": "typing",
+      "id": "typing_skills",
       "name": "Typing",
       "nameAr": "مهارات الكتابة على لوحة المفاتيح",
       "description": "سرعة ودقة",
