@@ -1,5 +1,6 @@
 import 'dart:convert';
-import 'package:flutter/services.dart';\nimport 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart';
 import '../models/models.dart';
 
 /// تحميل بيانات الدورات من ملفات JSON في assets/courses/
