@@ -212,7 +212,13 @@ void main() {
           registerId(lesson.id, 'lesson');
           registerId(lesson.quiz.id, 'lesson quiz');
           final lessonQuestionIds = <String>{};
+          final lessonQuestionTexts = <String>{};
           for (final question in lesson.quiz.questions) {
+            expect(
+              lessonQuestionTexts.add(question.questionAr.trim()),
+              isTrue,
+              reason: 'Lesson ${lesson.id} has duplicate Arabic quiz questions',
+            );
             validateQuestion(
               question,
               'Lesson ${lesson.id}',
