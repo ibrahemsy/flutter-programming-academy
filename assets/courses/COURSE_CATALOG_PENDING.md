@@ -1,21 +1,16 @@
-# Pending curriculum restoration
+# Pending curriculum authoring
 
-## Current branch status
+## Current progress
 
-Four new curricula have now been authored and added to the course index: C, Bash, Computer Fundamentals, and Digital Literacy. The index contains 32 courses in total.
+Eight new curricula have been authored and registered on this branch: C, C standard libraries, C++ standard library, Bash, HTML/CSS, Computer Fundamentals, Digital Literacy, and Microsoft Word. The course index currently contains 36 courses.
 
-## Remaining source catalogue
+## Remaining 32 curricula
 
-The following 36 curricula remain to be authored and validated:
-
-- `c_libs.json`
-- `cpp_libs.json`
 - `dart_libs.json`
 - `data_entry.json`
 - `django.json`
 - `email_professional.json`
 - `go_libs.json`
-- `html_css.json`
 - `internet_skills.json`
 - `java_libs.json`
 - `js_libs.json`
@@ -23,7 +18,6 @@ The following 36 curricula remain to be authored and validated:
 - `nodejs.json`
 - `office_excel.json`
 - `office_powerpoint.json`
-- `office_word.json`
 - `pc_maintenance.json`
 - `php_libs.json`
 - `r_lang.json`
@@ -45,15 +39,8 @@ The following 36 curricula remain to be authored and validated:
 - `typing_skills.json`
 - `vue.json`
 
-These are being developed as original educational content, not fabricated copies of unavailable source files. Each completed course is added to the app index only after its JSON structure is generated.
+The remaining courses are being authored as original Arabic learning material. Each completed course is added to the index after its content file is created. Do not represent this list as a restored copy of unavailable original materials.
 
-## Current verified scope
+## Release validation
 
-- 24 original programming and technology curricula already present.
-- 4 existing curricula: Accounting 1, Accounting 2, Cost Accounting, and Al-Ameen.
-- 4 newly authored curricula: C, Bash, Computer Fundamentals, and Digital Literacy.
-- 32 indexed curricula total.
-
-## Completion and release checks
-
-For every remaining curriculum, prepare five progressive levels, lessons with Arabic explanations and practical exercises, lesson quizzes, and four cumulative exams. After all files are registered, run JSON/schema validation, Flutter analysis, automated tests, and Android builds. Production signing and real-device acceptance testing remain separate release gates.
+After authoring is complete, validate JSON structure and unique IDs, run Flutter analysis and tests, build Android packages, then complete production signing and real-device acceptance testing.
