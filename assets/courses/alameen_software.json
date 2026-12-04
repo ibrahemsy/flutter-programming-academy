@@ -5509,8 +5509,7 @@
       "passPercent": 60,
       "requiredLevelIds": [
         "alameen_software_level_1",
-        "alameen_software_level_2",
-        "alameen_software_level_3"
+        "alameen_software_level_2"
       ],
       "questions": [
         {
@@ -5704,8 +5703,7 @@
       "requiredLevelIds": [
         "alameen_software_level_1",
         "alameen_software_level_2",
-        "alameen_software_level_3",
-        "alameen_software_level_4"
+        "alameen_software_level_3"
       ],
       "questions": [
         {
@@ -5900,8 +5898,7 @@
         "alameen_software_level_1",
         "alameen_software_level_2",
         "alameen_software_level_3",
-        "alameen_software_level_4",
-        "alameen_software_level_5"
+        "alameen_software_level_4"
       ],
       "questions": [
         {
