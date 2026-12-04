@@ -8,6 +8,15 @@ void main() {
 
   setUp(() => CourseRepository.clearCache());
 
+  test('parses both filename and object course index entries', () {
+    expect(
+      CourseRepository.parseCourseFiles({
+        'courses': ['python.json', {'id': 'ai', 'file': 'ai.json'}],
+      }),
+      ['python.json', 'ai.json'],
+    );
+  });
+
   test('loads every available indexed curriculum', () async {
     final courses = await CourseRepository.loadAll();
 
