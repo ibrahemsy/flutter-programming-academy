@@ -2,17 +2,16 @@
 
 ## Current progress
 
-Twelve new curricula have been authored and registered on this branch: C, C standard libraries, C++ standard library, Bash, HTML/CSS, Computer Fundamentals, Digital Literacy, Microsoft Word, Microsoft Excel, Microsoft PowerPoint, Professional Data Entry, and Typing Skills. The course index contains 40 curricula.
+Sixteen new curricula have been authored and registered on this branch. The course index contains 44 courses in total, including the original 28.
 
-## Remaining 26 curricula
+New courses: C, C libraries, C++ libraries, Bash, HTML/CSS, Computer Fundamentals, Digital Literacy, Microsoft Word, Microsoft Excel, Microsoft PowerPoint, Professional Data Entry, Typing Skills, Dart libraries, Java libraries, JavaScript libraries, and TypeScript libraries.
 
-- `dart_libs.json`
+## Remaining 23 curricula
+
 - `django.json`
 - `email_professional.json`
 - `go_libs.json`
 - `internet_skills.json`
-- `java_libs.json`
-- `js_libs.json`
 - `kotlin_libs.json`
 - `nodejs.json`
 - `pc_maintenance.json`
@@ -31,11 +30,10 @@ Twelve new curricula have been authored and registered on this branch: C, C stan
 - `spring.json`
 - `swift.json`
 - `swift_libs.json`
-- `typescript_libs.json`
 - `vue.json`
 
-The new curricula are original Arabic educational material, not copies of unavailable archive files. Remaining items will be added only after their course files are authored and checked.
+The new curricula are original Arabic educational material, not copies of unavailable archive files. Each course is added to the index after its content file is created.
 
 ## Release validation
 
-After curriculum authoring is complete, validate JSON structure and unique IDs, run Flutter analysis and tests, build Android packages, then complete production signing, privacy/store disclosures, and real-device acceptance testing.
+Run JSON/schema checks, Flutter analysis and tests, and Android builds after the content set is complete. Production signing, privacy/store disclosures, and real-device acceptance testing remain release gates.
