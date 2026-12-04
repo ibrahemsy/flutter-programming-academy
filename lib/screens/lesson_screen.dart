@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../models/models.dart';
 import '../widgets/common_widgets.dart';
+import '../widgets/lesson_markdown.dart';
 import 'quiz_screen.dart';
 
 class LessonScreen extends StatelessWidget {
@@ -86,13 +87,10 @@ class LessonScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: Colors.grey[200]!),
               ),
-              child: Text(
-                lesson.contentAr,
-                style: GoogleFonts.cairo(
-                  fontSize: 15,
-                  height: 1.7,
-                  color: Colors.grey[800],
-                ),
+              child: LessonMarkdown(
+                data: lesson.contentAr,
+                accentColor: color,
+                fontSize: 15,
               ),
             ),
             if (lesson.codeExamples.isNotEmpty) ...[
