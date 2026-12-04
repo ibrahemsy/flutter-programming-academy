@@ -184,9 +184,9 @@ class Question {
       id: json['id'] as String,
       question: json['question'] as String? ?? json['questionAr'] as String? ?? '',
       questionAr: json['questionAr'] as String? ?? json['question'] as String? ?? '',
-      options: (json['options'] as List).map((e) => e.toString()).toList(),
-      optionsAr: (json['optionsAr'] as List).map((e) => e.toString()).toList(),
-      correctIndex: json['correctIndex'] as int,
+      options: ((json['options'] as List?) ?? (json['optionsAr'] as List?) ?? const []).map((e) => e.toString()).toList(),
+      optionsAr: ((json['optionsAr'] as List?) ?? (json['options'] as List?) ?? const []).map((e) => e.toString()).toList(),
+      correctIndex: json['correctIndex'] as int? ?? 0,
       explanation: json['explanation'] as String? ?? '',
       explanationAr: json['explanationAr'] as String? ?? '',
     );
