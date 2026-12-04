@@ -55,6 +55,30 @@ void main() {
     expect(find.text('منهج تجريبي - المستوى الثاني'), findsNothing);
   });
 
+  testWidgets('rechecks a previously locked level after passing its exam',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: LevelCard(
+            level: _lockedLevel,
+            language: _language,
+            color: Color(0xFF336699),
+            index: 1,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.lock_outline_rounded), findsOneWidget);
+
+    await ProgressService.markExamPassed('exam_1', 0.8);
+    await tester.tap(find.text('المستوى الثاني'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('منهج تجريبي - المستوى الثاني'), findsOneWidget);
+  });
+
   testWidgets('opens a level after its prerequisite exam is passed',
       (tester) async {
     await ProgressService.markExamPassed('exam_1', 0.8);
