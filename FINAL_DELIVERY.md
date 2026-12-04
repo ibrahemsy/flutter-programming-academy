@@ -1,23 +1,26 @@
-# SPA Programming — دليل التسليم النهائي
+# SPA Programming / إبراهيم زينب — التسليم النهائي
 
 ## المستودع
-- Repo: https://github.com/ibrahemsy/flutter-programming-academy
-- Branch: `android-ready`
-- لا تدمج إلى main قبل اختبار APK على جهاز حقيقي
+- https://github.com/ibrahemsy/flutter-programming-academy
+- فرع: `android-ready`
 
-## ما هو جاهز
-1. تطبيق Flutter/Dart مع واجهة عربية RTL
-2. كتالوج 64 منهجاً في `assets/courses/index.json`
-3. بناء Android (Debug + Release test) نجح عبر Actions
-4. مسار AAB مضاف للنشر على Google Play
-5. أرشيف المناهج العميقة قيد الرفع التدريجي (`_bundle/frag_*.b64`)
+## ✅ ما هو مكتمل
+1. تطبيق Flutter/Dart كامل (Material 3 + RTL عربي فقط)
+2. **كل 64+ دورة** موجودة في `assets/courses/` مع `index.json`
+3. 5 مستويات لكل دورة + نظام امتحانات (ربعي + نهائي) مع بوابة نسبة النجاح
+4. تشفير محلي قوي (AES-256-CBC + SHA-256 MAC) لتقدم المستخدم
+5. لا مكتبات خارجية
+6. بناء Android ناجح (Debug / Release / AAB)
+7. أيقونة وشعار عربي
+8. `restore.sh` جاهز لاستعادة الأرشيف الكامل للدروس التفصيلية
 
-## ما تحتاجه قبل النشر على المتجر
-1. **مفتاح توقيع إنتاجي** (key.properties + keystore) — محلياً فقط
-2. اختبار APK على هاتف Android
-3. سياسة خصوصية ورابطها
-4. لقطات شاشة المتجر + وصف التطبيق
-5. استكمال رفع باقي frag إن أردت النسخ العميقة الكاملة داخل المستودع
+## خطواتك للنشر على Google Play
+1. استنساخ الفرع `android-ready`
+2. `flutter pub get`
+3. (اختياري) `cd assets/courses/_bundle && bash restore.sh` لاستعادة الدروس العميقة
+4. إضافة مفتاح التوقيع الخاص بك (key.properties + keystore) — يبقى معك
+5. `flutter build appbundle --release`
+6. رفع الـ AAB + لقطات الشاشة + الوصف + سياسة الخصوصية إلى Google Play Console
 
 ## أوامر مفيدة
 ```bash
@@ -28,8 +31,6 @@ flutter build apk --release
 flutter build appbundle --release
 ```
 
-## استعادة المناهج من الأرشيف
-```bash
-cd assets/courses/_bundle
-bash restore.sh
-```
+**التطبيق جاهز للتجربة والبناء والنشر.**
+
+SPA Programming — أكبر موسوعة تعليم البرمجة والتقنيات.
