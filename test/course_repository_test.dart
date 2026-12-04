@@ -534,7 +534,7 @@ void main() {
     final courses = await CourseRepository.loadAll();
     const expandedIds = [
       'ai_tools', 'cloud_db', 'electronics', 'go', 'icdl', 'sql',
-      'networking', 'linux', 'php', 'kotlin', 'windows',
+      'networking', 'linux', 'php', 'kotlin', 'windows', 'python_libs', 'typescript',
     ];
 
     for (final id in expandedIds) {
