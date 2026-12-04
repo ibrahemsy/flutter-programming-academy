@@ -11,10 +11,10 @@ void main() {
     final courses = await CourseRepository.loadAll();
 
     // The index lists only curriculum JSON files present in this branch.
-    // Forty additional curricula are tracked in COURSE_CATALOG_PENDING.md
-    // until their original source content is restored.
-    expect(courses, hasLength(28));
-    expect(courses.map((course) => course.id).toSet(), hasLength(28));
+    // Thirty-two additional curricula remain tracked in COURSE_CATALOG_PENDING.md
+    // while the remaining original catalogue is authored and validated.
+    expect(courses, hasLength(36));
+    expect(courses.map((course) => course.id).toSet(), hasLength(36));
   });
 
   test('exam level requirements reference levels in the same curriculum', () async {
@@ -94,6 +94,36 @@ void main() {
       ),
       isTrue,
     );
+  });
+
+
+  test('includes the eight newly authored curricula', () async {
+    final courses = await CourseRepository.loadAll();
+    final byId = {for (final course in courses) course.id: course};
+
+    for (final id in [
+      'c_lang',
+      'c_libs',
+      'cpp_libs',
+      'bash',
+      'html_css',
+      'computer_basics',
+      'digital_literacy',
+      'office_word',
+    ]) {
+      expect(byId.containsKey(id), isTrue, reason: 'Missing curriculum: $id');
+      final course = byId[id]!;
+      expect(course.levels, hasLength(5));
+      expect(course.levels.expand((level) => level.lessons), hasLength(30));
+      expect(course.exams, hasLength(4));
+      expect(course.exams.every((exam) => exam.questions.length == 10), isTrue);
+      expect(
+        course.levels.expand((level) => level.lessons).every(
+          (lesson) => lesson.quiz.questions.isNotEmpty,
+        ),
+        isTrue,
+      );
+    }
   });
 
   test('all curricula have unique IDs and valid quiz answer data', () async {
