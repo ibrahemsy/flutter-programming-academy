@@ -1503,8 +1503,7 @@
       "requiredLevelIds": [
         "computer_basics_level_1",
         "computer_basics_level_2",
-        "computer_basics_level_3",
-        "computer_basics_level_4"
+        "computer_basics_level_3"
       ],
       "questions": [
         {
@@ -1699,8 +1698,7 @@
         "computer_basics_level_1",
         "computer_basics_level_2",
         "computer_basics_level_3",
-        "computer_basics_level_4",
-        "computer_basics_level_5"
+        "computer_basics_level_4"
       ],
       "questions": [
         {
