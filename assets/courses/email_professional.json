@@ -1,15 +1,1 @@
-{
-  "id": "email_pro",
-  "name": "Professional Email",
-  "nameAr": "البريد الاحترافي",
-  "description": "تواصل مكتبي فعّال",
-  "icon": "✉️",
-  "colorValue": 4285143962,
-  "levels": [
-    {"id": "basics", "name": "أساسيات", "nameAr": "أساسيات", "lessons": []},
-    {"id": "beginner", "name": "مبتدئ", "nameAr": "مبتدئ", "lessons": []},
-    {"id": "intermediate", "name": "متوسط", "nameAr": "متوسط", "lessons": []},
-    {"id": "advanced", "name": "متقدم", "nameAr": "متقدم", "lessons": []},
-    {"id": "professional", "name": "احترافي", "nameAr": "احترافي", "lessons": []}
-  ]
-}
+{"id": "email_pro", "name": "Professional Email", "nameAr": "البريد الاحترافي", "description": "تواصل مكتبي فعّال", "icon": "✉️", "colorValue": 4285143962, "levels": [{"id": "email_pro_l0", "name": "أساسيات", "nameAr": "أساسيات", "lessons": [{"id": "ep_01", "title": "مقدمة في البريد الاحترافي", "titleAr": "مقدمة في البريد الاحترافي", "content": "تعلم أساسيات كتابة البريد الإلكتروني بشكل احترافي.", "contentAr": "تعلم أساسيات كتابة البريد الإلكتروني بشكل احترافي.", "quiz": {"questions": [{"question": "ما أهم عنصر في البريد الاحترافي؟", "questionAr": "ما أهم عنصر في البريد الاحترافي؟", "options": ["الموضوع الواضح", "الإيموجي", "الألوان", "الخطوط الكبيرة"], "optionsAr": ["الموضوع الواضح", "الإيموجي", "الألوان", "الخطوط الكبيرة"], "correctIndex": 0}]}}]}, {"id": "email_pro_l1", "name": "مبتدئ", "nameAr": "مبتدئ", "lessons": []}, {"id": "email_pro_l2", "name": "متوسط", "nameAr": "متوسط", "lessons": []}, {"id": "email_pro_l3", "name": "متقدم", "nameAr": "متقدم", "lessons": []}, {"id": "email_pro_l4", "name": "احترافي", "nameAr": "احترافي", "lessons": []}]}
