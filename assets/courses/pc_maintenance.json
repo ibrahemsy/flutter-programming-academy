@@ -1678,8 +1678,7 @@
       "requiredLevelIds": [
         "pc_maintenance_level_1",
         "pc_maintenance_level_2",
-        "pc_maintenance_level_3",
-        "pc_maintenance_level_4"
+        "pc_maintenance_level_3"
       ],
       "questions": [
         {
@@ -1874,8 +1873,7 @@
         "pc_maintenance_level_1",
         "pc_maintenance_level_2",
         "pc_maintenance_level_3",
-        "pc_maintenance_level_4",
-        "pc_maintenance_level_5"
+        "pc_maintenance_level_4"
       ],
       "questions": [
         {
