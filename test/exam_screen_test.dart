@@ -35,6 +35,18 @@ Exam _exam({List<Question>? questions}) => Exam(
       passPercent: 60,
     );
 
+
+Question _thresholdQuestion(String id, String arabicTitle) => Question(
+      id: id,
+      question: 'Choose the correct answer',
+      questionAr: arabicTitle,
+      options: const ['Correct', 'Wrong'],
+      optionsAr: const ['إجابة صحيحة', 'إجابة خاطئة'],
+      correctIndex: 0,
+      explanation: '',
+      explanationAr: '',
+    );
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -97,4 +109,45 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('does not pass an exam when rounding reaches the threshold', (tester) async {
+    final exam = Exam(
+      id: 'exam_rounding_boundary',
+      title: 'Rounding boundary',
+      titleAr: 'اختبار حد التقريب',
+      type: 'final',
+      passPercent: 67,
+      questions: [
+        _thresholdQuestion('round_q1', 'السؤال الأول'),
+        _thresholdQuestion('round_q2', 'السؤال الثاني'),
+        _thresholdQuestion('round_q3', 'السؤال الثالث'),
+      ],
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(home: ExamScreen(language: _language(), exam: exam)),
+    );
+
+    await tester.tap(find.text('إجابة صحيحة').first);
+    await tester.pump();
+    await tester.tap(find.text('التالي'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('إجابة صحيحة').first);
+    await tester.pump();
+    await tester.tap(find.text('التالي'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('إجابة خاطئة').first);
+    await tester.pump();
+    await tester.tap(find.text('إنهاء الاختبار'));
+    await tester.pumpAndSettle();
+
+    // 2/3 = 66.67%; it displays as 67%, but does not meet a true 67% threshold.
+    expect(find.text('2 / 3  (67%)'), findsOneWidget);
+    expect(find.text('لم تنجح — أعد المحاولة'), findsOneWidget);
+    expect(await ProgressService.isExamPassed(exam.id), isFalse);
+    expect(await ProgressService.getExamScore(exam.id), isNull);
+  });
+
 }
