@@ -24,7 +24,7 @@ class ProgrammingLanguage {
       id: json['id'] as String,
       name: json['name'] as String,
       nameAr: json['nameAr'] as String,
-      description: json['description'] as String,
+      description: json['description'] as String? ?? '',
       icon: json['icon'] as String,
       colorValue: json['colorValue'] as int,
       levels: (json['levels'] as List)
