@@ -2,20 +2,16 @@
 
 ## Current branch status
 
-The course index intentionally contains only the 28 curriculum JSON files currently present in this branch. This prevents the application and its automated tests from failing while trying to load missing assets.
+Four new curricula have now been authored and added to the course index: C, Bash, Computer Fundamentals, and Digital Literacy. The index contains 32 courses in total.
 
-## Original curricula still required
+## Remaining source catalogue
 
-The following 40 indexed curricula were referenced by the previous catalogue but their source JSON files are not present in this branch:
+The following 36 curricula remain to be authored and validated:
 
-- `bash.json`
-- `c_lang.json`
 - `c_libs.json`
-- `computer_basics.json`
 - `cpp_libs.json`
 - `dart_libs.json`
 - `data_entry.json`
-- `digital_literacy.json`
 - `django.json`
 - `email_professional.json`
 - `go_libs.json`
@@ -49,18 +45,15 @@ The following 40 indexed curricula were referenced by the previous catalogue but
 - `typing_skills.json`
 - `vue.json`
 
-These are **not** replaced with empty files, sample-only curricula, or invented lessons. Restore them only from the original curriculum archive or verified source files.
-
-## Restore procedure
-
-1. Supply `SPA_Programming_CURRICULUM_COMPLETE.zip` or the original missing JSON files.
-2. Verify archive integrity and each curriculum's schema, lesson counts, quiz data, and unique identifiers.
-3. Add the restored files to `assets/courses/`.
-4. Add each verified filename back to `assets/courses/index.json`.
-5. Run Flutter analysis, curriculum tests, and Android release build.
+These are being developed as original educational content, not fabricated copies of unavailable source files. Each completed course is added to the app index only after its JSON structure is generated.
 
 ## Current verified scope
 
-- 24 existing programming and digital-skills curricula.
-- 4 additional curricula: Accounting 1, Accounting 2, Cost Accounting, and Al-Ameen.
-- 28 indexed curriculum files total.
+- 24 original programming and technology curricula already present.
+- 4 existing curricula: Accounting 1, Accounting 2, Cost Accounting, and Al-Ameen.
+- 4 newly authored curricula: C, Bash, Computer Fundamentals, and Digital Literacy.
+- 32 indexed curricula total.
+
+## Completion and release checks
+
+For every remaining curriculum, prepare five progressive levels, lessons with Arabic explanations and practical exercises, lesson quizzes, and four cumulative exams. After all files are registered, run JSON/schema validation, Flutter analysis, automated tests, and Android builds. Production signing and real-device acceptance testing remain separate release gates.
