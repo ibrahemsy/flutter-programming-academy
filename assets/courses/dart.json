@@ -16,12 +16,14 @@
       "lessons": [
         {
           "id": "dart_f1",
-          "title": "What is Programming?",
+          "title": "ما هي البرمجة؟",
           "titleAr": "ما هي البرمجة؟",
-          "content": "Basics",
-          "contentAr": "البرمجة كتابة تعليمات للحاسوب.\n\n```dart\nvoid main() {\n  print('مرحباً بالعالم!');\n}\n```",
-          "codeExamples": ["void main() { print('Hello'); }"],
-          "durationMinutes": 10,
+          "content": "ما هي البرمجة؟",
+          "contentAr": "البرمجة هي وصف خطوات دقيقة ينفذها الحاسوب لحل مشكلة. في Dart تكتب التعليمات داخل دوال وأصناف، ويبدأ البرنامج التقليدي من main. تستخدم print لإظهار نتيجة بسيطة أثناء التعلم، ثم تنتقل إلى قراءة المدخلات وتنظيم البيانات وبناء تطبيقات أكبر.\n\nلا تبدأ بحفظ الأوامر فقط؛ حدد المشكلة، وقسمها إلى خطوات صغيرة، ثم اختبر النتيجة بحالات مختلفة. Dart لغة ذات أنواع ثابتة مع استدلال للأنواع، وتستخدمها Flutter لبناء واجهات متعددة المنصات.",
+          "codeExamples": [
+            "void main() {\n  print('مرحباً بالعالم!');\n}"
+          ],
+          "durationMinutes": 15,
           "quiz": {
             "id": "qdf1",
             "title": "اختبار: ما هي البرمجة؟",
@@ -30,8 +32,14 @@
                 "id": "q1",
                 "question": "What is programming?",
                 "questionAr": "ما هي البرمجة؟",
-                "options": ["Instructions for computers", "Only UI design"],
-                "optionsAr": ["تعليمات للحاسوب", "تصميم واجهات فقط"],
+                "options": [
+                  "Instructions for computers",
+                  "Only UI design"
+                ],
+                "optionsAr": [
+                  "تعليمات للحاسوب",
+                  "تصميم واجهات فقط"
+                ],
                 "correctIndex": 0,
                 "explanation": "Writing instructions",
                 "explanationAr": "كتابة تعليمات للحاسوب"
@@ -40,8 +48,14 @@
                 "id": "q2",
                 "question": "Who made Dart?",
                 "questionAr": "من طور دارت؟",
-                "options": ["Google", "Apple"],
-                "optionsAr": ["جوجل", "آبل"],
+                "options": [
+                  "Google",
+                  "Apple"
+                ],
+                "optionsAr": [
+                  "جوجل",
+                  "آبل"
+                ],
                 "correctIndex": 0,
                 "explanation": "Google",
                 "explanationAr": "جوجل"
@@ -51,12 +65,14 @@
         },
         {
           "id": "dart_f2",
-          "title": "First Program",
+          "title": "أول برنامج",
           "titleAr": "أول برنامج",
-          "content": "main",
-          "contentAr": "نقطة الدخول دائماً main().",
-          "codeExamples": ["void main() { print('Hi'); }"],
-          "durationMinutes": 10,
+          "content": "أول برنامج",
+          "contentAr": "الدالة main هي نقطة الدخول في تطبيق Dart بسيط. تكتب الأوامر داخل الأقواس المعقوفة، وتنتهي معظم التعليمات بفاصلة منقوطة. يمكن استخدام التعليقات لشرح سبب الكود، ويفضل أن تكون أسماء المتغيرات والدوال واضحة وتعبر عن الغرض منها.\n\nشغّل الملف باستخدام dart run، ثم عدّل النص وشغّله مرة أخرى. عندما يظهر خطأ، اقرأ رقم السطر ورسالة المترجم وحدد نوع المشكلة قبل تغيير عدة أسطر عشوائياً. التعلم الجيد يبدأ بتجربة صغيرة قابلة للفهم.",
+          "codeExamples": [
+            "void main() {\n  final message = 'أول تطبيق Dart';\n  print(message);\n}"
+          ],
+          "durationMinutes": 15,
           "quiz": {
             "id": "qdf2",
             "title": "اختبار: أول برنامج",
@@ -65,11 +81,157 @@
                 "id": "q1",
                 "question": "Entry point?",
                 "questionAr": "نقطة الدخول؟",
-                "options": ["main()", "start()"],
-                "optionsAr": ["main()", "start()"],
+                "options": [
+                  "main()",
+                  "start()"
+                ],
+                "optionsAr": [
+                  "main()",
+                  "start()"
+                ],
                 "correctIndex": 0,
                 "explanation": "main()",
                 "explanationAr": "main()"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_foundation_types",
+          "title": "أنواع البيانات",
+          "titleAr": "أنواع البيانات",
+          "content": "أنواع البيانات",
+          "contentAr": "تقدم Dart أنواعاً مثل int وdouble وnum وString وbool وList وMap. يساعد نظام الأنواع على اكتشاف أخطاء كثيرة أثناء التحليل، ويمكن للمترجم استنتاج النوع من القيمة الابتدائية. استخدم dynamic فقط عندما تحتاج فعلاً إلى تجاوز الفحص الساكن، وفضّل Object? أو نوعاً محدداً عندما يكون ذلك ممكناً.\n\nتحقق من التحويلات القادمة من نص أو JSON قبل استخدامها. استخدم int.tryParse بدلاً من int.parse عندما قد تكون القيمة غير صالحة، حتى تتعامل مع الفشل دون استثناء غير متوقع.",
+          "codeExamples": [
+            "final count = int.tryParse('42') ?? 0;"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_foundation_types",
+            "title": "اختبار: أنواع البيانات",
+            "questions": [
+              {
+                "id": "q_dart_foundation_types",
+                "question": "أي دالة تحول النص إلى int دون رمي استثناء عند الفشل؟",
+                "questionAr": "أي دالة تحول النص إلى int دون رمي استثناء عند الفشل؟",
+                "options": [
+                  "int.tryParse",
+                  "int.parse فقط",
+                  "toString"
+                ],
+                "optionsAr": [
+                  "int.tryParse",
+                  "int.parse فقط",
+                  "toString"
+                ],
+                "correctIndex": 0,
+                "explanation": "int.tryParse",
+                "explanationAr": "الإجابة الصحيحة: int.tryParse"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_foundation_null_safety",
+          "title": "السلامة من null",
+          "titleAr": "السلامة من null",
+          "content": "السلامة من null",
+          "contentAr": "تجعل Null Safety نوع المتغير يوضح هل يمكن أن يحمل null أم لا. النوع String لا يقبل null، بينما String? يسمح بذلك. استخدم ? للوصول الآمن و?? لتوفير قيمة بديلة، وتجنب ! إلا عندما تكون متأكداً من عدم وجود null.\n\nلا تستخدم force unwrap لإسكات التحليل دون تحقق؛ قد يؤدي ذلك إلى crash وقت التشغيل. صمم الدوال بحيث تعبر أنواعها عن الحالات الممكنة، وتعامل مع البيانات الخارجية على أنها قد تكون ناقصة أو غير صالحة.",
+          "codeExamples": [
+            "String? nickname;\nfinal label = nickname ?? 'زائر';"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_foundation_null_safety",
+            "title": "اختبار: السلامة من null",
+            "questions": [
+              {
+                "id": "q_dart_foundation_null_safety",
+                "question": "ماذا يعني String? في Dart؟",
+                "questionAr": "ماذا يعني String? في Dart؟",
+                "options": [
+                  "نص أو null",
+                  "نص فقط",
+                  "عدد صحيح"
+                ],
+                "optionsAr": [
+                  "نص أو null",
+                  "نص فقط",
+                  "عدد صحيح"
+                ],
+                "correctIndex": 0,
+                "explanation": "نص أو null",
+                "explanationAr": "الإجابة الصحيحة: نص أو null"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_foundation_operators",
+          "title": "العوامل والشروط",
+          "titleAr": "العوامل والشروط",
+          "content": "العوامل والشروط",
+          "contentAr": "تستخدم Dart العوامل الحسابية والمقارنة والمنطقية، وتوفر if وswitch وfor وwhile للتحكم في التنفيذ. استخدم عامل ?? لتوفير قيمة عند null، و??= لإسناد قيمة فقط إذا كان المتغير null. تجعل هذه الأدوات التعامل مع البيانات الاختيارية أوضح.\n\nقسّم الشروط المعقدة إلى متغيرات منطقية ذات أسماء مفهومة. اختبر القيم الحدية مثل الصفر والنص الفارغ وnull، ولا تعتمد على ترتيب العمليات عندما يكون وضع الأقواس يجعل المقصود أوضح.",
+          "codeExamples": [
+            "final canOpen = isLoggedIn && hasPermission;"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_foundation_operators",
+            "title": "اختبار: العوامل والشروط",
+            "questions": [
+              {
+                "id": "q_dart_foundation_operators",
+                "question": "أي عامل يوفر قيمة بديلة عندما يكون الطرف الأيسر null؟",
+                "questionAr": "أي عامل يوفر قيمة بديلة عندما يكون الطرف الأيسر null؟",
+                "options": [
+                  "??",
+                  "&&",
+                  "%"
+                ],
+                "optionsAr": [
+                  "??",
+                  "&&",
+                  "%"
+                ],
+                "correctIndex": 0,
+                "explanation": "??",
+                "explanationAr": "الإجابة الصحيحة: ??"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_foundation_functions",
+          "title": "الدوال والمعاملات",
+          "titleAr": "الدوال والمعاملات",
+          "content": "الدوال والمعاملات",
+          "contentAr": "تجمع الدوال تعليمات قابلة لإعادة الاستخدام وتعيد نتيجة محددة بنوع الإرجاع. تدعم Dart معاملات موضعية ومسمّاة واختيارية، وتساعد المعاملات المسمّاة على جعل الاستدعاء مقروءاً. استخدم arrow syntax للدوال ذات التعبير الواحد عندما تكون واضحة.\n\nتجنب الدوال الطويلة ذات المسؤوليات المتعددة، واكتب اختبارات لمدخلات عادية وحدية. يمكن تمرير الدوال كقيم، وهذا مفيد في callbacks والتعامل مع القوائم والأحداث.",
+          "codeExamples": [
+            "int add(int a, int b) => a + b;\nvoid greet({required String name}) => print(name);"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_foundation_functions",
+            "title": "اختبار: الدوال والمعاملات",
+            "questions": [
+              {
+                "id": "q_dart_foundation_functions",
+                "question": "ما الذي يميز named parameters؟",
+                "questionAr": "ما الذي يميز named parameters؟",
+                "options": [
+                  "تُمرر باسم المعامل في الاستدعاء",
+                  "يجب أن تأتي دائماً أولاً",
+                  "لا يمكن أن تكون مطلوبة"
+                ],
+                "optionsAr": [
+                  "تُمرر باسم المعامل في الاستدعاء",
+                  "يجب أن تأتي دائماً أولاً",
+                  "لا يمكن أن تكون مطلوبة"
+                ],
+                "correctIndex": 0,
+                "explanation": "تُمرر باسم المعامل في الاستدعاء",
+                "explanationAr": "الإجابة الصحيحة: تُمرر باسم المعامل في الاستدعاء"
               }
             ]
           }
@@ -86,12 +248,14 @@
       "lessons": [
         {
           "id": "dart_b1",
-          "title": "Variables",
+          "title": "المتغيرات",
           "titleAr": "المتغيرات",
-          "content": "var final const",
-          "contentAr": "```dart\nvar name = 'أحمد';\nconst pi = 3.14;\n```",
-          "codeExamples": ["var x = 10;"],
-          "durationMinutes": 14,
+          "content": "المتغيرات",
+          "contentAr": "تخزن المتغيرات بيانات يمكن استخدامها لاحقاً. استخدم var عندما يستنتج Dart النوع من القيمة، وfinal للقيمة التي لا يعاد إسنادها بعد التهيئة، وconst للقيم الثابتة وقت الترجمة. لا يعني final أن الكائن المشار إليه غير قابل للتعديل؛ إنه يمنع إعادة إسناد المرجع فقط.\n\nاختر الأنواع المناسبة مثل int وdouble وString وbool، واستخدم أسماء توضح المعنى. استعمل late فقط عندما تكون متأكداً أن المتغير سيهيأ قبل قراءته، لأن القراءة المبكرة تسبب خطأ وقت التشغيل.",
+          "codeExamples": [
+            "final name = 'أحمد';\nvar age = 20;\nconst pi = 3.14159;"
+          ],
+          "durationMinutes": 15,
           "quiz": {
             "id": "qdb1",
             "title": "اختبار: المتغيرات",
@@ -100,11 +264,157 @@
                 "id": "q1",
                 "question": "Compile-time constant?",
                 "questionAr": "ثابت وقت الترجمة؟",
-                "options": ["const", "var"],
-                "optionsAr": ["const", "var"],
+                "options": [
+                  "const",
+                  "var"
+                ],
+                "optionsAr": [
+                  "const",
+                  "var"
+                ],
                 "correctIndex": 0,
                 "explanation": "const",
                 "explanationAr": "const"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_beginner_collections",
+          "title": "القوائم والمجموعات والخرائط",
+          "titleAr": "القوائم والمجموعات والخرائط",
+          "content": "القوائم والمجموعات والخرائط",
+          "contentAr": "تستخدم List لتخزين عناصر مرتبة، وSet للقيم الفريدة، وMap لربط المفاتيح بالقيم. توفر Dart عمليات مثل map وwhere وfold لتحويل البيانات وتصفيتها وتجميعها. اختر collection بناءً على طبيعة الاستعلامات والتكرار المطلوبة.\n\nانتبه إلى أن بعض العمليات تنشئ Iterable كسولاً، ويمكن تحويله إلى List عند الحاجة. لا تعدل مجموعة أثناء التكرار عليها بطريقة تسبب تغير ترتيب العناصر أو فقدانها.",
+          "codeExamples": [
+            "final names = ['Ali', 'Sara'];\nfinal upper = names.map((name) => name.toUpperCase()).toList();"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_beginner_collections",
+            "title": "اختبار: القوائم والمجموعات والخرائط",
+            "questions": [
+              {
+                "id": "q_dart_beginner_collections",
+                "question": "أي بنية تخزن مفاتيح مرتبطة بقيم؟",
+                "questionAr": "أي بنية تخزن مفاتيح مرتبطة بقيم؟",
+                "options": [
+                  "Map",
+                  "Set",
+                  "List فقط"
+                ],
+                "optionsAr": [
+                  "Map",
+                  "Set",
+                  "List فقط"
+                ],
+                "correctIndex": 0,
+                "explanation": "Map",
+                "explanationAr": "الإجابة الصحيحة: Map"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_beginner_control_flow",
+          "title": "الحلقات والتحكم",
+          "titleAr": "الحلقات والتحكم",
+          "content": "الحلقات والتحكم",
+          "contentAr": "تدعم Dart for وfor-in وwhile وdo-while وbreak وcontinue. استخدم for-in للمرور على عناصر iterable، واستخدم for التقليدية عندما تحتاج إلى الفهرس. يمكن استخدام collection if وfor داخل القوائم لتكوين واجهات أو بيانات بطريقة مختصرة.\n\nتأكد من شرط توقف كل حلقة، ولا تنشئ حلقة لا نهائية على خيط واجهة Flutter. عند التعامل مع مجموعة كبيرة، فكر في المعالجة على دفعات أو استخدام واجهة قائمة كسولة بدلاً من بناء كل العناصر دفعة واحدة.",
+          "codeExamples": [
+            "for (final name in names) {\n  print(name);\n}"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_beginner_control_flow",
+            "title": "اختبار: الحلقات والتحكم",
+            "questions": [
+              {
+                "id": "q_dart_beginner_control_flow",
+                "question": "أي صيغة تمر على عناصر Iterable مباشرة؟",
+                "questionAr": "أي صيغة تمر على عناصر Iterable مباشرة؟",
+                "options": [
+                  "for-in",
+                  "switch",
+                  "try"
+                ],
+                "optionsAr": [
+                  "for-in",
+                  "switch",
+                  "try"
+                ],
+                "correctIndex": 0,
+                "explanation": "for-in",
+                "explanationAr": "الإجابة الصحيحة: for-in"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_beginner_constructors",
+          "title": "المنشئات وخصائص الكائن",
+          "titleAr": "المنشئات وخصائص الكائن",
+          "content": "المنشئات وخصائص الكائن",
+          "contentAr": "تدعم Dart المنشئات الافتراضية والمسمّاة وfactory constructors. يمكن استخدام initializer list للتحقق من القيم أو تهيئة الحقول النهائية قبل دخول جسم المنشئ. تساعد named constructors على توضيح سياق إنشاء الكائن مثل fromJson أو empty.\n\nاجعل الحقول final عندما لا تحتاج إلى تغييرها، ووفّر copyWith عند الحاجة إلى إنشاء نسخة معدلة من كائن غير قابل للتغيير. لا تجعل المنشئ ينفذ عمليات شبكة أو تخزين طويلة؛ افصل إنشاء النموذج عن تحميل بياناته.",
+          "codeExamples": [
+            "class User {\n  User(this.name);\n  User.guest() : name = 'Guest';\n  final String name;\n}"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_beginner_constructors",
+            "title": "اختبار: المنشئات وخصائص الكائن",
+            "questions": [
+              {
+                "id": "q_dart_beginner_constructors",
+                "question": "ما الغرض من named constructor؟",
+                "questionAr": "ما الغرض من named constructor؟",
+                "options": [
+                  "توفير طريقة إنشاء مسماة وواضحة",
+                  "إلغاء نوع الكائن",
+                  "تشغيل التطبيق"
+                ],
+                "optionsAr": [
+                  "توفير طريقة إنشاء مسماة وواضحة",
+                  "إلغاء نوع الكائن",
+                  "تشغيل التطبيق"
+                ],
+                "correctIndex": 0,
+                "explanation": "توفير طريقة إنشاء مسماة وواضحة",
+                "explanationAr": "الإجابة الصحيحة: توفير طريقة إنشاء مسماة وواضحة"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_beginner_inheritance",
+          "title": "الوراثة والتطبيق",
+          "titleAr": "الوراثة والتطبيق",
+          "content": "الوراثة والتطبيق",
+          "contentAr": "تستخدم extends لوراثة صنف، وimplements لتطبيق عقد interface، وwith لإضافة mixin. تستطيع Dart تطبيق أكثر من interface، بينما يكون الوراثة من صنف أساسي واحد. استخدم override لإعادة تعريف سلوك، وsuper للوصول إلى تنفيذ الأب عند الحاجة.\n\nاختر التركيب أو mixin عندما يكون السلوك قابلاً لإعادة الاستخدام دون علاقة وراثة حقيقية. حافظ على عقود واضحة حتى يمكن استبدال تنفيذ بآخر دون كسر المستهلك.",
+          "codeExamples": [
+            "class Dog extends Animal {\n  @override\n  void speak() => print('Woof');\n}"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_beginner_inheritance",
+            "title": "اختبار: الوراثة والتطبيق",
+            "questions": [
+              {
+                "id": "q_dart_beginner_inheritance",
+                "question": "أي كلمة تستخدم لإضافة mixin؟",
+                "questionAr": "أي كلمة تستخدم لإضافة mixin؟",
+                "options": [
+                  "with",
+                  "extends",
+                  "import"
+                ],
+                "optionsAr": [
+                  "with",
+                  "extends",
+                  "import"
+                ],
+                "correctIndex": 0,
+                "explanation": "with",
+                "explanationAr": "الإجابة الصحيحة: with"
               }
             ]
           }
@@ -121,12 +431,14 @@
       "lessons": [
         {
           "id": "dart_i1",
-          "title": "Classes",
+          "title": "الكلاسات",
           "titleAr": "الكلاسات",
-          "content": "OOP",
-          "contentAr": "```dart\nclass Person { String name; Person(this.name); }\n```",
-          "codeExamples": ["class Car { String brand; Car(this.brand); }"],
-          "durationMinutes": 14,
+          "content": "الكلاسات",
+          "contentAr": "يمثل class مخططاً لإنشاء كائنات تجمع البيانات والسلوك. يحتوي الصنف على حقول ومنشئات ودوال، ويمكن استخدام named constructors لتوضيح طرق إنشاء الكائن. في Dart تكون الخصوصية على مستوى المكتبة باستخدام الشرطة السفلية في بداية الاسم.\n\nاجعل كل صنف مسؤولاً عن مفهوم واضح، واستخدم composition عندما تحتاج إلى تركيب سلوكيات بدلاً من وراثة عميقة. اكتب اختبارات للمنشئات والدوال التي تحافظ على صحة حالة الكائن.",
+          "codeExamples": [
+            "class Person {\n  Person(this.name);\n  final String name;\n}"
+          ],
+          "durationMinutes": 15,
           "quiz": {
             "id": "qdi1",
             "title": "اختبار: الكلاسات",
@@ -135,11 +447,157 @@
                 "id": "q1",
                 "question": "Inheritance?",
                 "questionAr": "الوراثة؟",
-                "options": ["extends", "implements"],
-                "optionsAr": ["extends", "implements"],
+                "options": [
+                  "extends",
+                  "implements"
+                ],
+                "optionsAr": [
+                  "extends",
+                  "implements"
+                ],
                 "correctIndex": 0,
                 "explanation": "extends",
                 "explanationAr": "extends"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_intermediate_mixins",
+          "title": "Mixins وإعادة استخدام السلوك",
+          "titleAr": "Mixins وإعادة استخدام السلوك",
+          "content": "Mixins وإعادة استخدام السلوك",
+          "contentAr": "تسمح Mixins بإعادة استخدام مجموعة دوال وحقول في عدة أصناف دون إنشاء علاقة وراثة تقليدية. تعرف mixin باستخدام mixin، ثم تضيفه عبر with. يمكن تقييد استخدامه باستخدام on عندما يحتاج إلى صنف أساسي محدد.\n\nلا تكدس mixins كثيرة في صنف واحد؛ اجعل كل mixin يقدم سلوكاً مترابطاً. افحص التعارضات في أسماء الدوال والحقول، ووثق ترتيب المزج عندما يعتمد التنفيذ على سلوك mixin آخر.",
+          "codeExamples": [
+            "mixin Logger {\n  void log(String message) => print(message);\n}\nclass Service with Logger {}"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_intermediate_mixins",
+            "title": "اختبار: Mixins وإعادة استخدام السلوك",
+            "questions": [
+              {
+                "id": "q_dart_intermediate_mixins",
+                "question": "ما الكلمة التي تضيف mixin إلى صنف؟",
+                "questionAr": "ما الكلمة التي تضيف mixin إلى صنف؟",
+                "options": [
+                  "with",
+                  "implements",
+                  "part"
+                ],
+                "optionsAr": [
+                  "with",
+                  "implements",
+                  "part"
+                ],
+                "correctIndex": 0,
+                "explanation": "with",
+                "explanationAr": "الإجابة الصحيحة: with"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_intermediate_extensions",
+          "title": "Extension Methods",
+          "titleAr": "Extension Methods",
+          "content": "Extension Methods",
+          "contentAr": "تضيف Extension Methods دوالاً أو getters إلى نوع موجود دون تعديل تعريفه الأصلي أو إنشاء subclass. تساعد على تجميع عمليات مساعدة مرتبطة بنوع معين، مثل تحويل النص أو تنسيق التاريخ.\n\nتجنب إنشاء extensions عامة بأسماء شائعة قد تتعارض مع حزم أخرى. اجعل الاسم والنطاق واضحين، ولا تستخدم extension لإخفاء منطق معقد أو الوصول إلى تفاصيل داخلية غير مناسبة.",
+          "codeExamples": [
+            "extension FirstLetter on String {\n  String get first => isEmpty ? '' : this[0];\n}"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_intermediate_extensions",
+            "title": "اختبار: Extension Methods",
+            "questions": [
+              {
+                "id": "q_dart_intermediate_extensions",
+                "question": "هل تعدل Extension تعريف النوع الأصلي؟",
+                "questionAr": "هل تعدل Extension تعريف النوع الأصلي؟",
+                "options": [
+                  "لا",
+                  "نعم دائماً",
+                  "تحوله إلى subclass"
+                ],
+                "optionsAr": [
+                  "لا",
+                  "نعم دائماً",
+                  "تحوله إلى subclass"
+                ],
+                "correctIndex": 0,
+                "explanation": "لا",
+                "explanationAr": "الإجابة الصحيحة: لا"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_intermediate_enums",
+          "title": "التعدادات",
+          "titleAr": "التعدادات",
+          "content": "التعدادات",
+          "contentAr": "تستخدم enum لتمثيل مجموعة محدودة من القيم مثل حالة الطلب أو نوع المستخدم. يمكن أن تكون enhanced enums ذات حقول ومنشئات ودوال، مما يجعلها مناسبة لربط القيمة بسلوك أو وصف ثابت.\n\nلا تخزن index الخاص بالتعداد في قاعدة بيانات على أنه معرف دائم، لأن ترتيب القيم قد يتغير. استخدم اسم ثابت أو قيمة صريحة عند التخزين والنقل، وتعامل مع قيم API غير المعروفة بطريقة آمنة.",
+          "codeExamples": [
+            "enum Status { pending, approved, rejected }"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_intermediate_enums",
+            "title": "اختبار: التعدادات",
+            "questions": [
+              {
+                "id": "q_dart_intermediate_enums",
+                "question": "ما الاستخدام الأنسب لـ enum؟",
+                "questionAr": "ما الاستخدام الأنسب لـ enum؟",
+                "options": [
+                  "حالات محددة ومعروفة",
+                  "نصوص حرة غير محدودة",
+                  "تخزين ملفات كبيرة"
+                ],
+                "optionsAr": [
+                  "حالات محددة ومعروفة",
+                  "نصوص حرة غير محدودة",
+                  "تخزين ملفات كبيرة"
+                ],
+                "correctIndex": 0,
+                "explanation": "حالات محددة ومعروفة",
+                "explanationAr": "الإجابة الصحيحة: حالات محددة ومعروفة"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_intermediate_exceptions",
+          "title": "الاستثناءات",
+          "titleAr": "الاستثناءات",
+          "content": "الاستثناءات",
+          "contentAr": "تستخدم try وon وcatch وfinally للتعامل مع الأخطاء. استخدم on عندما تعرف نوع الاستثناء، وcatch عندما تحتاج إلى فحصه أو تسجيله. توفر throw لإطلاق خطأ، وrethrow لإعادة إطلاق الاستثناء الحالي مع الحفاظ على أثره.\n\nلا تلتقط كل الأخطاء ثم تتجاهلها. عالج الخطأ في الطبقة التي تستطيع تقديم استجابة مناسبة، وسجل التفاصيل التقنية دون كشف بيانات خاصة للمستخدم. اختبر مسارات الفشل إلى جانب المسارات الناجحة.",
+          "codeExamples": [
+            "try {\n  await repository.save();\n} on FormatException catch (error) {\n  showValidationError(error);\n}"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_intermediate_exceptions",
+            "title": "اختبار: الاستثناءات",
+            "questions": [
+              {
+                "id": "q_dart_intermediate_exceptions",
+                "question": "ما وظيفة finally؟",
+                "questionAr": "ما وظيفة finally؟",
+                "options": [
+                  "تنفيذ تنظيف بعد النجاح أو الفشل",
+                  "التقاط FormatException فقط",
+                  "إعادة تشغيل التطبيق"
+                ],
+                "optionsAr": [
+                  "تنفيذ تنظيف بعد النجاح أو الفشل",
+                  "التقاط FormatException فقط",
+                  "إعادة تشغيل التطبيق"
+                ],
+                "correctIndex": 0,
+                "explanation": "تنفيذ تنظيف بعد النجاح أو الفشل",
+                "explanationAr": "الإجابة الصحيحة: تنفيذ تنظيف بعد النجاح أو الفشل"
               }
             ]
           }
@@ -156,12 +614,14 @@
       "lessons": [
         {
           "id": "dart_a1",
-          "title": "Async Await",
+          "title": "غير متزامن",
           "titleAr": "غير متزامن",
-          "content": "Future",
-          "contentAr": "```dart\nawait Future.delayed(Duration(seconds: 1));\n```",
-          "codeExamples": ["await Future.delayed(Duration(seconds: 1));"],
-          "durationMinutes": 16,
+          "content": "غير متزامن",
+          "contentAr": "تستخدم Future لتمثيل نتيجة عملية ستكتمل لاحقاً، وتستخدم async وawait لكتابة تدفق غير متزامن مقروء. لا تحجب واجهة Flutter بانتظار عمليات شبكة أو ملفات؛ اعرض حالة تحميل وتعامل مع الأخطاء عبر try/catch.\n\nتذكر أن await لا ينشئ خيطاً جديداً تلقائياً، بل ينتظر نتيجة Future ضمن نموذج الأحداث. عند تحديث واجهة بعد await، تحقق من mounted إذا كان State قد يزال أثناء الانتظار.",
+          "codeExamples": [
+            "Future<void> load() async {\n  await Future.delayed(const Duration(seconds: 1));\n}"
+          ],
+          "durationMinutes": 15,
           "quiz": {
             "id": "qda1",
             "title": "اختبار: Async",
@@ -170,11 +630,157 @@
                 "id": "q1",
                 "question": "Wait keyword?",
                 "questionAr": "كلمة الانتظار؟",
-                "options": ["await", "wait"],
-                "optionsAr": ["await", "wait"],
+                "options": [
+                  "await",
+                  "wait"
+                ],
+                "optionsAr": [
+                  "await",
+                  "wait"
+                ],
                 "correctIndex": 0,
                 "explanation": "await",
                 "explanationAr": "await"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_advanced_streams",
+          "title": "Streams",
+          "titleAr": "Streams",
+          "content": "Streams",
+          "contentAr": "تمثل Stream سلسلة من القيم أو الأحداث التي تصل مع الزمن، مثل بيانات شبكة أو ضغطات أو تحديثات. استخدم listen للاشتراك، أو await for داخل دالة async للتعامل مع الأحداث بالتتابع. تذكر إلغاء StreamSubscription عندما تنتهي الحاجة إليه حتى لا تستمر callbacks بعد إزالة الشاشة.\n\nتعامل مع onError وonDone، وحدد ما إذا كان المصدر single-subscription أو broadcast. لا تنشئ اشتراكات متعددة دون فهم نوع stream، واختبر ترتيب الأحداث والإلغاء وحالات الخطأ.",
+          "codeExamples": [
+            "final subscription = stream.listen(onData,\n  onError: onError,\n);\nawait subscription.cancel();"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_advanced_streams",
+            "title": "اختبار: Streams",
+            "questions": [
+              {
+                "id": "q_dart_advanced_streams",
+                "question": "ما الذي يجب فعله مع StreamSubscription عند انتهاء الحاجة؟",
+                "questionAr": "ما الذي يجب فعله مع StreamSubscription عند انتهاء الحاجة؟",
+                "options": [
+                  "إلغاؤها",
+                  "تركها دائماً",
+                  "تحويلها إلى String"
+                ],
+                "optionsAr": [
+                  "إلغاؤها",
+                  "تركها دائماً",
+                  "تحويلها إلى String"
+                ],
+                "correctIndex": 0,
+                "explanation": "إلغاؤها",
+                "explanationAr": "الإجابة الصحيحة: إلغاؤها"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_advanced_json",
+          "title": "تحليل JSON والنماذج",
+          "titleAr": "تحليل JSON والنماذج",
+          "content": "تحليل JSON والنماذج",
+          "contentAr": "تستخدم dart:convert لتحويل JSON إلى Map أو List عبر jsonDecode، ثم تبني نماذج Dart باستخدام fromJson. افصل التحويل عن واجهة المستخدم، وتحقق من الأنواع والقيم الاختيارية لأن بيانات الشبكة قد تكون ناقصة أو غير متوافقة مع توقعات التطبيق.\n\nاستخدم toJson عند إرسال البيانات، واختبر التحويل في الاتجاهين. للمشاريع الكبيرة يمكن استخدام توليد الشيفرة مثل json_serializable لتقليل الأخطاء المتكررة، مع مراجعة الملفات المولدة وعدم تعديلها يدوياً.",
+          "codeExamples": [
+            "final map = jsonDecode(responseBody) as Map<String, dynamic>;\nfinal user = User.fromJson(map);"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_advanced_json",
+            "title": "اختبار: تحليل JSON والنماذج",
+            "questions": [
+              {
+                "id": "q_dart_advanced_json",
+                "question": "ما الدالة التي تحول نص JSON إلى كائن Dart؟",
+                "questionAr": "ما الدالة التي تحول نص JSON إلى كائن Dart؟",
+                "options": [
+                  "jsonDecode",
+                  "jsonEncode",
+                  "toString"
+                ],
+                "optionsAr": [
+                  "jsonDecode",
+                  "jsonEncode",
+                  "toString"
+                ],
+                "correctIndex": 0,
+                "explanation": "jsonDecode",
+                "explanationAr": "الإجابة الصحيحة: jsonDecode"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_advanced_packages",
+          "title": "الحزم وإدارة الاعتماديات",
+          "titleAr": "الحزم وإدارة الاعتماديات",
+          "content": "الحزم وإدارة الاعتماديات",
+          "contentAr": "يصف pubspec.yaml اسم المشروع وإصدار Dart والاعتماديات والأصول. استخدم flutter pub get أو dart pub get لحل الاعتماديات، واحتفظ بملف lock في التطبيقات لضمان تثبيت إصدارات متوافقة. راجع الحزمة ومصدرها وتوافقها قبل إضافتها إلى مشروعك.\n\nلا ترفع أسراراً داخل pubspec أو ملفات إعداد عامة. حدّث الاعتماديات على دفعات صغيرة وشغّل الاختبارات بعد كل تحديث، لأن تغيير إصدار رئيسي قد يتطلب تعديلات في API أو سلوك الحزمة.",
+          "codeExamples": [
+            "flutter pub add http\nflutter pub get"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_advanced_packages",
+            "title": "اختبار: الحزم وإدارة الاعتماديات",
+            "questions": [
+              {
+                "id": "q_dart_advanced_packages",
+                "question": "أين تُعرّف اعتماديات مشروع Flutter؟",
+                "questionAr": "أين تُعرّف اعتماديات مشروع Flutter؟",
+                "options": [
+                  "pubspec.yaml",
+                  "analysis_options.yaml فقط",
+                  "README.md"
+                ],
+                "optionsAr": [
+                  "pubspec.yaml",
+                  "analysis_options.yaml فقط",
+                  "README.md"
+                ],
+                "correctIndex": 0,
+                "explanation": "pubspec.yaml",
+                "explanationAr": "الإجابة الصحيحة: pubspec.yaml"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_advanced_testing",
+          "title": "اختبار Dart",
+          "titleAr": "اختبار Dart",
+          "content": "اختبار Dart",
+          "contentAr": "تستخدم package:test لاختبارات Dart وflutter_test لاختبارات Flutter. اكتب اختبارات وحدات للدوال والخدمات، واستخدم testWidgets لفحص تفاعل الواجهة. عزل الخدمات الخارجية يجعل الاختبارات مستقرة وسريعة، ويسمح بفحص حالات الفشل دون الاعتماد على الشبكة الحقيقية.\n\nسمّ الاختبارات وفق السلوك المتوقع، واختبر الحدود والقيم غير الصالحة. أضف اختبار regression لكل خطأ تم إصلاحه، وشغّل dart test أو flutter test في CI قبل قبول التغيير.",
+          "codeExamples": [
+            "test('adds values', () {\n  expect(2 + 3, 5);\n});"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_advanced_testing",
+            "title": "اختبار: اختبار Dart",
+            "questions": [
+              {
+                "id": "q_dart_advanced_testing",
+                "question": "أي أمر يشغل اختبارات Flutter؟",
+                "questionAr": "أي أمر يشغل اختبارات Flutter؟",
+                "options": [
+                  "flutter test",
+                  "flutter clean",
+                  "flutter devices"
+                ],
+                "optionsAr": [
+                  "flutter test",
+                  "flutter clean",
+                  "flutter devices"
+                ],
+                "correctIndex": 0,
+                "explanation": "flutter test",
+                "explanationAr": "الإجابة الصحيحة: flutter test"
               }
             ]
           }
@@ -193,10 +799,12 @@
           "id": "dart_p1",
           "title": "Isolates",
           "titleAr": "Isolates",
-          "content": "Parallel",
-          "contentAr": "```dart\nfinal r = await Isolate.run(() => 42);\n```",
-          "codeExamples": ["final r = await Isolate.run(() => 42);"],
-          "durationMinutes": 16,
+          "content": "Isolates",
+          "contentAr": "توفر Isolates عزلاً للتنفيذ والذاكرة، وتفيد في الأعمال الحسابية المكثفة التي قد تؤثر في استجابة الواجهة. لا تشارك Isolates الذاكرة العادية مباشرة؛ تتبادل الرسائل أو القيم المنقولة وفق واجهات Dart. استخدم Isolate.run للمهام المناسبة، ولا تنقل عملاً بسيطاً لا يحتاج إلى عزل.\n\nقِس الأداء قبل إضافة Isolate، وانتبه إلى تكلفة إنشاء العزل ونقل البيانات. في Flutter يمكن استخدام compute للأنماط المدعومة، مع إبقاء تحديث الواجهة في isolate الرئيسي.",
+          "codeExamples": [
+            "final result = await Isolate.run(() => 42);"
+          ],
+          "durationMinutes": 15,
           "quiz": {
             "id": "qdp1",
             "title": "اختبار: Isolates",
@@ -205,11 +813,157 @@
                 "id": "q1",
                 "question": "Share memory?",
                 "questionAr": "يتشاركان الذاكرة؟",
-                "options": ["No", "Yes"],
-                "optionsAr": ["لا", "نعم"],
+                "options": [
+                  "No",
+                  "Yes"
+                ],
+                "optionsAr": [
+                  "لا",
+                  "نعم"
+                ],
                 "correctIndex": 0,
                 "explanation": "No",
                 "explanationAr": "لا"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_pro_architecture",
+          "title": "تنظيم تطبيق Dart وFlutter",
+          "titleAr": "تنظيم تطبيق Dart وFlutter",
+          "content": "تنظيم تطبيق Dart وFlutter",
+          "contentAr": "قسّم التطبيق إلى واجهات وخدمات ومستودعات ونماذج بحسب حجم المشروع. اجعل Widget مسؤولة عن العرض والتفاعل، واترك Repository للوصول إلى البيانات، وخدمات المجال لقواعد العمل. لا تجعل طبقة العرض تعرف تفاصيل HTTP أو قاعدة البيانات مباشرة.\n\nاستخدم حقن الاعتماديات حتى تستطيع استبدال التنفيذ في الاختبارات. اجعل اتجاه الاعتماديات واضحاً، وتجنب إنشاء singleton عالمي لكل خدمة دون حاجة. اختر بنية بسيطة قابلة للنمو بدلاً من نسخ معمارية معقدة لا يحتاجها المشروع.",
+          "codeExamples": [
+            "abstract class UserRepository {\n  Future<User?> findById(String id);\n}"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_pro_architecture",
+            "title": "اختبار: تنظيم تطبيق Dart وFlutter",
+            "questions": [
+              {
+                "id": "q_dart_pro_architecture",
+                "question": "ما فائدة Repository؟",
+                "questionAr": "ما فائدة Repository؟",
+                "options": [
+                  "عزل مصدر البيانات عن الواجهة",
+                  "استبدال نظام الأنواع",
+                  "إدارة ألوان التطبيق فقط"
+                ],
+                "optionsAr": [
+                  "عزل مصدر البيانات عن الواجهة",
+                  "استبدال نظام الأنواع",
+                  "إدارة ألوان التطبيق فقط"
+                ],
+                "correctIndex": 0,
+                "explanation": "عزل مصدر البيانات عن الواجهة",
+                "explanationAr": "الإجابة الصحيحة: عزل مصدر البيانات عن الواجهة"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_pro_performance",
+          "title": "قياس الأداء",
+          "titleAr": "قياس الأداء",
+          "content": "قياس الأداء",
+          "contentAr": "استخدم Flutter DevTools وDart DevTools لفحص أداء الإطارات والذاكرة والاستدعاءات. قلل إعادة بناء Widgets غير الضرورية، واستعمل const حيث يناسب، والقوائم الكسولة للبيانات الكبيرة. لا تحسن بالتخمين؛ قس المشكلة قبل وبعد التعديل على جهاز مماثل لبيئة المستخدم.\n\nالأعمال الحسابية الثقيلة قد تحتاج Isolate، لكن إنشاء العزل ونقل البيانات له تكلفة. حرر الموارد والاشتراكات، وراقب الصور الكبيرة والتخزين المؤقت لأنها قد تستهلك الذاكرة بسرعة.",
+          "codeExamples": [
+            "const item = ListTile(title: Text('درس'));\n\n// Use ListView.builder for long lists"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_pro_performance",
+            "title": "اختبار: قياس الأداء",
+            "questions": [
+              {
+                "id": "q_dart_pro_performance",
+                "question": "ما الخطوة الأولى قبل تحسين الأداء؟",
+                "questionAr": "ما الخطوة الأولى قبل تحسين الأداء؟",
+                "options": [
+                  "قياس الأداء وتحديد عنق الزجاجة",
+                  "إضافة Isolate لكل دالة",
+                  "زيادة عدد Widgets"
+                ],
+                "optionsAr": [
+                  "قياس الأداء وتحديد عنق الزجاجة",
+                  "إضافة Isolate لكل دالة",
+                  "زيادة عدد Widgets"
+                ],
+                "correctIndex": 0,
+                "explanation": "قياس الأداء وتحديد عنق الزجاجة",
+                "explanationAr": "الإجابة الصحيحة: قياس الأداء وتحديد عنق الزجاجة"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_pro_security",
+          "title": "أمان تطبيقات Dart",
+          "titleAr": "أمان تطبيقات Dart",
+          "content": "أمان تطبيقات Dart",
+          "contentAr": "تحقق من مدخلات المستخدم وبيانات API، ولا تخزن أسراراً أو مفاتيح وصول في كود التطبيق الموزع. استخدم HTTPS، وحدد صلاحيات الخدمات، ولا تعتمد على تحقق الواجهة فقط لمنع الوصول إلى بيانات حساسة؛ يجب فرض الصلاحيات في الخادم أيضاً.\n\nتعامل مع ملفات المستخدم ومحتوى الشبكة باعتبارها غير موثوقة. حدّث الحزم، وراجع الأذونات، ولا تسجل رموز الجلسات أو كلمات المرور. عند تخزين بيانات محلية حساسة، استخدم آلية تخزين آمنة مناسبة للمنصة بعد تقييم المخاطر.",
+          "codeExamples": [
+            "// Read secrets from a secure backend, not source code"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_pro_security",
+            "title": "اختبار: أمان تطبيقات Dart",
+            "questions": [
+              {
+                "id": "q_dart_pro_security",
+                "question": "أين يجب فرض صلاحيات الوصول إلى بيانات الخادم؟",
+                "questionAr": "أين يجب فرض صلاحيات الوصول إلى بيانات الخادم؟",
+                "options": [
+                  "في الخادم",
+                  "في إخفاء زر الواجهة فقط",
+                  "في اسم التطبيق"
+                ],
+                "optionsAr": [
+                  "في الخادم",
+                  "في إخفاء زر الواجهة فقط",
+                  "في اسم التطبيق"
+                ],
+                "correctIndex": 0,
+                "explanation": "في الخادم",
+                "explanationAr": "الإجابة الصحيحة: في الخادم"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_pro_publishing",
+          "title": "إعداد إصدار Flutter",
+          "titleAr": "إعداد إصدار Flutter",
+          "content": "إعداد إصدار Flutter",
+          "contentAr": "قبل النشر حدد رقم الإصدار واسم الحزمة والأيقونة وسياسة الخصوصية والأذونات المطلوبة. اختبر نسخة Release على أجهزة فعلية، وتأكد من عدم اعتمادها على إعدادات Debug أو خدمات تطوير. أنشئ AAB لـ Google Play أو حزمة المنصة المطلوبة، وتحقق من التوقيع قبل التوزيع.\n\nاحتفظ بمفتاح التوقيع وكلمات مروره خارج GitHub، وأنشئ نسخة احتياطية آمنة. راجع سجل التغييرات ومتطلبات المتجر، وراقب الأعطال بعد الإصدار حتى تتمكن من معالجة المشكلات بسرعة.",
+          "codeExamples": [
+            "flutter build appbundle --release"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_pro_publishing",
+            "title": "اختبار: إعداد إصدار Flutter",
+            "questions": [
+              {
+                "id": "q_dart_pro_publishing",
+                "question": "ما صيغة Android الشائعة للنشر عبر Google Play؟",
+                "questionAr": "ما صيغة Android الشائعة للنشر عبر Google Play؟",
+                "options": [
+                  "AAB",
+                  "Dart source",
+                  "YAML"
+                ],
+                "optionsAr": [
+                  "AAB",
+                  "Dart source",
+                  "YAML"
+                ],
+                "correctIndex": 0,
+                "explanation": "AAB",
+                "explanationAr": "الإجابة الصحيحة: AAB"
               }
             ]
           }
@@ -224,14 +978,22 @@
       "titleAr": "اختبار الربع الأول",
       "type": "q1",
       "passPercent": 60,
-      "requiredLevelIds": ["dart_foundation"],
+      "requiredLevelIds": [
+        "dart_foundation"
+      ],
       "questions": [
         {
           "id": "e1",
           "question": "Entry point?",
           "questionAr": "نقطة الدخول؟",
-          "options": ["main()", "start()"],
-          "optionsAr": ["main()", "start()"],
+          "options": [
+            "main()",
+            "start()"
+          ],
+          "optionsAr": [
+            "main()",
+            "start()"
+          ],
           "correctIndex": 0,
           "explanation": "main()",
           "explanationAr": "main()"
@@ -244,14 +1006,23 @@
       "titleAr": "اختبار الربع الثاني",
       "type": "q2",
       "passPercent": 60,
-      "requiredLevelIds": ["dart_beginner", "dart_intermediate"],
+      "requiredLevelIds": [
+        "dart_beginner",
+        "dart_intermediate"
+      ],
       "questions": [
         {
           "id": "e1",
           "question": "const is?",
           "questionAr": "const؟",
-          "options": ["Compile-time constant", "Variable"],
-          "optionsAr": ["ثابت ترجمة", "متغير"],
+          "options": [
+            "Compile-time constant",
+            "Variable"
+          ],
+          "optionsAr": [
+            "ثابت ترجمة",
+            "متغير"
+          ],
           "correctIndex": 0,
           "explanation": "const",
           "explanationAr": "ثابت ترجمة"
@@ -264,14 +1035,22 @@
       "titleAr": "اختبار الربع الثالث",
       "type": "q3",
       "passPercent": 65,
-      "requiredLevelIds": ["dart_advanced"],
+      "requiredLevelIds": [
+        "dart_advanced"
+      ],
       "questions": [
         {
           "id": "e1",
           "question": "await waits?",
           "questionAr": "await؟",
-          "options": ["Future", "int"],
-          "optionsAr": ["Future", "int"],
+          "options": [
+            "Future",
+            "int"
+          ],
+          "optionsAr": [
+            "Future",
+            "int"
+          ],
           "correctIndex": 0,
           "explanation": "Future",
           "explanationAr": "Future"
@@ -284,14 +1063,22 @@
       "titleAr": "الاختبار النهائي",
       "type": "final",
       "passPercent": 70,
-      "requiredLevelIds": ["dart_pro"],
+      "requiredLevelIds": [
+        "dart_pro"
+      ],
       "questions": [
         {
           "id": "e1",
           "question": "Isolates share memory?",
           "questionAr": "Isolates تتشارك الذاكرة؟",
-          "options": ["No", "Yes"],
-          "optionsAr": ["لا", "نعم"],
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "optionsAr": [
+            "لا",
+            "نعم"
+          ],
           "correctIndex": 0,
           "explanation": "No",
           "explanationAr": "لا"
