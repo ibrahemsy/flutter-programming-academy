@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:programming_academy/models/models.dart';
-import 'package:programming_academy/screens/level_screen.dart';
+import 'package:programming_academy/screens/language_screen.dart';
 import 'package:programming_academy/services/progress_service.dart';
 
 const _language = ProgrammingLanguage(
