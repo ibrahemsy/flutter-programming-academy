@@ -2,16 +2,10 @@
 
 ## Current progress
 
-Twenty new curricula have been authored and registered on this branch. The course index contains 48 curricula in total (28 existing plus 20 newly authored).
+Twenty-four new curricula have been authored and registered on this branch. The course index contains 52 curricula in total (28 existing plus 24 newly authored).
 
-New curricula include C and its libraries, C++ libraries, Bash, HTML/CSS, computer fundamentals, digital literacy, Microsoft Office, data entry, typing, Dart/Java/JavaScript/TypeScript libraries, Django, Go libraries, Kotlin libraries, and Node.js.
+## Remaining 16 curricula
 
-## Remaining 20 curricula
-
-- `email_professional.json`
-- `internet_skills.json`
-- `pc_maintenance.json`
-- `php_libs.json`
 - `r_lang.json`
 - `r_libs.json`
 - `react.json`
