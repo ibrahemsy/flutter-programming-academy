@@ -1503,8 +1503,7 @@
       "requiredLevelIds": [
         "c_libs_level_1",
         "c_libs_level_2",
-        "c_libs_level_3",
-        "c_libs_level_4"
+        "c_libs_level_3"
       ],
       "questions": [
         {
@@ -1699,8 +1698,7 @@
         "c_libs_level_1",
         "c_libs_level_2",
         "c_libs_level_3",
-        "c_libs_level_4",
-        "c_libs_level_5"
+        "c_libs_level_4"
       ],
       "questions": [
         {
