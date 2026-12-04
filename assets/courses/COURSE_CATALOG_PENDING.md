@@ -2,14 +2,10 @@
 
 ## Current progress
 
-Twenty-eight new curricula have been authored and registered on this branch. The course index contains 56 curricula in total (28 existing plus 28 newly authored).
+Thirty-two new curricula have been authored and registered on this branch. The course index contains 60 curricula in total (28 existing plus 32 newly authored).
 
-## Remaining 12 curricula
+## Remaining 8 curricula
 
-- `ruby.json`
-- `ruby_libs.json`
-- `rust.json`
-- `rust_libs.json`
 - `scala.json`
 - `scala_libs.json`
 - `solidity.json`
