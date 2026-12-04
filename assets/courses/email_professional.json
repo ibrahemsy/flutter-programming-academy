@@ -1,0 +1,15 @@
+{
+  "id": "email_pro",
+  "name": "Professional Email",
+  "nameAr": "البريد الاحترافي",
+  "description": "تواصل مكتبي فعّال",
+  "icon": "✉️",
+  "colorValue": 4285143962,
+  "levels": [
+    {"id": "basics", "name": "أساسيات", "nameAr": "أساسيات", "lessons": []},
+    {"id": "beginner", "name": "مبتدئ", "nameAr": "مبتدئ", "lessons": []},
+    {"id": "intermediate", "name": "متوسط", "nameAr": "متوسط", "lessons": []},
+    {"id": "advanced", "name": "متقدم", "nameAr": "متقدم", "lessons": []},
+    {"id": "professional", "name": "احترافي", "nameAr": "احترافي", "lessons": []}
+  ]
+}
