@@ -529,4 +529,28 @@ void main() {
       }
     }
   });
+
+  test('eleven additional legacy curricula contain five complete levels', () async {
+    final courses = await CourseRepository.loadAll();
+    const expandedIds = [
+      'ai_tools', 'cloud_db', 'electronics', 'go', 'icdl', 'sql',
+      'networking', 'linux', 'php', 'kotlin', 'windows',
+    ];
+
+    for (final id in expandedIds) {
+      final course = courses.singleWhere((item) => item.id == id);
+      expect(course.levels, hasLength(5), reason: id);
+      for (final level in course.levels) {
+        expect(level.lessons, hasLength(6), reason: '$id/${level.id}');
+        for (final lesson in level.lessons) {
+          expect(lesson.contentAr.trim().length, greaterThan(250),
+              reason: '$id/${lesson.id} needs detailed Arabic instruction');
+          expect(lesson.codeExamples, isNotEmpty,
+              reason: '$id/${lesson.id} needs a practical example');
+          expect(lesson.quiz.questions, isNotEmpty,
+              reason: '$id/${lesson.id} needs a lesson quiz');
+        }
+      }
+    }
+  });
 }
