@@ -55,6 +55,10 @@
     "r_lang.json",
     "r_libs.json",
     "react.json",
-    "react_native.json"
+    "react_native.json",
+    "ruby.json",
+    "ruby_libs.json",
+    "rust.json",
+    "rust_libs.json"
   ]
 }
