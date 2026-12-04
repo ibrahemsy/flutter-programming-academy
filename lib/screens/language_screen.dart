@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../models/models.dart';
 import '../services/progress_service.dart';
+import 'exam_screen.dart';
 import 'level_screen.dart';
 
 class LanguageScreen extends StatelessWidget {
@@ -97,6 +98,33 @@ class LanguageScreen extends StatelessWidget {
               ),
             ),
           ),
+          if (language.exams.isNotEmpty) ...[
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
+                child: Text(
+                  'الاختبارات المرحلية والنهائية',
+                  style: GoogleFonts.cairo(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              sliver: SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) => ExamCard(
+                    exam: language.exams[index],
+                    language: language,
+                    color: color,
+                  ),
+                  childCount: language.exams.length,
+                ),
+              ),
+            ),
+          ],
           const SliverToBoxAdapter(child: SizedBox(height: 30)),
         ],
       ),
@@ -298,6 +326,181 @@ class _LevelCardState extends State<LevelCard> {
                         ),
                     ],
                   ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class ExamCard extends StatefulWidget {
+  final Exam exam;
+  final ProgrammingLanguage language;
+  final Color color;
+
+  const ExamCard({
+    super.key,
+    required this.exam,
+    required this.language,
+    required this.color,
+  });
+
+  @override
+  State<ExamCard> createState() => _ExamCardState();
+}
+
+class _ExamCardState extends State<ExamCard> {
+  late Future<bool> _availabilityFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _refreshAvailability();
+  }
+
+  void _refreshAvailability() {
+    _availabilityFuture = _isAvailable();
+  }
+
+  Future<bool> _isAvailable() async {
+    if (await ProgressService.isExamPassed(widget.exam.id)) return true;
+    if (widget.exam.requiredLevelIds.isEmpty) return true;
+
+    final completed = await ProgressService.getCompletedLessons();
+    for (final levelId in widget.exam.requiredLevelIds) {
+      Level? requiredLevel;
+      for (final level in widget.language.levels) {
+        if (level.id == levelId) {
+          requiredLevel = level;
+          break;
+        }
+      }
+      if (requiredLevel == null || requiredLevel.lessons.isEmpty) return false;
+      if (requiredLevel.lessons.any(
+        (lesson) => !completed.contains(lesson.id),
+      )) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  Future<void> _startExam() async {
+    final available = await _isAvailable();
+    if (!mounted) return;
+    setState(() {
+      _availabilityFuture = Future<bool>.value(available);
+    });
+
+    if (!available) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'أكمل دروس المستويات المطلوبة قبل بدء الاختبار',
+            style: GoogleFonts.cairo(),
+          ),
+        ),
+      );
+      return;
+    }
+
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ExamScreen(
+          language: widget.language,
+          exam: widget.exam,
+        ),
+      ),
+    );
+    if (!mounted) return;
+    setState(_refreshAvailability);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<bool>(
+      future: _availabilityFuture,
+      builder: (context, snapshot) {
+        final available = snapshot.data == true;
+        final checking = snapshot.connectionState != ConnectionState.done;
+        return Container(
+          margin: const EdgeInsets.only(bottom: 12),
+          child: Material(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(14),
+            elevation: 1,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(14),
+              onTap: checking ? null : _startExam,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 46,
+                      height: 46,
+                      decoration: BoxDecoration(
+                        color: widget.color.withOpacity(0.10),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Icon(
+                        Icons.quiz_rounded,
+                        color: widget.color,
+                        size: 25,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            widget.exam.titleAr,
+                            style: GoogleFonts.cairo(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            '${widget.exam.questions.length} أسئلة • النجاح من ${widget.exam.passPercent}%',
+                            style: GoogleFonts.cairo(
+                              fontSize: 12,
+                              color: Colors.grey[600],
+                            ),
+                          ),
+                          if (!available && !checking) ...[
+                            const SizedBox(height: 5),
+                            Text(
+                              'أكمل الدروس المطلوبة لفتح الاختبار',
+                              style: GoogleFonts.cairo(
+                                fontSize: 12,
+                                color: Colors.orange[800],
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    if (checking)
+                      const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    else
+                      Icon(
+                        available
+                            ? Icons.arrow_forward_ios_rounded
+                            : Icons.lock_outline_rounded,
+                        color: available ? widget.color : Colors.orange[800],
+                        size: 18,
+                      ),
+                  ],
                 ),
               ),
             ),
