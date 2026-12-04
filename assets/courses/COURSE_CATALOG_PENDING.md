@@ -2,12 +2,11 @@
 
 ## Current progress
 
-Eight new curricula have been authored and registered on this branch: C, C standard libraries, C++ standard library, Bash, HTML/CSS, Computer Fundamentals, Digital Literacy, and Microsoft Word. The course index currently contains 36 courses.
+Twelve new curricula have been authored and registered on this branch: C, C standard libraries, C++ standard library, Bash, HTML/CSS, Computer Fundamentals, Digital Literacy, Microsoft Word, Microsoft Excel, Microsoft PowerPoint, Professional Data Entry, and Typing Skills. The course index contains 40 curricula.
 
-## Remaining 32 curricula
+## Remaining 26 curricula
 
 - `dart_libs.json`
-- `data_entry.json`
 - `django.json`
 - `email_professional.json`
 - `go_libs.json`
@@ -16,8 +15,6 @@ Eight new curricula have been authored and registered on this branch: C, C stand
 - `js_libs.json`
 - `kotlin_libs.json`
 - `nodejs.json`
-- `office_excel.json`
-- `office_powerpoint.json`
 - `pc_maintenance.json`
 - `php_libs.json`
 - `r_lang.json`
@@ -29,18 +26,16 @@ Eight new curricula have been authored and registered on this branch: C, C stand
 - `rust.json`
 - `rust_libs.json`
 - `scala.json`
-- `scala_libs.json`
 - `solidity.json`
 - `solidity_libs.json`
 - `spring.json`
 - `swift.json`
 - `swift_libs.json`
 - `typescript_libs.json`
-- `typing_skills.json`
 - `vue.json`
 
-The remaining courses are being authored as original Arabic learning material. Each completed course is added to the index after its content file is created. Do not represent this list as a restored copy of unavailable original materials.
+The new curricula are original Arabic educational material, not copies of unavailable archive files. Remaining items will be added only after their course files are authored and checked.
 
 ## Release validation
 
-After authoring is complete, validate JSON structure and unique IDs, run Flutter analysis and tests, build Android packages, then complete production signing and real-device acceptance testing.
+After curriculum authoring is complete, validate JSON structure and unique IDs, run Flutter analysis and tests, build Android packages, then complete production signing, privacy/store disclosures, and real-device acceptance testing.
