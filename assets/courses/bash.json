@@ -1503,8 +1503,7 @@
       "requiredLevelIds": [
         "bash_level_1",
         "bash_level_2",
-        "bash_level_3",
-        "bash_level_4"
+        "bash_level_3"
       ],
       "questions": [
         {
@@ -1699,8 +1698,7 @@
         "bash_level_1",
         "bash_level_2",
         "bash_level_3",
-        "bash_level_4",
-        "bash_level_5"
+        "bash_level_4"
       ],
       "questions": [
         {
