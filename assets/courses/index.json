@@ -43,6 +43,10 @@
     "dart_libs.json",
     "java_libs.json",
     "js_libs.json",
-    "typescript_libs.json"
+    "typescript_libs.json",
+    "django.json",
+    "go_libs.json",
+    "kotlin_libs.json",
+    "nodejs.json"
   ]
 }
