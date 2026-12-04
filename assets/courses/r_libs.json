@@ -1678,8 +1678,7 @@
       "requiredLevelIds": [
         "r_libs_level_1",
         "r_libs_level_2",
-        "r_libs_level_3",
-        "r_libs_level_4"
+        "r_libs_level_3"
       ],
       "questions": [
         {
@@ -1874,8 +1873,7 @@
         "r_libs_level_1",
         "r_libs_level_2",
         "r_libs_level_3",
-        "r_libs_level_4",
-        "r_libs_level_5"
+        "r_libs_level_4"
       ],
       "questions": [
         {
