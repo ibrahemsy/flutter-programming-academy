@@ -1678,8 +1678,7 @@
       "requiredLevelIds": [
         "typing_skills_level_1",
         "typing_skills_level_2",
-        "typing_skills_level_3",
-        "typing_skills_level_4"
+        "typing_skills_level_3"
       ],
       "questions": [
         {
@@ -1874,8 +1873,7 @@
         "typing_skills_level_1",
         "typing_skills_level_2",
         "typing_skills_level_3",
-        "typing_skills_level_4",
-        "typing_skills_level_5"
+        "typing_skills_level_4"
       ],
       "questions": [
         {
