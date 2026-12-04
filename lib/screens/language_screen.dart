@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../models/models.dart';
+import '../services/progress_service.dart';
 import 'level_screen.dart';
 
 class LanguageScreen extends StatelessWidget {
@@ -141,76 +142,114 @@ class LevelCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 14),
-      child: Material(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        elevation: 2,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => LevelScreen(
-                  language: language,
-                  level: level,
-                ),
-              ),
-            );
-          },
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Row(
-              children: [
-                Container(
-                  width: 56,
-                  height: 56,
-                  decoration: BoxDecoration(
-                    color: levelColor.withOpacity(0.12),
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Icon(levelIcon, color: levelColor, size: 28),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+    return FutureBuilder<bool>(
+      future: ProgressService.isLevelUnlocked(level.requiredExamId),
+      builder: (context, snapshot) {
+        final requiresExam =
+            level.requiredExamId != null && level.requiredExamId!.isNotEmpty;
+        final isUnlocked = !requiresExam || snapshot.data == true;
+        final isChecking =
+            requiresExam && snapshot.connectionState != ConnectionState.done;
+
+        return Container(
+          margin: const EdgeInsets.only(bottom: 14),
+          child: Material(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            elevation: 2,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(16),
+              onTap: isUnlocked && !isChecking
+                  ? () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => LevelScreen(
+                            language: language,
+                            level: level,
+                          ),
+                        ),
+                      );
+                    }
+                  : null,
+              child: Opacity(
+                opacity: isUnlocked ? 1 : 0.58,
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Row(
                     children: [
-                      Text(
-                        level.nameAr,
-                        style: GoogleFonts.cairo(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
+                      Container(
+                        width: 56,
+                        height: 56,
+                        decoration: BoxDecoration(
+                          color: levelColor.withOpacity(0.12),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Icon(levelIcon, color: levelColor, size: 28),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              level.nameAr,
+                              style: GoogleFonts.cairo(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              level.description,
+                              style: GoogleFonts.cairo(
+                                fontSize: 13,
+                                color: Colors.grey[600],
+                              ),
+                            ),
+                            if (!isUnlocked) ...[
+                              const SizedBox(height: 6),
+                              Text(
+                                'يُفتح بعد اجتياز الاختبار السابق',
+                                style: GoogleFonts.cairo(
+                                  fontSize: 12,
+                                  color: Colors.orange[800],
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                            const SizedBox(height: 8),
+                            Text(
+                              '${level.lessons.length} دروس',
+                              style: GoogleFonts.cairo(
+                                fontSize: 12,
+                                color: color,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        level.description,
-                        style: GoogleFonts.cairo(
-                          fontSize: 13,
-                          color: Colors.grey[600],
+                      if (isChecking)
+                        const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      else
+                        Icon(
+                          isUnlocked ? Icons.arrow_forward_ios_rounded : Icons.lock_outline_rounded,
+                          color: isUnlocked ? color : Colors.orange[800],
+                          size: 18,
                         ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        '${level.lessons.length} دروس',
-                        style: GoogleFonts.cairo(
-                          fontSize: 12,
-                          color: color,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
                     ],
                   ),
                 ),
-                Icon(Icons.arrow_forward_ios_rounded, color: color, size: 16),
-              ],
+              ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }
