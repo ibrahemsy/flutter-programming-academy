@@ -19,6 +19,7 @@ class _HomeScreenState extends State<HomeScreen> {
   int totalLessons = 0;
   bool loading = true;
   String? loadError;
+  String searchQuery = '';
 
   @override
   void initState() {
@@ -110,8 +111,15 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final query = searchQuery.trim().toLowerCase();
+    final filteredCourses = courses.where((course) {
+      if (query.isEmpty) return true;
+      return [course.nameAr, course.name, course.description, course.categoryAr]
+          .any((value) => value.toLowerCase().contains(query));
+    }).toList();
+
     final grouped = <String, List<ProgrammingLanguage>>{};
-    for (final course in courses) {
+    for (final course in filteredCourses) {
       grouped.putIfAbsent(course.categoryAr, () => []).add(course);
     }
 
@@ -208,6 +216,38 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+              child: TextField(
+                textDirection: TextDirection.rtl,
+                onChanged: (value) => setState(() => searchQuery = value),
+                decoration: InputDecoration(
+                  hintText: 'ابحث عن منهج أو مجال...',
+                  hintStyle: GoogleFonts.cairo(color: Colors.grey[500]),
+                  prefixIcon: const Icon(Icons.search_rounded),
+                  suffixIcon: searchQuery.isEmpty
+                      ? null
+                      : IconButton(
+                          tooltip: 'مسح البحث',
+                          onPressed: () => setState(() => searchQuery = ''),
+                          icon: const Icon(Icons.close_rounded),
+                        ),
+                  filled: true,
+                  fillColor: Colors.grey[100],
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide.none,
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 14,
+                  ),
+                ),
+                style: GoogleFonts.cairo(fontSize: 15),
+              ),
+            ),
+          ),
           SliverPadding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             sliver: loading
@@ -253,9 +293,25 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                       )
-                    : SliverList(
-                        delegate: SliverChildListDelegate(courseWidgets),
-                      ),
+                    : filteredCourses.isEmpty
+                        ? SliverToBoxAdapter(
+                            child: Padding(
+                              padding: const EdgeInsets.all(32),
+                              child: Column(
+                                children: [
+                                  const Icon(Icons.search_off_rounded, size: 42, color: Colors.grey),
+                                  const SizedBox(height: 10),
+                                  Text(
+                                    'لا توجد مناهج تطابق البحث',
+                                    style: GoogleFonts.cairo(color: Colors.grey[700]),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          )
+                        : SliverList(
+                            delegate: SliverChildListDelegate(courseWidgets),
+                          ),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 30)),
         ],
