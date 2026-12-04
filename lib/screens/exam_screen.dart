@@ -280,8 +280,10 @@ class _ExamScreenState extends State<ExamScreen> {
   }
 
   Widget _result() {
-    final pct = (score / questions.length * 100).round();
-    final passed = pct >= widget.exam.passPercent;
+    final rawPercentage = score / questions.length * 100;
+    final pct = rawPercentage.round();
+    // Round only for display. Pass/fail must use the exact score saved above.
+    final passed = rawPercentage >= widget.exam.passPercent;
     return Scaffold(
       appBar: AppBar(
         title: const Text('نتيجة الاختبار'),
