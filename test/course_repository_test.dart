@@ -14,7 +14,7 @@ void main() {
     // The index lists only curriculum JSON files present in this branch.
     // Thirty-two additional curricula remain tracked in COURSE_CATALOG_PENDING.md
     // while the remaining original catalogue is authored and validated.
-    expect(courses, hasLength(64));
+    expect(courses, hasLength(68));
     expect(courses.map((course) => course.id).toSet(), hasLength(36));
   });
 
@@ -139,6 +139,10 @@ void main() {
       'scala_libs',
       'solidity',
       'solidity_libs',
+      'spring',
+      'swift',
+      'swift_libs',
+      'vue',
     ]) {
       expect(byId.containsKey(id), isTrue, reason: 'Missing curriculum: $id');
       final course = byId[id]!;
