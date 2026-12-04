@@ -1,0 +1,9 @@
+{
+  "id": "html_css",
+  "name": "HTML & CSS",
+  "nameAr": "HTML و CSS",
+  "description": "أساس صفحات الويب",
+  "icon": "🌐",
+  "colorValue": 4293152038,
+  "levels": [{"id": "basics", "name": "أساسيات", "nameAr": "أساسيات", "lessons": []}, {"id": "beginner", "name": "مبتدئ", "nameAr": "مبتدئ", "lessons": []}, {"id": "intermediate", "name": "متوسط", "nameAr": "متوسط", "lessons": []}, {"id": "advanced", "name": "متقدم", "nameAr": "متقدم", "lessons": []}, {"id": "professional", "name": "احترافي", "nameAr": "احترافي", "lessons": []}]
+}

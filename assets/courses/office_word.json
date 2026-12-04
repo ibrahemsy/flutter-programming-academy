@@ -1,0 +1,9 @@
+{
+  "id": "office_word",
+  "name": "Word",
+  "nameAr": "مايكروسوفت وورد",
+  "description": "معالجة النصوص باحتراف",
+  "icon": "📄",
+  "colorValue": 4281030554,
+  "levels": [{"id": "basics", "name": "أساسيات", "nameAr": "أساسيات", "lessons": []}, {"id": "beginner", "name": "مبتدئ", "nameAr": "مبتدئ", "lessons": []}, {"id": "intermediate", "name": "متوسط", "nameAr": "متوسط", "lessons": []}, {"id": "advanced", "name": "متقدم", "nameAr": "متقدم", "lessons": []}, {"id": "professional", "name": "احترافي", "nameAr": "احترافي", "lessons": []}]
+}
