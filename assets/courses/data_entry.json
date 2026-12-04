@@ -1,0 +1,59 @@
+{
+  "id": "data_entry",
+  "name": "Data Entry",
+  "nameAr": "إدخال البيانات",
+  "description": "دقة وتنظيم جداول",
+  "icon": "🗂️",
+  "colorValue": 4283723386,
+  "levels": [
+    {
+      "id": "basics",
+      "name": "أساسيات",
+      "nameAr": "أساسيات",
+      "lessons": [
+        {
+          "id": "de_01",
+          "title": "مقدمة في إدخال البيانات",
+          "titleAr": "مقدمة في إدخال البيانات",
+          "content": "تعلم أساسيات إدخال البيانات بدقة وسرعة.",
+          "contentAr": "تعلم أساسيات إدخال البيانات بدقة وسرعة.",
+          "quiz": {
+            "questions": [
+              {
+                "question": "ما أهمية الدقة في إدخال البيانات؟",
+                "questionAr": "ما أهمية الدقة في إدخال البيانات؟",
+                "options": ["تجنب الأخطاء", "السرعة فقط", "لا أهمية", "التصميم"],
+                "optionsAr": ["تجنب الأخطاء", "السرعة فقط", "لا أهمية", "التصميم"],
+                "correctIndex": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "beginner",
+      "name": "مبتدئ",
+      "nameAr": "مبتدئ",
+      "lessons": []
+    },
+    {
+      "id": "intermediate",
+      "name": "متوسط",
+      "nameAr": "متوسط",
+      "lessons": []
+    },
+    {
+      "id": "advanced",
+      "name": "متقدم",
+      "nameAr": "متقدم",
+      "lessons": []
+    },
+    {
+      "id": "professional",
+      "name": "احترافي",
+      "nameAr": "احترافي",
+      "lessons": []
+    }
+  ]
+}

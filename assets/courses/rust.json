@@ -1,0 +1,9 @@
+{
+  "id": "rust",
+  "name": "Rust",
+  "nameAr": "رست",
+  "description": "أمان الذاكرة بلا جامع نفايات",
+  "icon": "🦀",
+  "colorValue": 4292781444,
+  "levels": [{"id": "basics", "name": "أساسيات", "nameAr": "أساسيات", "lessons": []}, {"id": "beginner", "name": "مبتدئ", "nameAr": "مبتدئ", "lessons": []}, {"id": "intermediate", "name": "متوسط", "nameAr": "متوسط", "lessons": []}, {"id": "advanced", "name": "متقدم", "nameAr": "متقدم", "lessons": []}, {"id": "professional", "name": "احترافي", "nameAr": "احترافي", "lessons": []}]
+}

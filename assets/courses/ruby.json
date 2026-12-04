@@ -1,0 +1,9 @@
+{
+  "id": "ruby",
+  "name": "Ruby",
+  "nameAr": "روبي",
+  "description": "لغة أنيقة وRails للويب",
+  "icon": "💎",
+  "colorValue": 4291572781,
+  "levels": [{"id": "basics", "name": "أساسيات", "nameAr": "أساسيات", "lessons": []}, {"id": "beginner", "name": "مبتدئ", "nameAr": "مبتدئ", "lessons": []}, {"id": "intermediate", "name": "متوسط", "nameAr": "متوسط", "lessons": []}, {"id": "advanced", "name": "متقدم", "nameAr": "متقدم", "lessons": []}, {"id": "professional", "name": "احترافي", "nameAr": "احترافي", "lessons": []}]
+}

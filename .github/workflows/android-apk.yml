@@ -1,0 +1,72 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main, android-ready]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate Android platform files
+        run: flutter create --platforms=android --org org.spa.academy --project-name programming_academy .
+
+      # flutter create generates a template test that imports the obsolete
+      # material_ui package on recent Flutter versions. Replace it with a
+      # smoke test for this app before analysis and tests.
+      - name: Create app smoke test
+        run: |
+          mkdir -p test
+          cat > test/widget_test.dart <<'EOF'
+          import 'package:flutter/material.dart';
+          import 'package:flutter_test/flutter_test.dart';
+          import 'package:programming_academy/main.dart';
+
+          void main() {
+            testWidgets('programming academy app starts', (tester) async {
+              await tester.pumpWidget(const ProgrammingAcademyApp());
+              expect(find.byType(MaterialApp), findsOneWidget);
+            });
+          }
+          EOF
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze Dart code
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run tests
+        run: flutter test
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: spa-programming-academy-android
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 14

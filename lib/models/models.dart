@@ -24,7 +24,7 @@ class ProgrammingLanguage {
       id: json['id'] as String,
       name: json['name'] as String,
       nameAr: json['nameAr'] as String,
-      description: json['description'] as String,
+      description: json['description'] as String? ?? '',
       icon: json['icon'] as String,
       colorValue: json['colorValue'] as int,
       levels: (json['levels'] as List)
@@ -61,7 +61,7 @@ class Level {
       id: json['id'] as String,
       name: json['name'] as String,
       nameAr: json['nameAr'] as String,
-      description: json['description'] as String,
+      description: json['description'] as String? ?? '',
       order: json['order'] as int? ?? 0,
       requiredExamId: json['requiredExamId'] as String?,
       lessons: (json['lessons'] as List)
@@ -116,7 +116,7 @@ class Quiz {
   factory Quiz.fromJson(Map<String, dynamic> json) {
     return Quiz(
       id: json['id'] as String,
-      title: json['title'] as String,
+      title: json['title'] as String? ?? 'اختبار الدرس',
       questions: (json['questions'] as List)
           .map((e) => Question.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -182,11 +182,11 @@ class Question {
   factory Question.fromJson(Map<String, dynamic> json) {
     return Question(
       id: json['id'] as String,
-      question: json['question'] as String,
-      questionAr: json['questionAr'] as String,
-      options: (json['options'] as List).map((e) => e.toString()).toList(),
-      optionsAr: (json['optionsAr'] as List).map((e) => e.toString()).toList(),
-      correctIndex: json['correctIndex'] as int,
+      question: json['question'] as String? ?? json['questionAr'] as String? ?? '',
+      questionAr: json['questionAr'] as String? ?? json['question'] as String? ?? '',
+      options: ((json['options'] as List?) ?? (json['optionsAr'] as List?) ?? const []).map((e) => e.toString()).toList(),
+      optionsAr: ((json['optionsAr'] as List?) ?? (json['options'] as List?) ?? const []).map((e) => e.toString()).toList(),
+      correctIndex: json['correctIndex'] as int? ?? 0,
       explanation: json['explanation'] as String? ?? '',
       explanationAr: json['explanationAr'] as String? ?? '',
     );

@@ -1,0 +1,9 @@
+{
+  "id": "dart_libs",
+  "name": "Dart Libraries",
+  "nameAr": "مكتبات دارت",
+  "description": "pub.dev وحزم دارت وفلاتر",
+  "icon": "📦",
+  "colorValue": 4278285762,
+  "levels": [{"id": "basics", "name": "أساسيات", "nameAr": "أساسيات", "lessons": []}, {"id": "beginner", "name": "مبتدئ", "nameAr": "مبتدئ", "lessons": []}, {"id": "intermediate", "name": "متوسط", "nameAr": "متوسط", "lessons": []}, {"id": "advanced", "name": "متقدم", "nameAr": "متقدم", "lessons": []}, {"id": "professional", "name": "احترافي", "nameAr": "احترافي", "lessons": []}]
+}

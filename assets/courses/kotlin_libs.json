@@ -1,0 +1,9 @@
+{
+  "id": "kotlin_libs",
+  "name": "Kotlin Libraries",
+  "nameAr": "مكتبات كوتلن",
+  "description": "AndroidX و Ktor و Coroutines",
+  "icon": "📦",
+  "colorValue": 4286534399,
+  "levels": [{"id": "basics", "name": "أساسيات", "nameAr": "أساسيات", "lessons": []}, {"id": "beginner", "name": "مبتدئ", "nameAr": "مبتدئ", "lessons": []}, {"id": "intermediate", "name": "متوسط", "nameAr": "متوسط", "lessons": []}, {"id": "advanced", "name": "متقدم", "nameAr": "متقدم", "lessons": []}, {"id": "professional", "name": "احترافي", "nameAr": "احترافي", "lessons": []}]
+}

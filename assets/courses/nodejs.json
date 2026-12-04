@@ -1,0 +1,9 @@
+{
+  "id": "nodejs",
+  "name": "Node.js",
+  "nameAr": "نود جي إس",
+  "description": "JavaScript على الخادم",
+  "icon": "🟢",
+  "colorValue": 4281571635,
+  "levels": [{"id": "basics", "name": "أساسيات", "nameAr": "أساسيات", "lessons": []}, {"id": "beginner", "name": "مبتدئ", "nameAr": "مبتدئ", "lessons": []}, {"id": "intermediate", "name": "متوسط", "nameAr": "متوسط", "lessons": []}, {"id": "advanced", "name": "متقدم", "nameAr": "متقدم", "lessons": []}, {"id": "professional", "name": "احترافي", "nameAr": "احترافي", "lessons": []}]
+}

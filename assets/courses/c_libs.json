@@ -1,0 +1,9 @@
+{
+  "id": "c_libs",
+  "name": "C Libraries",
+  "nameAr": "مكتبات سي",
+  "description": "المكتبة القياسية وأدوات شائعة",
+  "icon": "📦",
+  "colorValue": 4289247692,
+  "levels": [{"id": "basics", "name": "أساسيات", "nameAr": "أساسيات", "lessons": []}, {"id": "beginner", "name": "مبتدئ", "nameAr": "مبتدئ", "lessons": []}, {"id": "intermediate", "name": "متوسط", "nameAr": "متوسط", "lessons": []}, {"id": "advanced", "name": "متقدم", "nameAr": "متقدم", "lessons": []}, {"id": "professional", "name": "احترافي", "nameAr": "احترافي", "lessons": []}]
+}
