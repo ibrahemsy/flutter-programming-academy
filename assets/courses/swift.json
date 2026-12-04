@@ -1678,8 +1678,7 @@
       "requiredLevelIds": [
         "swift_level_1",
         "swift_level_2",
-        "swift_level_3",
-        "swift_level_4"
+        "swift_level_3"
       ],
       "questions": [
         {
@@ -1874,8 +1873,7 @@
         "swift_level_1",
         "swift_level_2",
         "swift_level_3",
-        "swift_level_4",
-        "swift_level_5"
+        "swift_level_4"
       ],
       "questions": [
         {
