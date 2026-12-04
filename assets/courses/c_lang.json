@@ -1503,8 +1503,7 @@
       "requiredLevelIds": [
         "c_lang_level_1",
         "c_lang_level_2",
-        "c_lang_level_3",
-        "c_lang_level_4"
+        "c_lang_level_3"
       ],
       "questions": [
         {
@@ -1699,8 +1698,7 @@
         "c_lang_level_1",
         "c_lang_level_2",
         "c_lang_level_3",
-        "c_lang_level_4",
-        "c_lang_level_5"
+        "c_lang_level_4"
       ],
       "questions": [
         {
