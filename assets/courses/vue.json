@@ -1678,8 +1678,7 @@
       "requiredLevelIds": [
         "vue_level_1",
         "vue_level_2",
-        "vue_level_3",
-        "vue_level_4"
+        "vue_level_3"
       ],
       "questions": [
         {
@@ -1874,8 +1873,7 @@
         "vue_level_1",
         "vue_level_2",
         "vue_level_3",
-        "vue_level_4",
-        "vue_level_5"
+        "vue_level_4"
       ],
       "questions": [
         {
