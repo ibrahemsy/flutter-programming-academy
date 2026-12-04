@@ -11,7 +11,7 @@ permissions:
 
 # Keep only the newest validation run for each branch/event pair.
 concurrency:
-  group: flutter-validation-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  group: flutter-validation-${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
