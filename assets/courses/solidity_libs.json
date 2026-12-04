@@ -1678,8 +1678,7 @@
       "requiredLevelIds": [
         "solidity_libs_level_1",
         "solidity_libs_level_2",
-        "solidity_libs_level_3",
-        "solidity_libs_level_4"
+        "solidity_libs_level_3"
       ],
       "questions": [
         {
@@ -1874,8 +1873,7 @@
         "solidity_libs_level_1",
         "solidity_libs_level_2",
         "solidity_libs_level_3",
-        "solidity_libs_level_4",
-        "solidity_libs_level_5"
+        "solidity_libs_level_4"
       ],
       "questions": [
         {
