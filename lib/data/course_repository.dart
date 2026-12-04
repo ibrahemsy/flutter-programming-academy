@@ -14,14 +14,15 @@ class CourseRepository {
     final index = jsonDecode(indexStr) as Map<String, dynamic>;
     final files = parseCourseFiles(index);
 
-
-
-    final list = <ProgrammingLanguage>[];
-    for (final file in files) {
-      final raw = await rootBundle.loadString('assets/courses/$file');
-      final map = jsonDecode(raw) as Map<String, dynamic>;
-      list.add(ProgrammingLanguage.fromJson(map));
-    }
+    // Load bundled curricula concurrently so the 68-course catalogue does not
+    // wait for 68 sequential asset reads during the initial screen load.
+    final list = await Future.wait(
+      files.map((file) async {
+        final raw = await rootBundle.loadString('assets/courses/$file');
+        final map = jsonDecode(raw) as Map<String, dynamic>;
+        return ProgrammingLanguage.fromJson(map);
+      }),
+    );
 
     _cache = list;
     return list;
