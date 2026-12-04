@@ -255,7 +255,13 @@ void main() {
         expect(exam.questions, isNotEmpty,
             reason: 'Exam ${exam.id} has no questions');
         final examQuestionIds = <String>{};
+        final examQuestionTexts = <String>{};
         for (final question in exam.questions) {
+          expect(
+            examQuestionTexts.add(question.questionAr.trim()),
+            isTrue,
+            reason: 'Exam ${exam.id} has duplicate Arabic questions',
+          );
           validateQuestion(question, 'Exam ${exam.id}', examQuestionIds);
         }
       }
