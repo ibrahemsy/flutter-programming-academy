@@ -11,7 +11,19 @@ class CourseRepository {
 
     final indexStr = await rootBundle.loadString('assets/courses/index.json');
     final index = jsonDecode(indexStr) as Map<String, dynamic>;
-    final files = (index['courses'] as List).map((e) => e.toString()).toList();
+    final entries = index['courses'] as List<dynamic>;
+
+    // Support both legacy string entries and the richer catalogue objects.
+    final files = entries.map<String>((entry) {
+      if (entry is String) return entry;
+      if (entry is Map<String, dynamic>) {
+        final file = entry['file'];
+        if (file is String && file.trim().isNotEmpty) return file;
+      }
+      throw const FormatException(
+        'Each course index entry must be a filename or an object with a file field.',
+      );
+    }).toList(growable: false);
 
     final list = <ProgrammingLanguage>[];
     for (final file in files) {
