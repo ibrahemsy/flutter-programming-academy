@@ -25,6 +25,23 @@ void main() {
     expect(courses.map((course) => course.id).toSet(), hasLength(68));
   });
 
+  test('structured catalogue provides complete metadata for all 68 curricula', () async {
+    final raw = await rootBundle.loadString('assets/courses/index.json');
+    final index = jsonDecode(raw) as Map<String, dynamic>;
+    final entries = (index['courses'] as List).cast<Map<String, dynamic>>();
+
+    expect(entries, hasLength(68));
+    expect(entries.map((entry) => entry['id']).toSet(), hasLength(68));
+    for (final entry in entries) {
+      for (final key in ['id', 'name', 'nameAr', 'description', 'icon', 'file']) {
+        expect(entry[key], isA<String>(), reason: '${entry['id']} is missing $key');
+        expect((entry[key] as String).trim(), isNotEmpty);
+      }
+      expect(entry['colorValue'], isA<int>());
+    }
+    expect(CourseRepository.parseCourseFiles(index), hasLength(68));
+  });
+
   test('exam level requirements reference levels in the same curriculum', () async {
     final courses = await CourseRepository.loadAll();
 
