@@ -1678,8 +1678,7 @@
       "requiredLevelIds": [
         "office_powerpoint_level_1",
         "office_powerpoint_level_2",
-        "office_powerpoint_level_3",
-        "office_powerpoint_level_4"
+        "office_powerpoint_level_3"
       ],
       "questions": [
         {
@@ -1874,8 +1873,7 @@
         "office_powerpoint_level_1",
         "office_powerpoint_level_2",
         "office_powerpoint_level_3",
-        "office_powerpoint_level_4",
-        "office_powerpoint_level_5"
+        "office_powerpoint_level_4"
       ],
       "questions": [
         {
