@@ -553,4 +553,19 @@ void main() {
       }
     }
   });
+
+  test('all 68 indexed curricula have five non-empty learning levels', () async {
+    final courses = await CourseRepository.loadAll();
+    expect(courses, hasLength(68));
+    for (final course in courses) {
+      expect(course.levels, hasLength(5), reason: course.id);
+      for (final level in course.levels) {
+        expect(level.lessons, isNotEmpty, reason: '${course.id}/${level.id}');
+        for (final lesson in level.lessons) {
+          expect(lesson.quiz.questions, isNotEmpty,
+              reason: '${course.id}/${level.id}/${lesson.id}');
+        }
+      }
+    }
+  });
 }
