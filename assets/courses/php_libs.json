@@ -1,0 +1,9 @@
+{
+  "id": "php_libs",
+  "name": "PHP Libraries",
+  "nameAr": "مكتبات PHP",
+  "description": "Composer و Packagist",
+  "icon": "📦",
+  "colorValue": 4286020532,
+  "levels": [{"id": "basics", "name": "أساسيات", "nameAr": "أساسيات", "lessons": []}, {"id": "beginner", "name": "مبتدئ", "nameAr": "مبتدئ", "lessons": []}, {"id": "intermediate", "name": "متوسط", "nameAr": "متوسط", "lessons": []}, {"id": "advanced", "name": "متقدم", "nameAr": "متقدم", "lessons": []}, {"id": "professional", "name": "احترافي", "nameAr": "احترافي", "lessons": []}]
+}
