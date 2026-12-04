@@ -1678,8 +1678,7 @@
       "requiredLevelIds": [
         "scala_level_1",
         "scala_level_2",
-        "scala_level_3",
-        "scala_level_4"
+        "scala_level_3"
       ],
       "questions": [
         {
@@ -1874,8 +1873,7 @@
         "scala_level_1",
         "scala_level_2",
         "scala_level_3",
-        "scala_level_4",
-        "scala_level_5"
+        "scala_level_4"
       ],
       "questions": [
         {
