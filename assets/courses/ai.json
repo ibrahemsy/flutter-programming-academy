@@ -1,1 +1,1075 @@
-{"id":"ai","name":"Artificial Intelligence","nameAr":"الذكاء الاصطناعي","description":"من الصفر إلى مفاهيم ML و NLP","icon":"🤖","colorValue":4288235440,"levels":[{"id":"ai_foundation","name":"Foundation","nameAr":"أساسيات","description":"ما هو الذكاء الاصطناعي؟","order":0,"requiredExamId":null,"lessons":[{"id":"ai_f1","title":"What is AI","titleAr":"ما هو الذكاء الاصطناعي؟","content":"What is AI","contentAr":"الذكاء الاصطناعي محاكاة القدرات البشرية بالحاسوب.","codeExamples":["AI = Artificial Intelligence"],"durationMinutes":10,"quiz":{"id":"qai_f1","title":"اختبار: ما هو الذكاء الاصطناعي؟","questions":[{"id":"q1","question":"AI تعني؟","questionAr":"AI تعني؟","options":["ذكاء اصطناعي","إنترنت"],"optionsAr":["ذكاء اصطناعي","إنترنت"],"correctIndex":0,"explanation":"ذكاء اصطناعي","explanationAr":"ذكاء اصطناعي"}]}}]},{"id":"ai_beginner","name":"Beginner","nameAr":"مبتدئ","description":"تعلم آلي","order":1,"requiredExamId":"ai_q1","lessons":[{"id":"ai_b1","title":"ML Intro","titleAr":"مقدمة التعلم الآلي","content":"ML Intro","contentAr":"التعلم الآلي يتعلم من البيانات دون برمجة صريحة.","codeExamples":["supervised / unsupervised"],"durationMinutes":10,"quiz":{"id":"qai_b1","title":"اختبار: مقدمة التعلم الآلي","questions":[{"id":"q1","question":"ML؟","questionAr":"ML؟","options":["تعلم من البيانات","قواعد ثابتة فقط"],"optionsAr":["تعلم من البيانات","قواعد ثابتة"],"correctIndex":0,"explanation":"تعلم من البيانات","explanationAr":"تعلم من البيانات"}]}}]},{"id":"ai_intermediate","name":"Intermediate","nameAr":"متوسط","description":"الشبكات العصبية","order":2,"requiredExamId":"ai_q1","lessons":[{"id":"ai_i1","title":"Neural Nets","titleAr":"الشبكات العصبية","content":"Neural Nets","contentAr":"طبقات من العصبونات الاصطناعية.","codeExamples":["input -> hidden -> output"],"durationMinutes":10,"quiz":{"id":"qai_i1","title":"اختبار: الشبكات العصبية","questions":[{"id":"q1","question":"طبقة مخفية؟","questionAr":"طبقة مخفية؟","options":["hidden","print"],"optionsAr":["hidden","print"],"correctIndex":0,"explanation":"hidden","explanationAr":"hidden"}]}}]},{"id":"ai_advanced","name":"Advanced","nameAr":"متقدم","description":"NLP","order":3,"requiredExamId":"ai_q2","lessons":[{"id":"ai_a1","title":"NLP","titleAr":"معالجة اللغة","content":"NLP","contentAr":"فهم وتوليد النصوص البشرية.","codeExamples":["tokenization, transformers"],"durationMinutes":10,"quiz":{"id":"qai_a1","title":"اختبار: معالجة اللغة","questions":[{"id":"q1","question":"NLP؟","questionAr":"NLP؟","options":["لغة طبيعية","صور فقط"],"optionsAr":["لغة طبيعية","صور فقط"],"correctIndex":0,"explanation":"لغة طبيعية","explanationAr":"لغة طبيعية"}]}}]},{"id":"ai_pro","name":"Professional","nameAr":"احترافي","description":"نماذج كبيرة","order":4,"requiredExamId":"ai_q3","lessons":[{"id":"ai_p1","title":"LLMs","titleAr":"النماذج اللغوية الكبيرة","content":"LLMs","contentAr":"مثل GPT — نماذج مدربة على نصوص ضخمة.","codeExamples":["LLM = Large Language Model"],"durationMinutes":10,"quiz":{"id":"qai_p1","title":"اختبار: النماذج اللغوية الكبيرة","questions":[{"id":"q1","question":"LLM؟","questionAr":"LLM؟","options":["نموذج لغوي كبير","قاعدة بيانات"],"optionsAr":["نموذج لغوي كبير","قاعدة بيانات"],"correctIndex":0,"explanation":"نموذج لغوي كبير","explanationAr":"نموذج لغوي كبير"}]}}]}],"exams":[{"id":"ai_q1","title":"Q1","titleAr":"اختبار الربع الأول","type":"q1","passPercent":60,"requiredLevelIds":["ai_foundation"],"questions":[{"id":"e1","question":"AI؟","questionAr":"AI؟","options":["ذكاء اصطناعي","عتاد"],"optionsAr":["ذكاء اصطناعي","عتاد"],"correctIndex":0,"explanation":"ذكاء اصطناعي","explanationAr":"ذكاء اصطناعي"}]},{"id":"ai_q2","title":"Q2","titleAr":"اختبار الربع الثاني","type":"q2","passPercent":60,"requiredLevelIds":["ai_beginner","ai_intermediate"],"questions":[{"id":"e1","question":"ML؟","questionAr":"ML؟","options":["تعلم من بيانات","قواعد فقط"],"optionsAr":["تعلم من بيانات","قواعد فقط"],"correctIndex":0,"explanation":"تعلم من بيانات","explanationAr":"تعلم من بيانات"}]},{"id":"ai_q3","title":"Q3","titleAr":"اختبار الربع الثالث","type":"q3","passPercent":65,"requiredLevelIds":["ai_advanced"],"questions":[{"id":"e1","question":"NLP؟","questionAr":"NLP؟","options":["لغة","صور"],"optionsAr":["لغة","صور"],"correctIndex":0,"explanation":"لغة","explanationAr":"لغة"}]},{"id":"ai_final","title":"FINAL","titleAr":"الاختبار النهائي","type":"final","passPercent":70,"requiredLevelIds":["ai_pro"],"questions":[{"id":"e1","question":"LLM؟","questionAr":"LLM؟","options":["نموذج لغوي","قاعدة"],"optionsAr":["نموذج لغوي","قاعدة"],"correctIndex":0,"explanation":"نموذج لغوي","explanationAr":"نموذج لغوي"}]}]}
+{
+  "id": "ai",
+  "name": "Artificial Intelligence",
+  "nameAr": "الذكاء الاصطناعي",
+  "description": "من الصفر إلى مفاهيم ML و NLP",
+  "icon": "🤖",
+  "colorValue": 4288235440,
+  "levels": [
+    {
+      "id": "ai_foundation",
+      "name": "Foundation",
+      "nameAr": "أساسيات",
+      "description": "ما هو الذكاء الاصطناعي؟",
+      "order": 0,
+      "requiredExamId": null,
+      "lessons": [
+        {
+          "id": "ai_f1",
+          "title": "مقدمة الذكاء الاصطناعي",
+          "titleAr": "مقدمة الذكاء الاصطناعي",
+          "content": "مقدمة الذكاء الاصطناعي",
+          "contentAr": "الذكاء الاصطناعي مجال يدرس بناء أنظمة تنفذ مهاماً تتطلب عادةً إدراكاً أو استدلالاً أو تعلماً. يشمل المجال أنظمة قائمة على قواعد، والتعلم الآلي، والتعلم العميق، ومعالجة اللغة والرؤية الحاسوبية. لا يعني استخدام كلمة AI أن النظام يفهم العالم مثل الإنسان؛ يجب تقييم قدراته وحدوده بحسب المهمة.\n\nابدأ بتحديد المشكلة والبيانات والنتيجة المطلوبة قبل اختيار التقنية. اسأل: هل نحتاج قواعد ثابتة أم نموذجاً يتعلم من أمثلة؟ هل الخطأ مكلف؟ وهل توجد بيانات كافية ومسموح باستخدامها؟",
+          "codeExamples": [
+            "# مثال: تصنيف رسالة إلى مهمة أو غير مهمة"
+          ],
+          "durationMinutes": 18,
+          "quiz": {
+            "id": "qai_f1",
+            "title": "اختبار: ما هو الذكاء الاصطناعي؟",
+            "questions": [
+              {
+                "id": "q1",
+                "question": "AI تعني؟",
+                "questionAr": "AI تعني؟",
+                "options": [
+                  "ذكاء اصطناعي",
+                  "إنترنت"
+                ],
+                "optionsAr": [
+                  "ذكاء اصطناعي",
+                  "إنترنت"
+                ],
+                "correctIndex": 0,
+                "explanation": "ذكاء اصطناعي",
+                "explanationAr": "ذكاء اصطناعي"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai_foundation_history",
+          "title": "تطور الذكاء الاصطناعي",
+          "titleAr": "تطور الذكاء الاصطناعي",
+          "content": "تطور الذكاء الاصطناعي",
+          "contentAr": "مر الذكاء الاصطناعي بمراحل من الأنظمة الرمزية المعتمدة على القواعد إلى التعلم الإحصائي ثم التعلم العميق والنماذج التأسيسية. كل موجة ارتبطت بتوفر خوارزميات وبيانات وقدرة حوسبة مناسبة، ولم تختفِ الأساليب القديمة عندما ظهرت تقنيات أحدث.\n\nفهم التاريخ يساعد على اختيار الأداة المناسبة بدلاً من افتراض أن أحدث نموذج هو الأفضل لكل مشكلة. بعض المهام المحددة تحلها قواعد واضحة أو نموذج صغير بكلفة أقل وقابلية تفسير أعلى.",
+          "codeExamples": [
+            "# symbolic systems -> machine learning -> deep learning"
+          ],
+          "durationMinutes": 17,
+          "quiz": {
+            "id": "quiz_ai_foundation_history",
+            "title": "اختبار: تطور الذكاء الاصطناعي",
+            "questions": [
+              {
+                "id": "q_ai_foundation_history",
+                "question": "هل تلغي التقنيات الحديثة الحاجة إلى القواعد والأنظمة التقليدية؟",
+                "questionAr": "هل تلغي التقنيات الحديثة الحاجة إلى القواعد والأنظمة التقليدية؟",
+                "options": [
+                  "لا، لكل أسلوب حالات استخدام مناسبة",
+                  "نعم دائماً",
+                  "فقط في التطبيقات العربية"
+                ],
+                "optionsAr": [
+                  "لا، لكل أسلوب حالات استخدام مناسبة",
+                  "نعم دائماً",
+                  "فقط في التطبيقات العربية"
+                ],
+                "correctIndex": 0,
+                "explanation": "لا، لكل أسلوب حالات استخدام مناسبة",
+                "explanationAr": "الإجابة الصحيحة: لا، لكل أسلوب حالات استخدام مناسبة"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai_foundation_data",
+          "title": "البيانات ودورها",
+          "titleAr": "البيانات ودورها",
+          "content": "البيانات ودورها",
+          "contentAr": "تعتمد جودة النموذج على جودة البيانات وتمثيلها للمشكلة الحقيقية. افحص المصدر والاكتمال والتوازن والتكرار والتحيز، وحدد ما إذا كانت البيانات شخصية أو مقيدة بحقوق استخدام. قد ينتج النموذج أداءً ضعيفاً إذا كانت أمثلة التدريب لا تشبه بيئة الاستخدام.\n\nوثّق طريقة الجمع والتنظيف والتحويل، واحتفظ بنسخة قابلة لإعادة إنتاج التجربة. لا تجمع بيانات أكثر مما تحتاج، واحذف المعرفات الشخصية عندما لا تكون ضرورية للهدف.",
+          "codeExamples": [
+            "# inspect -> clean -> split -> document"
+          ],
+          "durationMinutes": 17,
+          "quiz": {
+            "id": "quiz_ai_foundation_data",
+            "title": "اختبار: البيانات ودورها",
+            "questions": [
+              {
+                "id": "q_ai_foundation_data",
+                "question": "ما أثر بيانات تدريب غير ممثلة لبيئة الاستخدام؟",
+                "questionAr": "ما أثر بيانات تدريب غير ممثلة لبيئة الاستخدام؟",
+                "options": [
+                  "قد ينتج أداء ضعيفاً أو متحيزاً",
+                  "تضمن دقة أعلى",
+                  "تلغي الحاجة للاختبار"
+                ],
+                "optionsAr": [
+                  "قد ينتج أداء ضعيفاً أو متحيزاً",
+                  "تضمن دقة أعلى",
+                  "تلغي الحاجة للاختبار"
+                ],
+                "correctIndex": 0,
+                "explanation": "قد ينتج أداء ضعيفاً أو متحيزاً",
+                "explanationAr": "الإجابة الصحيحة: قد ينتج أداء ضعيفاً أو متحيزاً"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai_foundation_ethics",
+          "title": "الاستخدام المسؤول",
+          "titleAr": "الاستخدام المسؤول",
+          "content": "الاستخدام المسؤول",
+          "contentAr": "يتطلب الاستخدام المسؤول للذكاء الاصطناعي مراعاة الخصوصية والعدالة والشفافية والسلامة والمساءلة. قد تؤثر مخرجات النموذج في أشخاص حقيقيين، لذلك يجب تحديد المخاطر ومن يراجع القرارات الحساسة وكيف يمكن الاعتراض أو تصحيح الخطأ.\n\nلا تجعل النموذج صاحب القرار النهائي في مجالات عالية التأثير دون ضوابط بشرية وقانونية مناسبة. اشرح حدود النظام، وقلل البيانات، واختبر الأداء على مجموعات متنوعة، ووفر مساراً للإبلاغ عن النتائج الضارة.",
+          "codeExamples": [
+            "# assess risk before deployment"
+          ],
+          "durationMinutes": 17,
+          "quiz": {
+            "id": "quiz_ai_foundation_ethics",
+            "title": "اختبار: الاستخدام المسؤول",
+            "questions": [
+              {
+                "id": "q_ai_foundation_ethics",
+                "question": "أي مبدأ يقتضي توضيح حدود النظام للمستخدم؟",
+                "questionAr": "أي مبدأ يقتضي توضيح حدود النظام للمستخدم؟",
+                "options": [
+                  "الشفافية",
+                  "زيادة حجم النموذج",
+                  "إخفاء مصدر البيانات"
+                ],
+                "optionsAr": [
+                  "الشفافية",
+                  "زيادة حجم النموذج",
+                  "إخفاء مصدر البيانات"
+                ],
+                "correctIndex": 0,
+                "explanation": "الشفافية",
+                "explanationAr": "الإجابة الصحيحة: الشفافية"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai_foundation_use_cases",
+          "title": "اختيار حالة استخدام",
+          "titleAr": "اختيار حالة استخدام",
+          "content": "اختيار حالة استخدام",
+          "contentAr": "ابدأ بحالة استخدام محددة ذات مقياس نجاح واضح، مثل تصنيف رسائل الدعم أو استخراج حقول من مستندات. قارن الحل الآلي بالحل اليدوي الحالي، وحدد تكلفة الخطأ وزمن الاستجابة والبيانات المتاحة. لا تبدأ بمشروع عام عنوانه استخدام AI دون مشكلة قابلة للقياس.\n\nحدد ما إذا كان النظام سيقدم اقتراحاً للمستخدم أم سينفذ إجراءً تلقائياً. كلما زاد أثر القرار، زادت الحاجة إلى مراجعة بشرية وسجل تدقيق وخطة للتعامل مع الفشل.",
+          "codeExamples": [
+            "# define task -> metric -> baseline -> pilot"
+          ],
+          "durationMinutes": 17,
+          "quiz": {
+            "id": "quiz_ai_foundation_use_cases",
+            "title": "اختبار: اختيار حالة استخدام",
+            "questions": [
+              {
+                "id": "q_ai_foundation_use_cases",
+                "question": "ما الذي ينبغي تحديده قبل اختيار نموذج؟",
+                "questionAr": "ما الذي ينبغي تحديده قبل اختيار نموذج؟",
+                "options": [
+                  "المشكلة ومقياس النجاح",
+                  "اسم النموذج الأشهر",
+                  "عدد المعاملات فقط"
+                ],
+                "optionsAr": [
+                  "المشكلة ومقياس النجاح",
+                  "اسم النموذج الأشهر",
+                  "عدد المعاملات فقط"
+                ],
+                "correctIndex": 0,
+                "explanation": "المشكلة ومقياس النجاح",
+                "explanationAr": "الإجابة الصحيحة: المشكلة ومقياس النجاح"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai_beginner",
+      "name": "Beginner",
+      "nameAr": "مبتدئ",
+      "description": "تعلم آلي",
+      "order": 1,
+      "requiredExamId": "ai_q1",
+      "lessons": [
+        {
+          "id": "ai_b1",
+          "title": "مقدمة التعلم الآلي",
+          "titleAr": "مقدمة التعلم الآلي",
+          "content": "مقدمة التعلم الآلي",
+          "contentAr": "التعلم الآلي فرع من الذكاء الاصطناعي يتعلم أنماطاً من البيانات بدلاً من كتابة كل قاعدة يدوياً. في التعلم الخاضع للإشراف تتوفر أمثلة مع إجابات، وفي غير الخاضع للإشراف نبحث عن بنية أو مجموعات، أما التعلم المعزز فيتعلم سياسة عبر المكافآت والتفاعل.\n\nتبدأ العملية بتحديد الهدف وجمع بيانات مناسبة وتقسيمها إلى تدريب وتحقق واختبار. لا تستخدم بيانات الاختبار لضبط النموذج مراراً، لأن ذلك يجعل قياس الأداء متفائلاً وغير ممثل للحالات الجديدة.",
+          "codeExamples": [
+            "# supervised: examples include labels\n# unsupervised: discover structure"
+          ],
+          "durationMinutes": 18,
+          "quiz": {
+            "id": "qai_b1",
+            "title": "اختبار: مقدمة التعلم الآلي",
+            "questions": [
+              {
+                "id": "q1",
+                "question": "ML؟",
+                "questionAr": "ML؟",
+                "options": [
+                  "تعلم من البيانات",
+                  "قواعد ثابتة فقط"
+                ],
+                "optionsAr": [
+                  "تعلم من البيانات",
+                  "قواعد ثابتة"
+                ],
+                "correctIndex": 0,
+                "explanation": "تعلم من البيانات",
+                "explanationAr": "تعلم من البيانات"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai_beginner_supervised",
+          "title": "التعلم الخاضع للإشراف",
+          "titleAr": "التعلم الخاضع للإشراف",
+          "content": "التعلم الخاضع للإشراف",
+          "contentAr": "يتعلم النموذج الخاضع للإشراف من أمثلة تحتوي مدخلات وتسميات أو قيم مستهدفة. التصنيف يتنبأ بفئة مثل spam أو not spam، والانحدار يتنبأ بقيمة رقمية مثل السعر. يعتمد النجاح على جودة التسميات وتمثيل الأمثلة للحالات المستقبلية.\n\nقسّم البيانات إلى تدريب وتحقق واختبار قبل بناء النموذج. افحص تسرب البيانات، ولا تجعل معلومات لا تتوفر وقت التنبؤ تدخل إلى التدريب، لأن ذلك يعطي نتيجة اختبار غير واقعية.",
+          "codeExamples": [
+            "# classification: predict a class\n# regression: predict a number"
+          ],
+          "durationMinutes": 17,
+          "quiz": {
+            "id": "quiz_ai_beginner_supervised",
+            "title": "اختبار: التعلم الخاضع للإشراف",
+            "questions": [
+              {
+                "id": "q_ai_beginner_supervised",
+                "question": "أي مهمة تتنبأ بقيمة رقمية؟",
+                "questionAr": "أي مهمة تتنبأ بقيمة رقمية؟",
+                "options": [
+                  "الانحدار",
+                  "التصنيف",
+                  "التجميع"
+                ],
+                "optionsAr": [
+                  "الانحدار",
+                  "التصنيف",
+                  "التجميع"
+                ],
+                "correctIndex": 0,
+                "explanation": "الانحدار",
+                "explanationAr": "الإجابة الصحيحة: الانحدار"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai_beginner_unsupervised",
+          "title": "التعلم غير الخاضع للإشراف",
+          "titleAr": "التعلم غير الخاضع للإشراف",
+          "content": "التعلم غير الخاضع للإشراف",
+          "contentAr": "يبحث التعلم غير الخاضع للإشراف عن بنية في بيانات لا تحتوي عادةً على تسميات جاهزة. من أمثلته clustering لتجميع العناصر المتشابهة وتقليل الأبعاد لاختصار التمثيلات. تحتاج النتائج إلى تفسير في سياق المجال؛ فالمجموعات الحسابية لا تعني تلقائياً وجود فئات حقيقية.\n\nاختر مقياس تشابه مناسباً، وطبّع الخصائص عندما تختلف مقاييسها، وافحص استقرار التجميع عند تغيير الإعدادات أو عينة البيانات.",
+          "codeExamples": [
+            "# clustering groups similar observations"
+          ],
+          "durationMinutes": 17,
+          "quiz": {
+            "id": "quiz_ai_beginner_unsupervised",
+            "title": "اختبار: التعلم غير الخاضع للإشراف",
+            "questions": [
+              {
+                "id": "q_ai_beginner_unsupervised",
+                "question": "هل يحتاج clustering إلى تسميات جاهزة لكل مثال؟",
+                "questionAr": "هل يحتاج clustering إلى تسميات جاهزة لكل مثال؟",
+                "options": [
+                  "لا عادةً",
+                  "نعم دائماً",
+                  "يحتاج صوراً فقط"
+                ],
+                "optionsAr": [
+                  "لا عادةً",
+                  "نعم دائماً",
+                  "يحتاج صوراً فقط"
+                ],
+                "correctIndex": 0,
+                "explanation": "لا عادةً",
+                "explanationAr": "الإجابة الصحيحة: لا عادةً"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai_beginner_features",
+          "title": "الخصائص Feature Engineering",
+          "titleAr": "الخصائص Feature Engineering",
+          "content": "الخصائص Feature Engineering",
+          "contentAr": "الخصائص هي المدخلات التي يستخدمها النموذج للتعلم. قد تحتاج إلى معالجة القيم المفقودة وترميز الفئات وتوحيد المقاييس واستخراج معلومات مفيدة من التاريخ أو النص. ينبغي أن تعتمد التحويلات على معلومات متاحة وقت التنبؤ فقط.\n\nنفذ التحويلات ضمن pipeline واحد حتى لا تختلف معالجة بيانات التدريب عن بيانات الإنتاج. راقب الخصائص التي تسبب تسرباً أو تحيزاً، ووثق معنى كل حقل ومصدره.",
+          "codeExamples": [
+            "# scale numeric features and encode categories"
+          ],
+          "durationMinutes": 17,
+          "quiz": {
+            "id": "quiz_ai_beginner_features",
+            "title": "اختبار: الخصائص Feature Engineering",
+            "questions": [
+              {
+                "id": "q_ai_beginner_features",
+                "question": "لماذا نستخدم pipeline لمعالجة الخصائص؟",
+                "questionAr": "لماذا نستخدم pipeline لمعالجة الخصائص؟",
+                "options": [
+                  "لضمان تطبيق التحويلات نفسها على التدريب والإنتاج",
+                  "لزيادة حجم الملف",
+                  "لإلغاء التقييم"
+                ],
+                "optionsAr": [
+                  "لضمان تطبيق التحويلات نفسها على التدريب والإنتاج",
+                  "لزيادة حجم الملف",
+                  "لإلغاء التقييم"
+                ],
+                "correctIndex": 0,
+                "explanation": "لضمان تطبيق التحويلات نفسها على التدريب والإنتاج",
+                "explanationAr": "الإجابة الصحيحة: لضمان تطبيق التحويلات نفسها على التدريب والإنتاج"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai_beginner_metrics",
+          "title": "مقاييس تقييم النماذج",
+          "titleAr": "مقاييس تقييم النماذج",
+          "content": "مقاييس تقييم النماذج",
+          "contentAr": "لا يكفي استخدام accuracy في كل مشكلة. عند عدم توازن الفئات، قد يبدو النموذج دقيقاً رغم فشله في اكتشاف الفئة النادرة. تساعد precision وrecall وF1 وconfusion matrix على فهم أنواع الأخطاء، بينما تستخدم MAE أو RMSE لمهام الانحدار.\n\nاختر المقياس وفق تكلفة الخطأ. في كشف الاحتيال قد يكون تفويت حالة خطرة مختلفاً عن إنذار كاذب، لذلك يجب تحديد الأولويات مع أصحاب المصلحة قبل اعتماد حد القرار.",
+          "codeExamples": [
+            "# inspect precision, recall and confusion matrix"
+          ],
+          "durationMinutes": 17,
+          "quiz": {
+            "id": "quiz_ai_beginner_metrics",
+            "title": "اختبار: مقاييس تقييم النماذج",
+            "questions": [
+              {
+                "id": "q_ai_beginner_metrics",
+                "question": "أي مقياس يوازن بين precision وrecall؟",
+                "questionAr": "أي مقياس يوازن بين precision وrecall؟",
+                "options": [
+                  "F1",
+                  "R-squared فقط",
+                  "عدد epochs"
+                ],
+                "optionsAr": [
+                  "F1",
+                  "R-squared فقط",
+                  "عدد epochs"
+                ],
+                "correctIndex": 0,
+                "explanation": "F1",
+                "explanationAr": "الإجابة الصحيحة: F1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai_intermediate",
+      "name": "Intermediate",
+      "nameAr": "متوسط",
+      "description": "الشبكات العصبية",
+      "order": 2,
+      "requiredExamId": "ai_q1",
+      "lessons": [
+        {
+          "id": "ai_i1",
+          "title": "الشبكات العصبية",
+          "titleAr": "الشبكات العصبية",
+          "content": "الشبكات العصبية",
+          "contentAr": "الشبكة العصبية نموذج يتكون من طبقات تحوّل المدخلات عبر أوزان ودوال تنشيط. أثناء التدريب تقارن التوقعات بالقيم الصحيحة وتحسب دالة خسارة، ثم تعدّل الأوزان باستخدام الانتشار العكسي وخوارزمية تحسين مثل Gradient Descent.\n\nزيادة عدد الطبقات أو المعاملات لا تضمن أداء أفضل. تحتاج الشبكة إلى بيانات مناسبة وضبط للتعلم ومراقبة overfitting. افهم دور batch size وlearning rate وepochs، وقارن النتائج على بيانات لم تستخدم في التدريب.",
+          "codeExamples": [
+            "# prediction -> loss -> backpropagation -> update weights"
+          ],
+          "durationMinutes": 18,
+          "quiz": {
+            "id": "qai_i1",
+            "title": "اختبار: الشبكات العصبية",
+            "questions": [
+              {
+                "id": "q1",
+                "question": "طبقة مخفية؟",
+                "questionAr": "طبقة مخفية؟",
+                "options": [
+                  "hidden",
+                  "print"
+                ],
+                "optionsAr": [
+                  "hidden",
+                  "print"
+                ],
+                "correctIndex": 0,
+                "explanation": "hidden",
+                "explanationAr": "hidden"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai_intermediate_overfitting",
+          "title": "فرط التكيّف",
+          "titleAr": "فرط التكيّف",
+          "content": "فرط التكيّف",
+          "contentAr": "يحدث overfitting عندما يتعلم النموذج تفاصيل وضوضاء بيانات التدريب بدلاً من الأنماط القابلة للتعميم. يظهر عادةً عندما يكون أداء التدريب مرتفعاً وأداء التحقق أضعف. قد تساعد زيادة البيانات أو regularization أو تقليل تعقيد النموذج أو early stopping.\n\nلا تكرر فحص مجموعة الاختبار أثناء ضبط النموذج؛ استخدم validation لذلك واحتفظ بالاختبار لتقييم نهائي مستقل. راقب الفجوة بين التدريب والتحقق بدلاً من الاكتفاء برقم واحد.",
+          "codeExamples": [
+            "# compare training and validation loss"
+          ],
+          "durationMinutes": 17,
+          "quiz": {
+            "id": "quiz_ai_intermediate_overfitting",
+            "title": "اختبار: فرط التكيّف",
+            "questions": [
+              {
+                "id": "q_ai_intermediate_overfitting",
+                "question": "ما العلامة الشائعة لفرط التكيّف؟",
+                "questionAr": "ما العلامة الشائعة لفرط التكيّف؟",
+                "options": [
+                  "أداء تدريب قوي وتحقق أضعف",
+                  "فشل تحميل البيانات",
+                  "عدم وجود معاملات"
+                ],
+                "optionsAr": [
+                  "أداء تدريب قوي وتحقق أضعف",
+                  "فشل تحميل البيانات",
+                  "عدم وجود معاملات"
+                ],
+                "correctIndex": 0,
+                "explanation": "أداء تدريب قوي وتحقق أضعف",
+                "explanationAr": "الإجابة الصحيحة: أداء تدريب قوي وتحقق أضعف"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai_intermediate_linear_models",
+          "title": "النماذج الخطية",
+          "titleAr": "النماذج الخطية",
+          "content": "النماذج الخطية",
+          "contentAr": "تربط النماذج الخطية المدخلات بالمخرج عبر أوزان، وتستخدم للانحدار أو التصنيف وفق دالة الربط. تتميز بالبساطة وسرعة التدريب وسهولة تفسير الأوزان نسبياً، وتعد خط أساس جيداً قبل تجربة نماذج أكثر تعقيداً.\n\nقد لا تلتقط العلاقات غير الخطية دون تحويل الخصائص. افحص افتراضات النموذج وتوزيع البواقي، وقارن أداءه بنموذج بسيط أو قاعدة ثابتة لمعرفة هل التعقيد الإضافي يقدم قيمة فعلية.",
+          "codeExamples": [
+            "# y = w1*x1 + w2*x2 + b"
+          ],
+          "durationMinutes": 17,
+          "quiz": {
+            "id": "quiz_ai_intermediate_linear_models",
+            "title": "اختبار: النماذج الخطية",
+            "questions": [
+              {
+                "id": "q_ai_intermediate_linear_models",
+                "question": "لماذا نبدأ أحياناً بنموذج خطي بسيط؟",
+                "questionAr": "لماذا نبدأ أحياناً بنموذج خطي بسيط؟",
+                "options": [
+                  "كخط أساس قابل للتفسير",
+                  "لأنه الأفضل دائماً",
+                  "لأنه لا يحتاج بيانات"
+                ],
+                "optionsAr": [
+                  "كخط أساس قابل للتفسير",
+                  "لأنه الأفضل دائماً",
+                  "لأنه لا يحتاج بيانات"
+                ],
+                "correctIndex": 0,
+                "explanation": "كخط أساس قابل للتفسير",
+                "explanationAr": "الإجابة الصحيحة: كخط أساس قابل للتفسير"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai_intermediate_trees",
+          "title": "أشجار القرار",
+          "titleAr": "أشجار القرار",
+          "content": "أشجار القرار",
+          "contentAr": "تقسم شجرة القرار البيانات إلى فروع وفق شروط على الخصائص، وتنتج تنبؤاً عند الوصول إلى ورقة. يسهل شرح مسارات القرار نسبياً، لكن الأشجار العميقة قد تفرط في التكيّف. يمكن ضبط العمق والحد الأدنى للعينات واستخدام ensembles مثل Random Forest أو Gradient Boosting.\n\nراجع أهمية الخصائص بحذر؛ قد تكون منحازة لأنواع معينة من البيانات. اختبر النموذج على بيانات مستقلة، وقارن أثر تغيير الإعدادات على الأداء والاستقرار.",
+          "codeExamples": [
+            "# limit max_depth to control complexity"
+          ],
+          "durationMinutes": 17,
+          "quiz": {
+            "id": "quiz_ai_intermediate_trees",
+            "title": "اختبار: أشجار القرار",
+            "questions": [
+              {
+                "id": "q_ai_intermediate_trees",
+                "question": "ما الإعداد الذي يحد من عمق شجرة القرار؟",
+                "questionAr": "ما الإعداد الذي يحد من عمق شجرة القرار؟",
+                "options": [
+                  "max_depth",
+                  "learning_rate فقط",
+                  "batch_size"
+                ],
+                "optionsAr": [
+                  "max_depth",
+                  "learning_rate فقط",
+                  "batch_size"
+                ],
+                "correctIndex": 0,
+                "explanation": "max_depth",
+                "explanationAr": "الإجابة الصحيحة: max_depth"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai_intermediate_validation",
+          "title": "تقسيم البيانات والتحقق",
+          "titleAr": "تقسيم البيانات والتحقق",
+          "content": "تقسيم البيانات والتحقق",
+          "contentAr": "يساعد تقسيم البيانات إلى train وvalidation وtest على قياس قدرة النموذج على التعميم. يتعلم النموذج من train، وتستخدم validation لاختيار الإعدادات، ثم يستخدم test مرة أخيرة لتقدير الأداء على بيانات لم تشارك في التطوير.\n\nعند البيانات الزمنية، لا تخلط الماضي والمستقبل عشوائياً إذا كان ذلك يسبب تسرباً. استخدم تقسيمات تحافظ على الزمن أو المجموعات عندما تتكرر هوية الشخص أو الجهاز عبر السجلات.",
+          "codeExamples": [
+            "# train -> validation -> test"
+          ],
+          "durationMinutes": 17,
+          "quiz": {
+            "id": "quiz_ai_intermediate_validation",
+            "title": "اختبار: تقسيم البيانات والتحقق",
+            "questions": [
+              {
+                "id": "q_ai_intermediate_validation",
+                "question": "ما الغرض من مجموعة الاختبار؟",
+                "questionAr": "ما الغرض من مجموعة الاختبار؟",
+                "options": [
+                  "تقدير نهائي مستقل للأداء",
+                  "تعديل الأوزان يومياً",
+                  "توليد بيانات التدريب"
+                ],
+                "optionsAr": [
+                  "تقدير نهائي مستقل للأداء",
+                  "تعديل الأوزان يومياً",
+                  "توليد بيانات التدريب"
+                ],
+                "correctIndex": 0,
+                "explanation": "تقدير نهائي مستقل للأداء",
+                "explanationAr": "الإجابة الصحيحة: تقدير نهائي مستقل للأداء"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai_advanced",
+      "name": "Advanced",
+      "nameAr": "متقدم",
+      "description": "NLP",
+      "order": 3,
+      "requiredExamId": "ai_q2",
+      "lessons": [
+        {
+          "id": "ai_a1",
+          "title": "معالجة اللغة الطبيعية",
+          "titleAr": "معالجة اللغة الطبيعية",
+          "content": "معالجة اللغة الطبيعية",
+          "contentAr": "تعالج NLP النصوص والكلام لاستخراج المعنى أو التصنيف أو الترجمة أو التلخيص أو التوليد. تشمل المهام tokenization والتعرف على الكيانات وتحليل المشاعر، وتستخدم النماذج الحديثة تمثيلات سياقية بدلاً من الاعتماد على قواعد ثابتة فقط.\n\nتؤثر اللغة واللهجة والسياق وجودة البيانات في النتيجة. اختبر النظام على أمثلة عربية متنوعة، بما فيها التشكيل والكتابة المختلطة والأخطاء الإملائية، ولا تعتمد على مقياس واحد لتقييم جودة النص أو سلامته.",
+          "codeExamples": [
+            "# tokenize -> encode -> model -> decode"
+          ],
+          "durationMinutes": 18,
+          "quiz": {
+            "id": "qai_a1",
+            "title": "اختبار: معالجة اللغة",
+            "questions": [
+              {
+                "id": "q1",
+                "question": "NLP؟",
+                "questionAr": "NLP؟",
+                "options": [
+                  "لغة طبيعية",
+                  "صور فقط"
+                ],
+                "optionsAr": [
+                  "لغة طبيعية",
+                  "صور فقط"
+                ],
+                "correctIndex": 0,
+                "explanation": "لغة طبيعية",
+                "explanationAr": "لغة طبيعية"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai_advanced_transformers",
+          "title": "بنية Transformers",
+          "titleAr": "بنية Transformers",
+          "content": "بنية Transformers",
+          "contentAr": "تعتمد Transformers على آلية attention لتمثيل العلاقات بين الرموز، ويمكنها معالجة السياق عبر طبقات متعددة. تستخدم في النماذج اللغوية والترجمة والرؤية ومهام متعددة الوسائط. تختلف بنية encoder وdecoder وencoder-decoder بحسب المهمة.\n\nلا يعني حجم النموذج أنه يفهم كل سياق أو يضمن صحة المخرجات. انتبه إلى طول السياق وكلفة الذاكرة والحوسبة، واختبر جودة الاستجابة على حالات المجال المستهدف.",
+          "codeExamples": [
+            "# attention weights context tokens"
+          ],
+          "durationMinutes": 17,
+          "quiz": {
+            "id": "quiz_ai_advanced_transformers",
+            "title": "اختبار: بنية Transformers",
+            "questions": [
+              {
+                "id": "q_ai_advanced_transformers",
+                "question": "ما الآلية المحورية في Transformers؟",
+                "questionAr": "ما الآلية المحورية في Transformers؟",
+                "options": [
+                  "Attention",
+                  "SQL joins",
+                  "Rasterization"
+                ],
+                "optionsAr": [
+                  "Attention",
+                  "SQL joins",
+                  "Rasterization"
+                ],
+                "correctIndex": 0,
+                "explanation": "Attention",
+                "explanationAr": "الإجابة الصحيحة: Attention"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai_advanced_embeddings",
+          "title": "التمثيلات المتجهية",
+          "titleAr": "التمثيلات المتجهية",
+          "content": "التمثيلات المتجهية",
+          "contentAr": "تحول Embeddings النصوص أو الصور أو العناصر إلى متجهات رقمية تمثل خصائصها الدلالية أو البنيوية. يمكن مقارنة المتجهات بمقاييس مثل cosine similarity للعثور على عناصر متقاربة، وتستخدم في البحث الدلالي والتوصية والاسترجاع.\n\nاختيار نموذج التضمين ومقياس التشابه وحجم المتجه يؤثر في الجودة والتكلفة. اختبر نتائج البحث على استعلامات حقيقية، ولا تفترض أن التشابه العددي يساوي دائماً تطابقاً في المعنى أو صحة المعلومة.",
+          "codeExamples": [
+            "# cosine_similarity(vector_a, vector_b)"
+          ],
+          "durationMinutes": 17,
+          "quiz": {
+            "id": "quiz_ai_advanced_embeddings",
+            "title": "اختبار: التمثيلات المتجهية",
+            "questions": [
+              {
+                "id": "q_ai_advanced_embeddings",
+                "question": "أين تستخدم embeddings غالباً؟",
+                "questionAr": "أين تستخدم embeddings غالباً؟",
+                "options": [
+                  "البحث الدلالي",
+                  "تشفير الملفات فقط",
+                  "إدارة كلمات المرور"
+                ],
+                "optionsAr": [
+                  "البحث الدلالي",
+                  "تشفير الملفات فقط",
+                  "إدارة كلمات المرور"
+                ],
+                "correctIndex": 0,
+                "explanation": "البحث الدلالي",
+                "explanationAr": "الإجابة الصحيحة: البحث الدلالي"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai_advanced_prompting",
+          "title": "تصميم التعليمات للنماذج",
+          "titleAr": "تصميم التعليمات للنماذج",
+          "content": "تصميم التعليمات للنماذج",
+          "contentAr": "تحدد التعليمات الجيدة المهمة والسياق والقيود وشكل المخرجات المطلوب. قدم أمثلة عند الحاجة، وافصل بيانات المستخدم عن التعليمات الموثوقة، واطلب من النموذج التصريح بعدم كفاية المعلومات بدلاً من اختلاق الإجابة.\n\nلا تعتبر صياغة prompt بديلاً عن التحقق من المدخلات والمخرجات. اختبر التعليمات على حالات طبيعية وحدية وعدائية، وراقب تغير النتائج عند تعديل النموذج أو إصدار الخدمة.",
+          "codeExamples": [
+            "# specify role, task, context, constraints and output"
+          ],
+          "durationMinutes": 17,
+          "quiz": {
+            "id": "quiz_ai_advanced_prompting",
+            "title": "اختبار: تصميم التعليمات للنماذج",
+            "questions": [
+              {
+                "id": "q_ai_advanced_prompting",
+                "question": "ما الذي يحسن وضوح مخرجات النموذج؟",
+                "questionAr": "ما الذي يحسن وضوح مخرجات النموذج؟",
+                "options": [
+                  "تحديد المهمة والقيود وشكل النتيجة",
+                  "زيادة طول prompt بلا هدف",
+                  "إخفاء السياق"
+                ],
+                "optionsAr": [
+                  "تحديد المهمة والقيود وشكل النتيجة",
+                  "زيادة طول prompt بلا هدف",
+                  "إخفاء السياق"
+                ],
+                "correctIndex": 0,
+                "explanation": "تحديد المهمة والقيود وشكل النتيجة",
+                "explanationAr": "الإجابة الصحيحة: تحديد المهمة والقيود وشكل النتيجة"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai_advanced_rag",
+          "title": "الاسترجاع المعزز بالتوليد RAG",
+          "titleAr": "الاسترجاع المعزز بالتوليد RAG",
+          "content": "الاسترجاع المعزز بالتوليد RAG",
+          "contentAr": "يجمع RAG بين استرجاع مقاطع من مصادر محددة وتزويد النموذج بها عند توليد الإجابة. يتضمن المسار عادةً تقسيم المستندات وتضمينها وفهرستها واسترجاع المقاطع المناسبة ثم صياغة الرد مع إحالات للمصادر.\n\nتعتمد الجودة على حداثة المستندات وتقسيمها وصلاحيات الوصول ودقة الاسترجاع. لا تسمح للمستخدم باسترجاع مستندات لا يملك صلاحية رؤيتها، واختبر الإجابة مقابل المصدر وتأكد من أن النموذج لا يضيف ادعاءات غير مدعومة.",
+          "codeExamples": [
+            "# retrieve relevant passages before generation"
+          ],
+          "durationMinutes": 17,
+          "quiz": {
+            "id": "quiz_ai_advanced_rag",
+            "title": "اختبار: الاسترجاع المعزز بالتوليد RAG",
+            "questions": [
+              {
+                "id": "q_ai_advanced_rag",
+                "question": "ما الهدف الأساسي من RAG؟",
+                "questionAr": "ما الهدف الأساسي من RAG؟",
+                "options": [
+                  "إسناد التوليد إلى مصادر مسترجعة",
+                  "تدريب النموذج من الصفر دائماً",
+                  "إلغاء الحاجة إلى البيانات"
+                ],
+                "optionsAr": [
+                  "إسناد التوليد إلى مصادر مسترجعة",
+                  "تدريب النموذج من الصفر دائماً",
+                  "إلغاء الحاجة إلى البيانات"
+                ],
+                "correctIndex": 0,
+                "explanation": "إسناد التوليد إلى مصادر مسترجعة",
+                "explanationAr": "الإجابة الصحيحة: إسناد التوليد إلى مصادر مسترجعة"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai_pro",
+      "name": "Professional",
+      "nameAr": "احترافي",
+      "description": "نماذج كبيرة",
+      "order": 4,
+      "requiredExamId": "ai_q3",
+      "lessons": [
+        {
+          "id": "ai_p1",
+          "title": "النماذج اللغوية الكبيرة",
+          "titleAr": "النماذج اللغوية الكبيرة",
+          "content": "النماذج اللغوية الكبيرة",
+          "contentAr": "النماذج اللغوية الكبيرة تتعلم أنماطاً إحصائية من كميات ضخمة من النصوص وتنتج استجابات عبر توقع الرموز التالية. يمكن توجيهها بالتعليمات واستخدامها للتلخيص والشرح والبرمجة، لكنها قد تنتج معلومات غير صحيحة أو مراجع غير موجودة.\n\nتحقق من الحقائق المهمة من مصادر موثوقة، ولا ترسل بيانات سرية إلى خدمة خارجية دون تصريح وسياسة مناسبة. صمم التقييم حول صحة المخرجات والسلامة والخصوصية والتكلفة وزمن الاستجابة، وليس الطلاقة اللغوية وحدها.",
+          "codeExamples": [
+            "# verify important claims against trusted sources"
+          ],
+          "durationMinutes": 18,
+          "quiz": {
+            "id": "qai_p1",
+            "title": "اختبار: النماذج اللغوية الكبيرة",
+            "questions": [
+              {
+                "id": "q1",
+                "question": "LLM؟",
+                "questionAr": "LLM؟",
+                "options": [
+                  "نموذج لغوي كبير",
+                  "قاعدة بيانات"
+                ],
+                "optionsAr": [
+                  "نموذج لغوي كبير",
+                  "قاعدة بيانات"
+                ],
+                "correctIndex": 0,
+                "explanation": "نموذج لغوي كبير",
+                "explanationAr": "نموذج لغوي كبير"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai_pro_evaluation",
+          "title": "تقييم تطبيقات LLM",
+          "titleAr": "تقييم تطبيقات LLM",
+          "content": "تقييم تطبيقات LLM",
+          "contentAr": "يتطلب تقييم تطبيقات LLM مجموعة حالات تمثل استخداماً حقيقياً، ومعايير للصحة والالتزام بالتعليمات والسلامة والخصوصية. استخدم مراجعة بشرية للعينات الحساسة، وقارن الإصدارات على مجموعة ثابتة من الأسئلة مع تسجيل النموذج والإعدادات.\n\nلا تعتمد على حكم النموذج على نفسه وحده. قس نسبة الإجابات المدعومة بالمصادر ومعدل الرفض الخاطئ والتسرب والتكلفة وزمن الاستجابة، وحدد عتبات إطلاق واضحة قبل النشر.",
+          "codeExamples": [
+            "# build a fixed evaluation set and regression checks"
+          ],
+          "durationMinutes": 17,
+          "quiz": {
+            "id": "quiz_ai_pro_evaluation",
+            "title": "اختبار: تقييم تطبيقات LLM",
+            "questions": [
+              {
+                "id": "q_ai_pro_evaluation",
+                "question": "لماذا نحتفظ بمجموعة تقييم ثابتة؟",
+                "questionAr": "لماذا نحتفظ بمجموعة تقييم ثابتة؟",
+                "options": [
+                  "لمقارنة الإصدارات واكتشاف التراجع",
+                  "لضمان عدم تغير النموذج",
+                  "لزيادة عدد prompts"
+                ],
+                "optionsAr": [
+                  "لمقارنة الإصدارات واكتشاف التراجع",
+                  "لضمان عدم تغير النموذج",
+                  "لزيادة عدد prompts"
+                ],
+                "correctIndex": 0,
+                "explanation": "لمقارنة الإصدارات واكتشاف التراجع",
+                "explanationAr": "الإجابة الصحيحة: لمقارنة الإصدارات واكتشاف التراجع"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai_pro_deployment",
+          "title": "نشر نماذج الذكاء الاصطناعي",
+          "titleAr": "نشر نماذج الذكاء الاصطناعي",
+          "content": "نشر نماذج الذكاء الاصطناعي",
+          "contentAr": "يشمل النشر اختيار بيئة تشغيل مناسبة وإدارة الاعتماديات والموارد والتوسع والمراقبة. افصل خدمة النموذج عن واجهة المستخدم، وحدد حدوداً للطلبات والوقت والتكلفة، وخطط للتعامل مع انقطاع مزود الخدمة أو تجاوز الحصة.\n\nاحمِ مفاتيح API في الخادم أو مخزن أسرار، ولا تضعها في تطبيق المتصفح أو الهاتف. راقب زمن الاستجابة والأخطاء واستهلاك الرموز، واحتفظ بخيار الرجوع إلى إصدار سابق عند ظهور تراجع.",
+          "codeExamples": [
+            "# monitor latency, failures and token usage"
+          ],
+          "durationMinutes": 17,
+          "quiz": {
+            "id": "quiz_ai_pro_deployment",
+            "title": "اختبار: نشر نماذج الذكاء الاصطناعي",
+            "questions": [
+              {
+                "id": "q_ai_pro_deployment",
+                "question": "أين يجب حفظ مفتاح API الخاص بالنموذج؟",
+                "questionAr": "أين يجب حفظ مفتاح API الخاص بالنموذج؟",
+                "options": [
+                  "في الخادم أو مخزن أسرار آمن",
+                  "في JavaScript العام",
+                  "داخل نص prompt"
+                ],
+                "optionsAr": [
+                  "في الخادم أو مخزن أسرار آمن",
+                  "في JavaScript العام",
+                  "داخل نص prompt"
+                ],
+                "correctIndex": 0,
+                "explanation": "في الخادم أو مخزن أسرار آمن",
+                "explanationAr": "الإجابة الصحيحة: في الخادم أو مخزن أسرار آمن"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai_pro_bias_privacy",
+          "title": "التحيز والخصوصية",
+          "titleAr": "التحيز والخصوصية",
+          "content": "التحيز والخصوصية",
+          "contentAr": "قد تعكس البيانات تحيزات تاريخية أو نقص تمثيل لفئات معينة، وقد يؤدي ذلك إلى نتائج غير عادلة. افحص الأداء على مجموعات فرعية مناسبة، وحدد البيانات الشخصية التي تدخل إلى النظام، وقلل الاحتفاظ بها وشاركها فقط وفق سياسة وصلاحيات واضحة.\n\nلا تفترض أن إزالة الاسم تجعل البيانات مجهولة بالكامل؛ قد يمكن إعادة التعرف عبر دمج الحقول. راجع الأساس القانوني والموافقة ومتطلبات الاحتفاظ قبل استخدام بيانات حقيقية في التدريب أو التقييم.",
+          "codeExamples": [
+            "# audit subgroup performance and minimize personal data"
+          ],
+          "durationMinutes": 17,
+          "quiz": {
+            "id": "quiz_ai_pro_bias_privacy",
+            "title": "اختبار: التحيز والخصوصية",
+            "questions": [
+              {
+                "id": "q_ai_pro_bias_privacy",
+                "question": "ما الإجراء الأفضل لتقليل مخاطر الخصوصية؟",
+                "questionAr": "ما الإجراء الأفضل لتقليل مخاطر الخصوصية؟",
+                "options": [
+                  "تقليل البيانات وتحديد صلاحيات الوصول",
+                  "جمع كل البيانات الممكنة",
+                  "إرسال السجلات إلى أي نموذج"
+                ],
+                "optionsAr": [
+                  "تقليل البيانات وتحديد صلاحيات الوصول",
+                  "جمع كل البيانات الممكنة",
+                  "إرسال السجلات إلى أي نموذج"
+                ],
+                "correctIndex": 0,
+                "explanation": "تقليل البيانات وتحديد صلاحيات الوصول",
+                "explanationAr": "الإجابة الصحيحة: تقليل البيانات وتحديد صلاحيات الوصول"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai_pro_monitoring",
+          "title": "مراقبة النماذج بعد النشر",
+          "titleAr": "مراقبة النماذج بعد النشر",
+          "content": "مراقبة النماذج بعد النشر",
+          "contentAr": "قد يتغير توزيع البيانات أو سلوك المستخدمين بعد النشر، فيتراجع الأداء رغم نجاح الاختبارات الأولية. راقب drift وجودة المدخلات ومعدل الأخطاء وزمن الاستجابة، واجمع تغذية راجعة بطريقة تحترم الخصوصية. ضع آلية لإيقاف النموذج أو الرجوع إلى نسخة آمنة عند ظهور خطر.\n\nلا تعِد تدريب النموذج تلقائياً على كل بيانات الإنتاج دون مراجعة. تحقق من جودة التسميات ومصدر البيانات، وسجل الإصدارات والخصائص والإعدادات حتى يمكن تفسير النتائج وإعادة التجربة.",
+          "codeExamples": [
+            "# monitor drift and define rollback criteria"
+          ],
+          "durationMinutes": 17,
+          "quiz": {
+            "id": "quiz_ai_pro_monitoring",
+            "title": "اختبار: مراقبة النماذج بعد النشر",
+            "questions": [
+              {
+                "id": "q_ai_pro_monitoring",
+                "question": "ما المقصود بـ data drift؟",
+                "questionAr": "ما المقصود بـ data drift؟",
+                "options": [
+                  "تغير توزيع البيانات مقارنة ببيانات التدريب",
+                  "زيادة سرعة المعالج",
+                  "تغير لون لوحة التحكم"
+                ],
+                "optionsAr": [
+                  "تغير توزيع البيانات مقارنة ببيانات التدريب",
+                  "زيادة سرعة المعالج",
+                  "تغير لون لوحة التحكم"
+                ],
+                "correctIndex": 0,
+                "explanation": "تغير توزيع البيانات مقارنة ببيانات التدريب",
+                "explanationAr": "الإجابة الصحيحة: تغير توزيع البيانات مقارنة ببيانات التدريب"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai_pro_governance",
+          "title": "حوكمة أنظمة AI",
+          "titleAr": "حوكمة أنظمة AI",
+          "content": "حوكمة أنظمة AI",
+          "contentAr": "تحدد الحوكمة من يملك النموذج والبيانات ومن يراجع المخاطر ومن يوافق على الإطلاق والتغييرات. وثق الغرض والقيود ومصادر البيانات والمقاييس وآليات الاعتراض، وحدد مسؤولاً عن مراقبة النظام بعد النشر.\n\nتتغير المتطلبات القانونية والتنظيمية بحسب البلد والقطاع والأثر. راجع الالتزامات ذات الصلة مع مختصين قبل إطلاق نظام يؤثر في التوظيف أو التعليم أو الصحة أو الخدمات المالية، ولا تعتبر هذه المادة بديلاً عن المشورة القانونية.",
+          "codeExamples": [
+            "# document owner, risk, controls and review cadence"
+          ],
+          "durationMinutes": 17,
+          "quiz": {
+            "id": "quiz_ai_pro_governance",
+            "title": "اختبار: حوكمة أنظمة AI",
+            "questions": [
+              {
+                "id": "q_ai_pro_governance",
+                "question": "ما الذي تحدده الحوكمة؟",
+                "questionAr": "ما الذي تحدده الحوكمة؟",
+                "options": [
+                  "المسؤوليات والضوابط والمراجعة",
+                  "عدد طبقات النموذج فقط",
+                  "لون شعار المنتج"
+                ],
+                "optionsAr": [
+                  "المسؤوليات والضوابط والمراجعة",
+                  "عدد طبقات النموذج فقط",
+                  "لون شعار المنتج"
+                ],
+                "correctIndex": 0,
+                "explanation": "المسؤوليات والضوابط والمراجعة",
+                "explanationAr": "الإجابة الصحيحة: المسؤوليات والضوابط والمراجعة"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "id": "ai_q1",
+      "title": "Q1",
+      "titleAr": "اختبار الربع الأول",
+      "type": "q1",
+      "passPercent": 60,
+      "requiredLevelIds": [
+        "ai_foundation"
+      ],
+      "questions": [
+        {
+          "id": "e1",
+          "question": "AI؟",
+          "questionAr": "AI؟",
+          "options": [
+            "ذكاء اصطناعي",
+            "عتاد"
+          ],
+          "optionsAr": [
+            "ذكاء اصطناعي",
+            "عتاد"
+          ],
+          "correctIndex": 0,
+          "explanation": "ذكاء اصطناعي",
+          "explanationAr": "ذكاء اصطناعي"
+        }
+      ]
+    },
+    {
+      "id": "ai_q2",
+      "title": "Q2",
+      "titleAr": "اختبار الربع الثاني",
+      "type": "q2",
+      "passPercent": 60,
+      "requiredLevelIds": [
+        "ai_beginner",
+        "ai_intermediate"
+      ],
+      "questions": [
+        {
+          "id": "e1",
+          "question": "ML؟",
+          "questionAr": "ML؟",
+          "options": [
+            "تعلم من بيانات",
+            "قواعد فقط"
+          ],
+          "optionsAr": [
+            "تعلم من بيانات",
+            "قواعد فقط"
+          ],
+          "correctIndex": 0,
+          "explanation": "تعلم من بيانات",
+          "explanationAr": "تعلم من بيانات"
+        }
+      ]
+    },
+    {
+      "id": "ai_q3",
+      "title": "Q3",
+      "titleAr": "اختبار الربع الثالث",
+      "type": "q3",
+      "passPercent": 65,
+      "requiredLevelIds": [
+        "ai_advanced"
+      ],
+      "questions": [
+        {
+          "id": "e1",
+          "question": "NLP؟",
+          "questionAr": "NLP؟",
+          "options": [
+            "لغة",
+            "صور"
+          ],
+          "optionsAr": [
+            "لغة",
+            "صور"
+          ],
+          "correctIndex": 0,
+          "explanation": "لغة",
+          "explanationAr": "لغة"
+        }
+      ]
+    },
+    {
+      "id": "ai_final",
+      "title": "FINAL",
+      "titleAr": "الاختبار النهائي",
+      "type": "final",
+      "passPercent": 70,
+      "requiredLevelIds": [
+        "ai_pro"
+      ],
+      "questions": [
+        {
+          "id": "e1",
+          "question": "LLM؟",
+          "questionAr": "LLM؟",
+          "options": [
+            "نموذج لغوي",
+            "قاعدة"
+          ],
+          "optionsAr": [
+            "نموذج لغوي",
+            "قاعدة"
+          ],
+          "correctIndex": 0,
+          "explanation": "نموذج لغوي",
+          "explanationAr": "نموذج لغوي"
+        }
+      ]
+    }
+  ]
+}
