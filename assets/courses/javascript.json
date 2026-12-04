@@ -18,12 +18,12 @@
           "id": "j0a",
           "title": "مقدمة JavaScript",
           "titleAr": "مقدمة JavaScript",
-          "content": "مقدمة",
-          "contentAr": "JS لغة الويب في المتصفح، وتعمل أيضاً على الخادم عبر Node.js. تُستخدم لبناء واجهات تفاعلية وتطبيقات كاملة.",
+          "content": "مقدمة JavaScript",
+          "contentAr": "JavaScript لغة برمجة أساسية للويب، تعمل داخل المتصفح للتعامل مع الصفحة والأحداث، ويمكن تشغيلها على الخادم باستخدام Node.js. تُستخدم لبناء واجهات تفاعلية وتطبيقات ويب وخدمات خلفية. يفسر المتصفح الشيفرة وينفذها ضمن بيئة لها صلاحيات وحدود أمنية محددة.\n\nابدأ بكتابة تعليمات بسيطة باستخدام console.log، ثم جرّب تشغيلها في أدوات المطور. افصل بين JavaScript وHTML وCSS: الأولى للسلوك والمنطق، والثانية لبنية الصفحة، والثالثة للمظهر. لا تتعامل مع الشيفرة التي تصل إلى المتصفح على أنها سرية؛ يستطيع المستخدم فحصها.",
           "codeExamples": [
-            "console.log('مرحباً');"
+            "console.log('Hello, JavaScript');"
           ],
-          "durationMinutes": 14,
+          "durationMinutes": 15,
           "quiz": {
             "id": "quiz_j0a",
             "title": "اختبار",
@@ -67,13 +67,12 @@
           "id": "j0b",
           "title": "المتغيرات",
           "titleAr": "المتغيرات",
-          "content": "متغيرات",
-          "contentAr": "prefer const ثم let. تجنب var بسبب نطاق الدالة الغريب.",
+          "content": "المتغيرات",
+          "contentAr": "تخزن المتغيرات قيماً يمكن استخدامها لاحقاً. استخدم const عندما لا تحتاج إلى إعادة إسناد المتغير، وlet عندما تتغير القيمة، وتجنب var في الشيفرة الحديثة بسبب نطاقه المختلف. تذكر أن const يمنع إعادة إسناد المرجع لكنه لا يجعل محتوى الكائن أو المصفوفة غير قابل للتعديل.\n\nاختر أسماء تصف المعنى مثل totalPrice بدلاً من x. عرّف المتغير قريباً من موضع استخدامه، ولا تعتمد على متغيرات عامة مشتركة بين أجزاء كثيرة من التطبيق. هذا يجعل تتبع التغيير والاختبار أسهل.",
           "codeExamples": [
-            "const pi = 3.14;",
-            "let count = 0;"
+            "const academyName = 'SPA Programming';\nlet completedLessons = 0;\ncompletedLessons += 1;"
           ],
-          "durationMinutes": 12,
+          "durationMinutes": 15,
           "quiz": {
             "id": "quiz_j0b",
             "title": "اختبار",
@@ -101,13 +100,12 @@
           "id": "j0c",
           "title": "الأنواع",
           "titleAr": "الأنواع",
-          "content": "أنواع",
-          "contentAr": "number, string, boolean, null, undefined, object.",
+          "content": "الأنواع",
+          "contentAr": "تتضمن الأنواع الأساسية في JavaScript string وnumber وboolean وundefined وnull، كما توجد object وsymbol وbigint. تستخدم typeof لفحص النوع في حالات كثيرة، لكن انتبه إلى أن typeof null يعيد object لأسباب تاريخية. استخدم Number.isNaN للتحقق من NaN بدلاً من المقارنة المباشرة.\n\nلا تفترض أن كل قيمة رقمية صالحة للحساب؛ تحقق من المدخلات التي تأتي من النماذج أو واجهات API. التحويل الصريح مثل Number وString أوضح من الاعتماد على التحويل الضمني، خاصة عند مقارنة قيم من مصادر مختلفة.",
           "codeExamples": [
-            "typeof 1",
-            "typeof 'a'"
+            "const title = 'درس';\nconst score = 95;\nconst passed = true;\nconsole.log(typeof score);"
           ],
-          "durationMinutes": 12,
+          "durationMinutes": 15,
           "quiz": {
             "id": "quiz_j0c",
             "title": "اختبار",
@@ -250,12 +248,12 @@
           "id": "j1a",
           "title": "الدوال",
           "titleAr": "الدوال",
-          "content": "دوال",
-          "contentAr": "function التقليدية و Arrow functions.",
+          "content": "الدوال",
+          "contentAr": "تجمع الدالة مجموعة تعليمات قابلة لإعادة الاستخدام، ويمكن أن تستقبل معاملات وتعيد نتيجة. تتيح function declaration تعريف دالة مسماة، بينما Arrow Function صياغة مختصرة وتختلف في تعاملها مع this. اختر الصيغة التي تجعل المقصود واضحاً، ولا تكتب دوالاً طويلة تنفذ مسؤوليات متعددة.\n\nحدد المدخلات والمخرجات بوضوح، وتجنب تعديل متغيرات خارجية دون حاجة. استخدم return لإرجاع النتيجة، وتذكر أن الدالة التي لا تحتوي return تعيد undefined. اختبر الدالة بقيم عادية وحدية وغير صالحة.",
           "codeExamples": [
-            "const add = (a, b) => a + b;"
+            "function calculateTotal(price, quantity) {\n  return price * quantity;\n}\nconst total = calculateTotal(12, 3);"
           ],
-          "durationMinutes": 14,
+          "durationMinutes": 15,
           "quiz": {
             "id": "quiz_j1a",
             "title": "اختبار",
@@ -283,13 +281,12 @@
           "id": "j1b",
           "title": "المصفوفات",
           "titleAr": "المصفوفات",
-          "content": "مصفوفات",
-          "contentAr": "map, filter, find, reduce.",
+          "content": "المصفوفات",
+          "contentAr": "المصفوفة بنية مرتبة لتجميع القيم. استخدم map لإنشاء مصفوفة محولة، وfilter لاختيار عناصر تحقق شرطاً، وfind لإيجاد أول عنصر مطابق، وreduce لاختزال القيم إلى نتيجة واحدة. هذه الدوال لا تغير المصفوفة الأصلية عادةً، مما يساعد على كتابة منطق يمكن توقعه.\n\nانتبه إلى الفرق بين الدوال التي تعيد مصفوفة جديدة والدوال التي تعدل الأصل مثل push وsplice. لا تستخدم reduce لكل شيء؛ اختر الطريقة الأكثر وضوحاً للقارئ، وسمّ المعاملات بما يوضح دور كل عنصر.",
           "codeExamples": [
-            "[1,2,3].map(x => x * 2)",
-            "[1,2,3].filter(x => x > 1)"
+            "const prices = [10, 20, 30];\nconst discounted = prices.map(price => price * 0.9);\nconst expensive = prices.filter(price => price > 15);"
           ],
-          "durationMinutes": 14,
+          "durationMinutes": 15,
           "quiz": {
             "id": "quiz_j1b",
             "title": "اختبار",
@@ -333,13 +330,12 @@
           "id": "j1c",
           "title": "الكائنات",
           "titleAr": "الكائنات",
-          "content": "كائنات",
-          "contentAr": "مفاتيح وقيم. التفكيك destructuring شائع.",
+          "content": "الكائنات",
+          "contentAr": "الكائن يجمع خصائص على هيئة أزواج مفتاح وقيمة، ويمكن أن يحتوي دوالاً تسمى methods. تصل إلى الخاصية باستخدام النقطة أو الأقواس المربعة عندما يكون اسم المفتاح ديناميكياً. يساعد Destructuring على استخراج الخصائص، ويمكن استخدام spread لنسخ الخصائص إلى كائن جديد.\n\nتذكر أن النسخ باستخدام spread سطحي؛ الكائنات المتداخلة قد تبقى مشتركة بين النسختين. تحقق من وجود الخاصية قبل استخدامها، ولا تفترض أن بيانات الخادم تطابق الشكل الذي تتوقعه دون تحقق.",
           "codeExamples": [
-            "const user = { name: 'Ali' };",
-            "const { name } = user;"
+            "const student = { name: 'Sara', level: 2 };\nconst { name, level } = student;"
           ],
-          "durationMinutes": 12,
+          "durationMinutes": 15,
           "quiz": {
             "id": "quiz_j1c",
             "title": "اختبار",
@@ -483,10 +479,9 @@
           "title": "DOM",
           "titleAr": "DOM",
           "content": "DOM",
-          "contentAr": "تغيير صفحة الويب من JS.",
+          "contentAr": "يمثل DOM شجرة عناصر الصفحة التي ينشئها المتصفح من HTML. تستطيع JavaScript اختيار العناصر باستخدام querySelector أو querySelectorAll، ثم تعديل النصوص والخصائص وإضافة مستمعات الأحداث. افصل تعديل DOM عن منطق البيانات قدر الإمكان حتى يسهل اختبار التطبيق.\n\nعند عرض نص المستخدم، استخدم textContent بدلاً من إدخاله عبر innerHTML دون تنقية لتقليل خطر XSS. لا تبحث عن العناصر مراراً دون حاجة؛ احتفظ بالمرجع عندما يكون ذلك مناسباً، وتأكد من أن العنصر موجود قبل تعديل خصائصه.",
           "codeExamples": [
-            "document.querySelector('#id')",
-            "el.addEventListener('click', fn)"
+            "const heading = document.querySelector('h1');\nif (heading) heading.textContent = 'مرحباً';"
           ],
           "durationMinutes": 15,
           "quiz": {
@@ -516,11 +511,10 @@
           "id": "j2b",
           "title": "غير المتزامن",
           "titleAr": "غير المتزامن",
-          "content": "async",
-          "contentAr": "Promise و async/await و fetch.",
+          "content": "غير المتزامن",
+          "contentAr": "تتعامل JavaScript مع عمليات مثل الشبكة والمؤقتات بصورة غير متزامنة حتى لا تضطر الشيفرة إلى الانتظار بشكل متزامن. يمثل Promise نتيجة قد تنجح أو تفشل لاحقاً، وتوفر async وawait صياغة مقروءة للتعامل معها. عالج الأخطاء باستخدام try/catch ولا تفترض أن الطلب سينجح دائماً.\n\nعند تنفيذ عدة طلبات مستقلة، يمكن استخدام Promise.all لتشغيلها بالتوازي، بينما Promise.allSettled يعرض نتيجة كل طلب حتى عند فشل بعضها. أضف حالات تحميل وفشل وإعادة محاولة إلى واجهة المستخدم.",
           "codeExamples": [
-            "const r = await fetch(url);",
-            "const data = await r.json();"
+            "async function loadCourses() {\n  try {\n    const response = await fetch('/api/courses');\n    if (!response.ok) throw new Error('HTTP error');\n    return await response.json();\n  } catch (error) {\n    console.error(error);\n    return [];\n  }\n}"
           ],
           "durationMinutes": 15,
           "quiz": {
@@ -566,13 +560,12 @@
           "id": "j2c",
           "title": "وحدات ES",
           "titleAr": "وحدات ES",
-          "content": "modules",
-          "contentAr": "import/export لتنظيم الكود.",
+          "content": "وحدات ES",
+          "contentAr": "تقسم وحدات ES التطبيق إلى ملفات يمكن استيرادها وتصديرها. استخدم export لتوفير الدوال أو القيم التي تحتاجها الملفات الأخرى، وimport لاستهلاكها. تساعد الوحدات على تحديد واجهة كل ملف وتقليل المتغيرات العامة، وتجعل الاختبارات وإعادة الاستخدام أسهل.\n\nفضّل named exports عند مشاركة عدة عناصر من ملف واحد، واستخدم default export عندما يمثل الملف مكوناً رئيسياً واحداً. تجنب الدورات بين الوحدات لأنها قد تجعل ترتيب التهيئة معقداً. في المتصفح استخدم type=module أو أداة بناء تدير الاعتماديات.",
           "codeExamples": [
-            "export const x = 1;",
-            "import { x } from './m.js';"
+            "export const APP_VERSION = '1.0.0';\nexport function greet(name) { return `مرحباً ${name}`; }"
           ],
-          "durationMinutes": 12,
+          "durationMinutes": 15,
           "quiz": {
             "id": "quiz_j2c",
             "title": "اختبار",
@@ -715,12 +708,12 @@
           "id": "j3a",
           "title": "الأخطاء",
           "titleAr": "الأخطاء",
-          "content": "errors",
-          "contentAr": "try/catch/finally.",
+          "content": "الأخطاء",
+          "contentAr": "تساعد try/catch/finally على معالجة الاستثناءات. ضع داخل try العملية التي قد تفشل، واستخدم catch للتعامل مع نوع الخطأ أو تسجيله، واستخدم finally لتنظيف الموارد أو إعادة حالة التحميل. لا تضع كتلة try ضخمة حول كل التطبيق لأنها تخفي مصدر المشكلة.\n\nأنشئ رسائل للمستخدم لا تكشف تفاصيل داخلية، واحتفظ بسجل تقني مفيد للمطور دون تضمين كلمات مرور أو رموز وصول. عندما لا تستطيع الطبقة الحالية معالجة الخطأ، أعد رميه مع سياق إضافي حتى تتعامل معه الطبقة المناسبة.",
           "codeExamples": [
-            "try { JSON.parse(text); } catch (e) { console.error(e); }"
+            "try {\n  await saveProfile();\n} catch (error) {\n  showMessage('تعذر حفظ الملف الشخصي');\n} finally {\n  setSaving(false);\n}"
           ],
-          "durationMinutes": 12,
+          "durationMinutes": 15,
           "quiz": {
             "id": "quiz_j3a",
             "title": "اختبار",
@@ -748,12 +741,12 @@
           "id": "j3b",
           "title": "this والربط",
           "titleAr": "this والربط",
-          "content": "this",
-          "contentAr": "arrow functions لا تربط this خاصاً بها.",
+          "content": "this والربط",
+          "contentAr": "تختلف قيمة this بحسب طريقة استدعاء الدالة. في method عادية تشير غالباً إلى الكائن الذي استدعاها، أما Arrow Function فلا تنشئ this خاصاً بها بل تلتقطه من النطاق المحيط. قد يؤدي تمرير method كـ callback إلى فقدان السياق المتوقع إذا لم تربطها أو تستخدم صياغة مناسبة.\n\nلا تفترض أن this تشير دائماً إلى window؛ الوضع الصارم والوحدات وطريقة الاستدعاء تؤثر في النتيجة. استخدم Arrow Functions عندما تريد الاحتفاظ بسياق النطاق الخارجي، واستخدم method عادية عندما تحتاج this إلى الكائن المستدعي.",
           "codeExamples": [
-            "const obj = { n: 1, f(){ return this.n; } };"
+            "const user = {\n  name: 'Ali',\n  sayLater() {\n    setTimeout(() => console.log(this.name), 0);\n  }\n};"
           ],
-          "durationMinutes": 14,
+          "durationMinutes": 15,
           "quiz": {
             "id": "quiz_j3b",
             "title": "اختبار",
@@ -781,13 +774,12 @@
           "id": "j3c",
           "title": "الأدوات",
           "titleAr": "الأدوات",
-          "content": "npm",
-          "contentAr": "npm لإدارة الحزم.",
+          "content": "الأدوات",
+          "contentAr": "تساعد أدوات النظام البيئي على إدارة الحزم وتشغيل الاختبارات وبناء المشروع. يستخدم npm ملف package.json لتعريف scripts والاعتماديات، بينما يحتفظ package-lock.json بإصدارات دقيقة لتحسين قابلية إعادة البناء. نفّذ npm install لإضافة اعتماديات، وnpm ci في بيئات CI لتثبيت النسخ المقفلة.\n\nراجع الاعتماديات قبل إضافتها، وحدّثها بانتظام، ولا تثبت حزمة مجهولة لمجرد أنها توفر دالة صغيرة. ضع أوامر التطوير والاختبار والبناء في scripts موحدة حتى يعمل الفريق بالطريقة نفسها.",
           "codeExamples": [
-            "npm init -y",
-            "npm install lodash"
+            "{\n  \"scripts\": {\n    \"test\": \"vitest run\",\n    \"build\": \"vite build\"\n  }\n}"
           ],
-          "durationMinutes": 12,
+          "durationMinutes": 15,
           "quiz": {
             "id": "quiz_j3c",
             "title": "اختبار",
@@ -930,12 +922,12 @@
           "id": "j4a",
           "title": "الإغلاقات Closures",
           "titleAr": "الإغلاقات Closures",
-          "content": "closures",
-          "contentAr": "الدالة الداخلية تحتفظ بنطاق الخارجية.",
+          "content": "الإغلاقات Closures",
+          "contentAr": "يحدث Closure عندما تحتفظ دالة بإمكانية الوصول إلى متغيرات النطاق الذي أنشئت فيه حتى بعد انتهاء تنفيذ الدالة الخارجية. تستخدم الإغلاقات لبناء عدادات خاصة، وإنشاء دوال مهيأة، وحفظ حالة داخلية دون كشفها كمتغير عام.\n\nانتبه إلى أن الإغلاق يحتفظ بالمراجع التي يحتاجها؛ لذلك قد يؤدي الاحتفاظ بدالة لفترة طويلة إلى إبقاء بيانات كبيرة في الذاكرة. استخدمه عندما يحسن العزل والوضوح، ولا تحوله إلى بديل معقد عن كائن بسيط أو وحدة واضحة.",
           "codeExamples": [
-            "function counter(){ let n=0; return () => ++n; }"
+            "function makeCounter() {\n  let count = 0;\n  return () => ++count;\n}\nconst next = makeCounter();"
           ],
-          "durationMinutes": 14,
+          "durationMinutes": 15,
           "quiz": {
             "id": "quiz_j4a",
             "title": "اختبار",
@@ -963,12 +955,12 @@
           "id": "j4b",
           "title": "Node.js",
           "titleAr": "Node.js",
-          "content": "node",
-          "contentAr": "تشغيل JS خارج المتصفح لبناء APIs.",
+          "content": "Node.js",
+          "contentAr": "Node.js بيئة تشغيل JavaScript خارج المتصفح، وتستخدم لبناء خدمات HTTP وأدوات سطر الأوامر والمهام الخلفية. توفر وحدات مثل fs وpath وhttp، كما يتيح npm استخدام مكتبات النظام البيئي. افهم نموذج الإدخال والإخراج غير المتزامن، ولا تنفذ حسابات ثقيلة على حلقة الأحداث الرئيسية.\n\nابدأ بخادم صغير، ثم أضف معالجة للطلبات والتحقق من المدخلات وتسجيل الأخطاء. لا تعرض أسرار البيئة أو stack traces للعميل. استخدم إصدارات مدعومة من Node.js، وثبّت الاعتماديات بإصدار مقفل في بيئة الإنتاج.",
           "codeExamples": [
-            "node app.js"
+            "import { createServer } from 'node:http';\ncreateServer((req, res) => {\n  res.end('Hello from Node.js');\n}).listen(3000);"
           ],
-          "durationMinutes": 14,
+          "durationMinutes": 15,
           "quiz": {
             "id": "quiz_j4b",
             "title": "اختبار",
@@ -996,12 +988,12 @@
           "id": "j4c",
           "title": "الأمان في الواجهة",
           "titleAr": "الأمان في الواجهة",
-          "content": "security",
-          "contentAr": "لا تثق بمدخلات المستخدم، لا تخزّن أسراراً في الفرونت.",
+          "content": "الأمان في الواجهة",
+          "contentAr": "يجب اعتبار كل مدخل من المستخدم أو الخادم غير موثوق حتى يتم التحقق منه. تجنب eval وinnerHTML مع النصوص غير المنقحة، ولا تخزن مفاتيح API السرية في ملفات JavaScript التي تصل إلى المتصفح. تحقق من الصلاحيات على الخادم؛ إخفاء زر في الواجهة لا يمنع استدعاء endpoint مباشرة.\n\nافهم مخاطر XSS وCSRF وتسريب الجلسات، واستخدم HTTPS وخصائص Cookie المناسبة مثل HttpOnly وSecure وSameSite بحسب تصميم المصادقة. حدّث الاعتماديات وراجع تقارير الثغرات، واختبر مدخلات غير متوقعة وحالات الفشل.",
           "codeExamples": [
-            "// never put API secret keys in frontend"
+            "element.textContent = untrustedText;"
           ],
-          "durationMinutes": 12,
+          "durationMinutes": 15,
           "quiz": {
             "id": "quiz_j4c",
             "title": "اختبار",
