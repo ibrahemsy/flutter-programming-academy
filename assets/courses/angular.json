@@ -451,41 +451,6 @@
               }
             ]
           }
-        },
-        {
-          "id": "ng_l1_http",
-          "title": "HttpClient",
-          "titleAr": "HttpClient",
-          "content": "HttpClient",
-          "contentAr": "يوفر HttpClient إرسال طلبات HTTP مع دعم الأنواع والاعتراضات والاختبارات. أنشئ خدمة تتعامل مع API وتعيد Observable أو Promise بحسب تصميم التطبيق، وتحقق من الأخطاء عبر catchError. لا تجعل كل مكون ينشئ عنوان الخدمة ويكرر تفاصيل الطلب.\n\nاستخدم بيئات إعداد مناسبة لعناوين API، ولا تضع مفاتيح سرية في تطبيق Angular لأن ملفات العميل متاحة للمستخدم. تعامل مع حالات التحميل والفراغ والفشل في الواجهة.",
-          "codeExamples": [
-            "this.http.get<Course[]>('/api/courses')"
-          ],
-          "durationMinutes": 16,
-          "quiz": {
-            "id": "quiz_ng_l1_http",
-            "title": "اختبار: HttpClient",
-            "questions": [
-              {
-                "id": "q_ng_l1_http",
-                "question": "أي خدمة Angular ترسل طلبات HTTP؟",
-                "questionAr": "أي خدمة Angular ترسل طلبات HTTP؟",
-                "options": [
-                  "HttpClient",
-                  "Router",
-                  "Renderer2 فقط"
-                ],
-                "optionsAr": [
-                  "HttpClient",
-                  "Router",
-                  "Renderer2 فقط"
-                ],
-                "correctIndex": 0,
-                "explanation": "HttpClient",
-                "explanationAr": "الإجابة الصحيحة: HttpClient"
-              }
-            ]
-          }
         }
       ]
     },
@@ -880,6 +845,41 @@
                 "correctIndex": 0,
                 "explanation": "HttpTestingController",
                 "explanationAr": "الإجابة الصحيحة: HttpTestingController"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ng_l3_http_client",
+          "title": "HttpClient",
+          "titleAr": "HttpClient",
+          "content": "HttpClient",
+          "contentAr": "يوفر HttpClient إرسال طلبات HTTP مع دعم الأنواع والاعتراضات والاختبارات. أنشئ خدمة تتعامل مع API وتعيد Observable أو Promise بحسب تصميم التطبيق، وتحقق من الأخطاء عبر catchError. لا تجعل كل مكون ينشئ عنوان الخدمة ويكرر تفاصيل الطلب.\n\nاستخدم بيئات إعداد مناسبة لعناوين API، ولا تضع مفاتيح سرية في تطبيق Angular لأن ملفات العميل متاحة للمستخدم. تعامل مع حالات التحميل والفراغ والفشل في الواجهة.",
+          "codeExamples": [
+            "this.http.get<Course[]>('/api/courses')"
+          ],
+          "durationMinutes": 16,
+          "quiz": {
+            "id": "quiz_ng_l3_http_client",
+            "title": "اختبار: HttpClient",
+            "questions": [
+              {
+                "id": "q_ng_l3_http_client",
+                "question": "أي خدمة Angular ترسل طلبات HTTP؟",
+                "questionAr": "أي خدمة Angular ترسل طلبات HTTP؟",
+                "options": [
+                  "HttpClient",
+                  "Router",
+                  "Renderer2 فقط"
+                ],
+                "optionsAr": [
+                  "HttpClient",
+                  "Router",
+                  "Renderer2 فقط"
+                ],
+                "correctIndex": 0,
+                "explanation": "HttpClient",
+                "explanationAr": "الإجابة الصحيحة: HttpClient"
               }
             ]
           }
