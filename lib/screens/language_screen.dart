@@ -104,7 +104,7 @@ class LanguageScreen extends StatelessWidget {
   }
 }
 
-class LevelCard extends StatelessWidget {
+class LevelCard extends StatefulWidget {
   final Level level;
   final ProgrammingLanguage language;
   final Color color;
@@ -118,8 +118,34 @@ class LevelCard extends StatelessWidget {
     required this.index,
   });
 
+  @override
+  State<LevelCard> createState() => _LevelCardState();
+}
+
+class _LevelCardState extends State<LevelCard> {
+  late Future<bool> _unlockFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadUnlockState();
+  }
+
+  @override
+  void didUpdateWidget(covariant LevelCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.level.requiredExamId != widget.level.requiredExamId) {
+      _loadUnlockState();
+    }
+  }
+
+  void _loadUnlockState() {
+    _unlockFuture =
+        ProgressService.isLevelUnlocked(widget.level.requiredExamId);
+  }
+
   IconData get levelIcon {
-    switch (index) {
+    switch (widget.index) {
       case 0:
         return Icons.star_outline;
       case 1:
@@ -130,7 +156,7 @@ class LevelCard extends StatelessWidget {
   }
 
   Color get levelColor {
-    switch (index) {
+    switch (widget.index) {
       case 0:
         return Colors.green;
       case 1:
@@ -143,10 +169,10 @@ class LevelCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<bool>(
-      future: ProgressService.isLevelUnlocked(level.requiredExamId),
+      future: _unlockFuture,
       builder: (context, snapshot) {
-        final requiresExam =
-            level.requiredExamId != null && level.requiredExamId!.isNotEmpty;
+        final requiresExam = widget.level.requiredExamId != null &&
+            widget.level.requiredExamId!.isNotEmpty;
         final isUnlocked = !requiresExam || snapshot.data == true;
         final isChecking =
             requiresExam && snapshot.connectionState != ConnectionState.done;
@@ -165,8 +191,8 @@ class LevelCard extends StatelessWidget {
                         context,
                         MaterialPageRoute(
                           builder: (_) => LevelScreen(
-                            language: language,
-                            level: level,
+                            language: widget.language,
+                            level: widget.level,
                           ),
                         ),
                       );
@@ -193,7 +219,7 @@ class LevelCard extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              level.nameAr,
+                              widget.level.nameAr,
                               style: GoogleFonts.cairo(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
@@ -201,7 +227,7 @@ class LevelCard extends StatelessWidget {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              level.description,
+                              widget.level.description,
                               style: GoogleFonts.cairo(
                                 fontSize: 13,
                                 color: Colors.grey[600],
@@ -220,10 +246,10 @@ class LevelCard extends StatelessWidget {
                             ],
                             const SizedBox(height: 8),
                             Text(
-                              '${level.lessons.length} دروس',
+                              '${widget.level.lessons.length} دروس',
                               style: GoogleFonts.cairo(
                                 fontSize: 12,
-                                color: color,
+                                color: widget.color,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -238,8 +264,12 @@ class LevelCard extends StatelessWidget {
                         )
                       else
                         Icon(
-                          isUnlocked ? Icons.arrow_forward_ios_rounded : Icons.lock_outline_rounded,
-                          color: isUnlocked ? color : Colors.orange[800],
+                          isUnlocked
+                              ? Icons.arrow_forward_ios_rounded
+                              : Icons.lock_outline_rounded,
+                          color: isUnlocked
+                              ? widget.color
+                              : Colors.orange[800],
                           size: 18,
                         ),
                     ],
