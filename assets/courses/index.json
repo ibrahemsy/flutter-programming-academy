@@ -51,6 +51,10 @@
     "email_professional.json",
     "internet_skills.json",
     "pc_maintenance.json",
-    "php_libs.json"
+    "php_libs.json",
+    "r_lang.json",
+    "r_libs.json",
+    "react.json",
+    "react_native.json"
   ]
 }
