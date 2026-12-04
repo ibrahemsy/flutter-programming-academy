@@ -1678,8 +1678,7 @@
       "requiredLevelIds": [
         "rust_level_1",
         "rust_level_2",
-        "rust_level_3",
-        "rust_level_4"
+        "rust_level_3"
       ],
       "questions": [
         {
@@ -1874,8 +1873,7 @@
         "rust_level_1",
         "rust_level_2",
         "rust_level_3",
-        "rust_level_4",
-        "rust_level_5"
+        "rust_level_4"
       ],
       "questions": [
         {
