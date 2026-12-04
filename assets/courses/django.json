@@ -1678,8 +1678,7 @@
       "requiredLevelIds": [
         "django_level_1",
         "django_level_2",
-        "django_level_3",
-        "django_level_4"
+        "django_level_3"
       ],
       "questions": [
         {
@@ -1874,8 +1873,7 @@
         "django_level_1",
         "django_level_2",
         "django_level_3",
-        "django_level_4",
-        "django_level_5"
+        "django_level_4"
       ],
       "questions": [
         {
