@@ -11,11 +11,9 @@ void main() {
   test('loads every available indexed curriculum', () async {
     final courses = await CourseRepository.loadAll();
 
-    // The index lists only curriculum JSON files present in this branch.
-    // Thirty-two additional curricula remain tracked in COURSE_CATALOG_PENDING.md
-    // while the remaining original catalogue is authored and validated.
+    // The index lists all 68 curricula currently included in this branch.
     expect(courses, hasLength(68));
-    expect(courses.map((course) => course.id).toSet(), hasLength(36));
+    expect(courses.map((course) => course.id).toSet(), hasLength(68));
   });
 
   test('exam level requirements reference levels in the same curriculum', () async {
@@ -98,7 +96,7 @@ void main() {
   });
 
 
-  test('includes the eight newly authored curricula', () async {
+  test('includes all forty newly authored curricula', () async {
     final courses = await CourseRepository.loadAll();
     final byId = {for (final course in courses) course.id: course};
 
