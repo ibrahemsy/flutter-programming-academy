@@ -182,8 +182,8 @@ class Question {
   factory Question.fromJson(Map<String, dynamic> json) {
     return Question(
       id: json['id'] as String,
-      question: json['question'] as String,
-      questionAr: json['questionAr'] as String,
+      question: json['question'] as String? ?? json['questionAr'] as String? ?? '',
+      questionAr: json['questionAr'] as String? ?? json['question'] as String? ?? '',
       options: (json['options'] as List).map((e) => e.toString()).toList(),
       optionsAr: (json['optionsAr'] as List).map((e) => e.toString()).toList(),
       correctIndex: json['correctIndex'] as int,
