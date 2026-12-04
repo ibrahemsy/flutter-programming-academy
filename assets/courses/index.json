@@ -59,6 +59,10 @@
     "ruby.json",
     "ruby_libs.json",
     "rust.json",
-    "rust_libs.json"
+    "rust_libs.json",
+    "scala.json",
+    "scala_libs.json",
+    "solidity.json",
+    "solidity_libs.json"
   ]
 }
