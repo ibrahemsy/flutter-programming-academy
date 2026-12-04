@@ -3709,8 +3709,7 @@
       "passPercent": 60,
       "requiredLevelIds": [
         "accounting_1_level_1",
-        "accounting_1_level_2",
-        "accounting_1_level_3"
+        "accounting_1_level_2"
       ],
       "questions": [
         {
@@ -3904,8 +3903,7 @@
       "requiredLevelIds": [
         "accounting_1_level_1",
         "accounting_1_level_2",
-        "accounting_1_level_3",
-        "accounting_1_level_4"
+        "accounting_1_level_3"
       ],
       "questions": [
         {
@@ -4100,8 +4098,7 @@
         "accounting_1_level_1",
         "accounting_1_level_2",
         "accounting_1_level_3",
-        "accounting_1_level_4",
-        "accounting_1_level_5"
+        "accounting_1_level_4"
       ],
       "questions": [
         {
