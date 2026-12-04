@@ -3709,8 +3709,7 @@
       "passPercent": 60,
       "requiredLevelIds": [
         "cost_accounting_level_1",
-        "cost_accounting_level_2",
-        "cost_accounting_level_3"
+        "cost_accounting_level_2"
       ],
       "questions": [
         {
@@ -3904,8 +3903,7 @@
       "requiredLevelIds": [
         "cost_accounting_level_1",
         "cost_accounting_level_2",
-        "cost_accounting_level_3",
-        "cost_accounting_level_4"
+        "cost_accounting_level_3"
       ],
       "questions": [
         {
@@ -4100,8 +4098,7 @@
         "cost_accounting_level_1",
         "cost_accounting_level_2",
         "cost_accounting_level_3",
-        "cost_accounting_level_4",
-        "cost_accounting_level_5"
+        "cost_accounting_level_4"
       ],
       "questions": [
         {
