@@ -1678,8 +1678,7 @@
       "requiredLevelIds": [
         "dart_libs_level_1",
         "dart_libs_level_2",
-        "dart_libs_level_3",
-        "dart_libs_level_4"
+        "dart_libs_level_3"
       ],
       "questions": [
         {
@@ -1874,8 +1873,7 @@
         "dart_libs_level_1",
         "dart_libs_level_2",
         "dart_libs_level_3",
-        "dart_libs_level_4",
-        "dart_libs_level_5"
+        "dart_libs_level_4"
       ],
       "questions": [
         {
