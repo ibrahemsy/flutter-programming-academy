@@ -2,14 +2,10 @@
 
 ## Current progress
 
-Twenty-four new curricula have been authored and registered on this branch. The course index contains 52 curricula in total (28 existing plus 24 newly authored).
+Twenty-eight new curricula have been authored and registered on this branch. The course index contains 56 curricula in total (28 existing plus 28 newly authored).
 
-## Remaining 16 curricula
+## Remaining 12 curricula
 
-- `r_lang.json`
-- `r_libs.json`
-- `react.json`
-- `react_native.json`
 - `ruby.json`
 - `ruby_libs.json`
 - `rust.json`
