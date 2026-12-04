@@ -40,6 +40,12 @@ void main() {
         expect((entry[key] as String).trim(), isNotEmpty);
       }
       expect(entry['colorValue'], isA<int>());
+      final courseRaw = await rootBundle.loadString(
+        'assets/courses/${entry['file']}',
+      );
+      final courseJson = jsonDecode(courseRaw) as Map<String, dynamic>;
+      expect(entry['id'], courseJson['id'],
+          reason: 'Catalogue ID must match ${entry['file']}');
     }
     expect(CourseRepository.parseCourseFiles(index), hasLength(68));
   });
