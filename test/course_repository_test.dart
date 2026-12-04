@@ -166,6 +166,27 @@ void main() {
     }
   });
 
+  test('accounting 1 foundation lessons contain substantive Arabic instruction', () async {
+    final courses = await CourseRepository.loadAll();
+    final course = courses.singleWhere((item) => item.id == 'accounting_1');
+    final foundationLessons = course.levels.first.lessons;
+
+    // The first two foundation units have been rewritten with topic-specific
+    // explanations, worked examples, practical steps and learner exercises.
+    for (final lesson in foundationLessons.take(19)) {
+      expect(
+        lesson.contentAr.trim().length,
+        greaterThan(500),
+        reason: 'Lesson ${lesson.id} needs substantive Arabic lesson content',
+      );
+      expect(
+        lesson.contentAr,
+        isNot(contains('يركز هذا الدرس على')),
+        reason: 'Lesson ${lesson.id} still contains generic template wording',
+      );
+    }
+  });
+
   test('all curricula have unique IDs and valid quiz answer data', () async {
     final courses = await CourseRepository.loadAll();
     final identifiers = <String>{};
