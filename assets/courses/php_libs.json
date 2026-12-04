@@ -1678,8 +1678,7 @@
       "requiredLevelIds": [
         "php_libs_level_1",
         "php_libs_level_2",
-        "php_libs_level_3",
-        "php_libs_level_4"
+        "php_libs_level_3"
       ],
       "questions": [
         {
@@ -1874,8 +1873,7 @@
         "php_libs_level_1",
         "php_libs_level_2",
         "php_libs_level_3",
-        "php_libs_level_4",
-        "php_libs_level_5"
+        "php_libs_level_4"
       ],
       "questions": [
         {
