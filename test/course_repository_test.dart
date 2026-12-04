@@ -43,6 +43,24 @@ void main() {
     expect(CourseRepository.parseCourseFiles(index), hasLength(68));
   });
 
+  test('Flutter curriculum has six practical lessons in every level', () async {
+    final courses = await CourseRepository.loadAll();
+    final flutter = courses.singleWhere((course) => course.id == 'flutter');
+
+    expect(flutter.levels, hasLength(5));
+    for (final level in flutter.levels) {
+      expect(level.lessons, hasLength(6), reason: level.id);
+      for (final lesson in level.lessons) {
+        expect(lesson.contentAr.trim().length, greaterThan(250),
+            reason: '${level.id}/${lesson.id} needs detailed Arabic content');
+        expect(lesson.codeExamples, isNotEmpty,
+            reason: '${level.id}/${lesson.id} needs a practical example');
+        expect(lesson.quiz.questions, isNotEmpty,
+            reason: '${level.id}/${lesson.id} needs a lesson quiz');
+      }
+    }
+  });
+
   test('exam level requirements reference levels in the same curriculum', () async {
     final courses = await CourseRepository.loadAll();
 
