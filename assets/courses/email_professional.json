@@ -1678,8 +1678,7 @@
       "requiredLevelIds": [
         "email_professional_level_1",
         "email_professional_level_2",
-        "email_professional_level_3",
-        "email_professional_level_4"
+        "email_professional_level_3"
       ],
       "questions": [
         {
@@ -1874,8 +1873,7 @@
         "email_professional_level_1",
         "email_professional_level_2",
         "email_professional_level_3",
-        "email_professional_level_4",
-        "email_professional_level_5"
+        "email_professional_level_4"
       ],
       "questions": [
         {
