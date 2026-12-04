@@ -1503,8 +1503,7 @@
       "requiredLevelIds": [
         "digital_literacy_level_1",
         "digital_literacy_level_2",
-        "digital_literacy_level_3",
-        "digital_literacy_level_4"
+        "digital_literacy_level_3"
       ],
       "questions": [
         {
@@ -1699,8 +1698,7 @@
         "digital_literacy_level_1",
         "digital_literacy_level_2",
         "digital_literacy_level_3",
-        "digital_literacy_level_4",
-        "digital_literacy_level_5"
+        "digital_literacy_level_4"
       ],
       "questions": [
         {
