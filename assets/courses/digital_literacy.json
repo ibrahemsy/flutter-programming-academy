@@ -1,0 +1,59 @@
+{
+  "id": "digital_lit",
+  "name": "Digital Literacy",
+  "nameAr": "الثقافة الرقمية",
+  "description": "مواطنة رقمية واعية",
+  "icon": "📱",
+  "colorValue": 4278225275,
+  "levels": [
+    {
+      "id": "basics",
+      "name": "أساسيات",
+      "nameAr": "أساسيات",
+      "lessons": [
+        {
+          "id": "dl_01",
+          "title": "ما هي الثقافة الرقمية",
+          "titleAr": "ما هي الثقافة الرقمية",
+          "content": "مقدمة في الثقافة الرقمية والمواطنة الرقمية.",
+          "contentAr": "مقدمة في الثقافة الرقمية والمواطنة الرقمية.",
+          "quiz": {
+            "questions": [
+              {
+                "question": "ما هي الثقافة الرقمية؟",
+                "questionAr": "ما هي الثقافة الرقمية؟",
+                "options": ["استخدام التكنولوجيا بوعي", "برمجة فقط", "ألعاب فقط", "لا شيء"],
+                "optionsAr": ["استخدام التكنولوجيا بوعي", "برمجة فقط", "ألعاب فقط", "لا شيء"],
+                "correctIndex": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "beginner",
+      "name": "مبتدئ",
+      "nameAr": "مبتدئ",
+      "lessons": []
+    },
+    {
+      "id": "intermediate",
+      "name": "متوسط",
+      "nameAr": "متوسط",
+      "lessons": []
+    },
+    {
+      "id": "advanced",
+      "name": "متقدم",
+      "nameAr": "متقدم",
+      "lessons": []
+    },
+    {
+      "id": "professional",
+      "name": "احترافي",
+      "nameAr": "احترافي",
+      "lessons": []
+    }
+  ]
+}
