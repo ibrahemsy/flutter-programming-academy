@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:programming_academy/data/course_repository.dart';
 import 'package:programming_academy/models/models.dart';
 
+// Keep the catalogue count and curriculum coverage synchronized with the indexed JSON assets.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
