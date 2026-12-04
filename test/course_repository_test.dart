@@ -206,6 +206,29 @@ void main() {
 
     for (final course in courses) {
       registerId(course.id, 'course');
+      for (var levelIndex = 0; levelIndex < course.levels.length; levelIndex++) {
+        final level = course.levels[levelIndex];
+        final requiredExamId = level.requiredExamId;
+        if (requiredExamId == null || requiredExamId.isEmpty) continue;
+
+        final matchingExams =
+            course.exams.where((exam) => exam.id == requiredExamId).toList();
+        expect(
+          matchingExams,
+          hasLength(1),
+          reason: 'Level ${level.id} references a missing or duplicate exam',
+        );
+        for (final prerequisiteLevelId in matchingExams.single.requiredLevelIds) {
+          final prerequisiteIndex = course.levels.indexWhere(
+            (candidate) => candidate.id == prerequisiteLevelId,
+          );
+          expect(
+            prerequisiteIndex,
+            inInclusiveRange(0, levelIndex - 1),
+            reason: 'Exam $requiredExamId requires a level it is supposed to unlock',
+          );
+        }
+      }
       for (final level in course.levels) {
         registerId(level.id, 'level');
         for (final lesson in level.lessons) {
