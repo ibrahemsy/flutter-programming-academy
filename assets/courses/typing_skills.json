@@ -6,10 +6,54 @@
   "icon": "⌨️",
   "colorValue": 4284301367,
   "levels": [
-    {"id": "basics", "name": "أساسيات", "nameAr": "أساسيات", "lessons": []},
-    {"id": "beginner", "name": "مبتدئ", "nameAr": "مبتدئ", "lessons": []},
-    {"id": "intermediate", "name": "متوسط", "nameAr": "متوسط", "lessons": []},
-    {"id": "advanced", "name": "متقدم", "nameAr": "متقدم", "lessons": []},
-    {"id": "professional", "name": "احترافي", "nameAr": "احترافي", "lessons": []}
+    {
+      "id": "typing_l0",
+      "name": "أساسيات",
+      "nameAr": "أساسيات",
+      "lessons": [
+        {
+          "id": "ty_01",
+          "title": "وضعية اليد الصحيحة",
+          "titleAr": "وضعية اليد الصحيحة",
+          "content": "تعلم الوضع الصحيح لليدين على لوحة المفاتيح لزيادة السرعة والدقة.",
+          "contentAr": "تعلم الوضع الصحيح لليدين على لوحة المفاتيح لزيادة السرعة والدقة.",
+          "quiz": {
+            "questions": [
+              {
+                "question": "أين يجب أن تكون أصابع اليدين في الوضع الأساسي؟",
+                "questionAr": "أين يجب أن تكون أصابع اليدين في الوضع الأساسي؟",
+                "options": ["الصف الأوسط", "الصف العلوي", "الصف السفلي", "أرقام"],
+                "optionsAr": ["الصف الأوسط", "الصف العلوي", "الصف السفلي", "أرقام"],
+                "correctIndex": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "typing_l1",
+      "name": "مبتدئ",
+      "nameAr": "مبتدئ",
+      "lessons": []
+    },
+    {
+      "id": "typing_l2",
+      "name": "متوسط",
+      "nameAr": "متوسط",
+      "lessons": []
+    },
+    {
+      "id": "typing_l3",
+      "name": "متقدم",
+      "nameAr": "متقدم",
+      "lessons": []
+    },
+    {
+      "id": "typing_l4",
+      "name": "احترافي",
+      "nameAr": "احترافي",
+      "lessons": []
+    }
   ]
 }
