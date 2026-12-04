@@ -116,7 +116,7 @@ class Quiz {
   factory Quiz.fromJson(Map<String, dynamic> json) {
     return Quiz(
       id: json['id'] as String,
-      title: json['title'] as String,
+      title: json['title'] as String? ?? 'اختبار الدرس',
       questions: (json['questions'] as List)
           .map((e) => Question.fromJson(e as Map<String, dynamic>))
           .toList(),
