@@ -622,6 +622,41 @@
               }
             ]
           }
+        },
+        {
+          "id": "java_intermediate_jdbc",
+          "title": "الاتصال بقواعد البيانات JDBC",
+          "titleAr": "الاتصال بقواعد البيانات JDBC",
+          "content": "الاتصال بقواعد البيانات JDBC",
+          "contentAr": "توفر JDBC واجهة قياسية للاتصال بقواعد البيانات وتنفيذ الاستعلامات من Java. أنشئ Connection من إعداد آمن، واستخدم PreparedStatement لتمرير القيم بدلاً من دمج النصوص. أغلق الموارد عبر try-with-resources، وتعامل مع SQLException برسالة وسجل مناسبين.\n\nفي التطبيقات الكبيرة استخدم connection pool بدلاً من إنشاء اتصال جديد لكل طلب. لا تضع بيانات الاتصال وكلمات المرور في المستودع، وامنح حساب قاعدة البيانات أقل الصلاحيات التي يحتاجها التطبيق.",
+          "codeExamples": [
+            "try (PreparedStatement ps = connection.prepareStatement(\n    \"SELECT name FROM students WHERE id = ?\")) {\n  ps.setLong(1, studentId);\n}"
+          ],
+          "durationMinutes": 16,
+          "quiz": {
+            "id": "quiz_java_intermediate_jdbc",
+            "title": "اختبار: الاتصال بقواعد البيانات JDBC",
+            "questions": [
+              {
+                "id": "q_java_intermediate_jdbc",
+                "question": "ما الذي يستخدم لتمرير قيم آمنة إلى SQL؟",
+                "questionAr": "ما الذي يستخدم لتمرير قيم آمنة إلى SQL؟",
+                "options": [
+                  "PreparedStatement",
+                  "String concatenation",
+                  "System.out"
+                ],
+                "optionsAr": [
+                  "PreparedStatement",
+                  "String concatenation",
+                  "System.out"
+                ],
+                "correctIndex": 0,
+                "explanation": "PreparedStatement",
+                "explanationAr": "الإجابة الصحيحة: PreparedStatement"
+              }
+            ]
+          }
         }
       ]
     },
@@ -802,6 +837,41 @@
                 "correctIndex": 0,
                 "explanation": "مقارنة المتوقع بالفعلي",
                 "explanationAr": "الإجابة الصحيحة: مقارنة المتوقع بالفعلي"
+              }
+            ]
+          }
+        },
+        {
+          "id": "java_advanced_annotations",
+          "title": "التعليقات التوضيحية Annotations",
+          "titleAr": "التعليقات التوضيحية Annotations",
+          "content": "التعليقات التوضيحية Annotations",
+          "contentAr": "تضيف Annotations بيانات وصفية إلى الأصناف والدوال والحقول، ويمكن للمترجم أو أدوات التشغيل أو أطر العمل قراءتها. من أمثلتها Override وDeprecated وTest. لا تنفذ annotation السلوك وحدها؛ بل تعتمد فائدتها على الأداة أو الإطار الذي يفسرها.\n\nاستخدم التعليقات التوضيحية المعروفة لتوضيح النية والاستفادة من فحوصات المترجم. عند تصميم annotation مخصصة، حدد مكان استخدامها ومدة الاحتفاظ بها وما إذا كانت متاحة وقت التشغيل أو وقت الترجمة فقط.",
+          "codeExamples": [
+            "@Override\npublic String toString() {\n  return \"Student: \" + name;\n}"
+          ],
+          "durationMinutes": 16,
+          "quiz": {
+            "id": "quiz_java_advanced_annotations",
+            "title": "اختبار: التعليقات التوضيحية Annotations",
+            "questions": [
+              {
+                "id": "q_java_advanced_annotations",
+                "question": "ما فائدة @Override؟",
+                "questionAr": "ما فائدة @Override؟",
+                "options": [
+                  "التحقق من إعادة تعريف method موروثة",
+                  "تشغيل JVM",
+                  "إنشاء package"
+                ],
+                "optionsAr": [
+                  "التحقق من إعادة تعريف method موروثة",
+                  "تشغيل JVM",
+                  "إنشاء package"
+                ],
+                "correctIndex": 0,
+                "explanation": "التحقق من إعادة تعريف method موروثة",
+                "explanationAr": "الإجابة الصحيحة: التحقق من إعادة تعريف method موروثة"
               }
             ]
           }
