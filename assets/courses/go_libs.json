@@ -1678,8 +1678,7 @@
       "requiredLevelIds": [
         "go_libs_level_1",
         "go_libs_level_2",
-        "go_libs_level_3",
-        "go_libs_level_4"
+        "go_libs_level_3"
       ],
       "questions": [
         {
@@ -1874,8 +1873,7 @@
         "go_libs_level_1",
         "go_libs_level_2",
         "go_libs_level_3",
-        "go_libs_level_4",
-        "go_libs_level_5"
+        "go_libs_level_4"
       ],
       "questions": [
         {
