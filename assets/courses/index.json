@@ -31,6 +31,10 @@
     "c_lang.json",
     "bash.json",
     "computer_basics.json",
-    "digital_literacy.json"
+    "digital_literacy.json",
+    "c_libs.json",
+    "cpp_libs.json",
+    "html_css.json",
+    "office_word.json"
   ]
 }
