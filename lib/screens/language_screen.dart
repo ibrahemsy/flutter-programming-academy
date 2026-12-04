@@ -166,6 +166,42 @@ class _LevelCardState extends State<LevelCard> {
     }
   }
 
+  Future<void> _openLevel() async {
+    // Re-check at tap time so a level unlocks immediately after the
+    // prerequisite exam is passed, even if this card stayed in the route stack.
+    final unlocked =
+        await ProgressService.isLevelUnlocked(widget.level.requiredExamId);
+    if (!mounted) return;
+
+    setState(() {
+      _unlockFuture = Future<bool>.value(unlocked);
+    });
+
+    if (!unlocked) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'اجتز الاختبار السابق لفتح هذا المستوى',
+            style: GoogleFonts.cairo(),
+          ),
+        ),
+      );
+      return;
+    }
+
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => LevelScreen(
+          language: widget.language,
+          level: widget.level,
+        ),
+      ),
+    );
+    if (!mounted) return;
+    setState(_loadUnlockState);
+  }
+
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<bool>(
@@ -185,19 +221,7 @@ class _LevelCardState extends State<LevelCard> {
             elevation: 2,
             child: InkWell(
               borderRadius: BorderRadius.circular(16),
-              onTap: isUnlocked && !isChecking
-                  ? () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => LevelScreen(
-                            language: widget.language,
-                            level: widget.level,
-                          ),
-                        ),
-                      );
-                    }
-                  : null,
+              onTap: isChecking ? null : _openLevel,
               child: Opacity(
                 opacity: isUnlocked ? 1 : 0.58,
                 child: Padding(
