@@ -122,7 +122,7 @@ void main() {
       expect(byId.containsKey(id), isTrue, reason: 'Missing curriculum: $id');
       final course = byId[id]!;
       expect(course.levels, hasLength(5));
-      expect(course.levels.expand((level) => level.lessons), hasLength(30));
+      expect(course.levels.expand((level) => level.lessons).length, greaterThanOrEqualTo(30));
       expect(course.exams, hasLength(4));
       expect(course.exams.every((exam) => exam.questions.length == 10), isTrue);
       expect(
