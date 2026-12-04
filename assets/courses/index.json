@@ -63,6 +63,10 @@
     "scala.json",
     "scala_libs.json",
     "solidity.json",
-    "solidity_libs.json"
+    "solidity_libs.json",
+    "spring.json",
+    "swift.json",
+    "swift_libs.json",
+    "vue.json"
   ]
 }
