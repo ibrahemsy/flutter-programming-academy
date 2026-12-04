@@ -418,6 +418,41 @@
               }
             ]
           }
+        },
+        {
+          "id": "dart_beginner_exceptions",
+          "title": "معالجة الاستثناءات",
+          "titleAr": "معالجة الاستثناءات",
+          "content": "معالجة الاستثناءات",
+          "contentAr": "تسمح try وon وcatch بالتعامل مع الأخطاء المتوقعة دون إنهاء التطبيق بشكل غير مسيطر عليه. استخدم on عندما تعرف نوع الاستثناء، وcatch عندما تحتاج إلى تسجيل تفاصيله، وfinally لتنفيذ تنظيف بعد نجاح العملية أو فشلها.\n\nلا تستخدم catch فارغاً؛ يجب أن تسجل المشكلة أو تعرض رسالة مفهومة أو تعيد إطلاق الخطأ. افصل أخطاء التحقق عن أخطاء الشبكة، واختبر كل مسار حتى لا تختفي المشكلة بصمت.",
+          "codeExamples": [
+            "try {\n  final value = int.parse('42');\n} on FormatException {\n  print('قيمة غير صالحة');\n}"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_beginner_exceptions",
+            "title": "اختبار: معالجة الاستثناءات",
+            "questions": [
+              {
+                "id": "q_dart_beginner_exceptions",
+                "question": "أي كتلة تنفذ سواء نجحت العملية أو فشلت؟",
+                "questionAr": "أي كتلة تنفذ سواء نجحت العملية أو فشلت؟",
+                "options": [
+                  "finally",
+                  "try فقط",
+                  "switch"
+                ],
+                "optionsAr": [
+                  "finally",
+                  "try فقط",
+                  "switch"
+                ],
+                "correctIndex": 0,
+                "explanation": "finally",
+                "explanationAr": "الإجابة الصحيحة: finally"
+              }
+            ]
+          }
         }
       ]
     },
@@ -598,6 +633,41 @@
                 "correctIndex": 0,
                 "explanation": "تنفيذ تنظيف بعد النجاح أو الفشل",
                 "explanationAr": "الإجابة الصحيحة: تنفيذ تنظيف بعد النجاح أو الفشل"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_intermediate_records",
+          "title": "Records وPattern Matching",
+          "titleAr": "Records وPattern Matching",
+          "content": "Records وPattern Matching",
+          "contentAr": "تدعم Dart Records تجميع عدة قيم في بنية خفيفة دون إنشاء class مخصص. يمكن تسمية الحقول والوصول إليها بالاسم أو الموضع، بينما تسمح Patterns بتفكيك البيانات واختبار شكلها داخل switch أو if-case.\n\nاستخدم Records للنتائج الصغيرة متعددة القيم، واستخدم class عندما تحتاج إلى هوية وسلوك وقواعد أكثر تعقيداً. اجعل الأنماط واضحة ولا تبالغ في اختصار الكود على حساب سهولة القراءة.",
+          "codeExamples": [
+            "(String, int) getUser() => ('Sara', 24);\nfinal (name, age) = getUser();"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_intermediate_records",
+            "title": "اختبار: Records وPattern Matching",
+            "questions": [
+              {
+                "id": "q_dart_intermediate_records",
+                "question": "ما فائدة Record في Dart؟",
+                "questionAr": "ما فائدة Record في Dart؟",
+                "options": [
+                  "تجميع عدة قيم في نتيجة خفيفة",
+                  "إنشاء قاعدة بيانات",
+                  "تشغيل خيط مستقل"
+                ],
+                "optionsAr": [
+                  "تجميع عدة قيم في نتيجة خفيفة",
+                  "إنشاء قاعدة بيانات",
+                  "تشغيل خيط مستقل"
+                ],
+                "correctIndex": 0,
+                "explanation": "تجميع عدة قيم في نتيجة خفيفة",
+                "explanationAr": "الإجابة الصحيحة: تجميع عدة قيم في نتيجة خفيفة"
               }
             ]
           }
@@ -784,6 +854,41 @@
               }
             ]
           }
+        },
+        {
+          "id": "dart_advanced_generics",
+          "title": "Generics",
+          "titleAr": "Generics",
+          "content": "Generics",
+          "contentAr": "تسمح Generics بكتابة أصناف ودوال تعمل مع أنواع مختلفة مع الحفاظ على فحص الأنواع. استخدم List<String> لتحديد نوع العناصر، واكتب دوالاً عامة عندما يكون السلوك نفسه صالحاً لأنواع متعددة. يمكن استخدام bounds لتقييد النوع المقبول عند الحاجة.\n\nتجنب dynamic عندما تستطيع التعبير عن النوع بدقة. تساعد الأنواع العامة على اكتشاف أخطاء التحويل مبكراً وتوثيق العقد الذي تتوقعه الدالة من المستدعي.",
+          "codeExamples": [
+            "T first<T>(List<T> values) => values.first;"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_advanced_generics",
+            "title": "اختبار: Generics",
+            "questions": [
+              {
+                "id": "q_dart_advanced_generics",
+                "question": "ما فائدة List<String>؟",
+                "questionAr": "ما فائدة List<String>؟",
+                "options": [
+                  "تحديد نوع عناصر القائمة",
+                  "جعل القائمة مشفرة",
+                  "منع إضافة أكثر من عنصر"
+                ],
+                "optionsAr": [
+                  "تحديد نوع عناصر القائمة",
+                  "جعل القائمة مشفرة",
+                  "منع إضافة أكثر من عنصر"
+                ],
+                "correctIndex": 0,
+                "explanation": "تحديد نوع عناصر القائمة",
+                "explanationAr": "الإجابة الصحيحة: تحديد نوع عناصر القائمة"
+              }
+            ]
+          }
         }
       ]
     },
@@ -964,6 +1069,41 @@
                 "correctIndex": 0,
                 "explanation": "AAB",
                 "explanationAr": "الإجابة الصحيحة: AAB"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dart_pro_concurrency",
+          "title": "التزامن وإدارة المهام",
+          "titleAr": "التزامن وإدارة المهام",
+          "content": "التزامن وإدارة المهام",
+          "contentAr": "تتعامل Dart مع Future وStream للأعمال غير المتزامنة، وتستخدم Isolates للمهام التي تحتاج تنفيذ حسابات منفصلة عن isolate الرئيسي. لا تشارك المتغيرات العادية بين isolates؛ استخدم الرسائل لنقل البيانات والنتائج. اختر الأداة وفق طبيعة العمل لا لمجرد أن الكود غير متزامن.\n\nألغِ الاشتراكات والمهام عندما تنتهي الحاجة إليها، وتعامل مع الأخطاء في الحدود المناسبة. اختبر إغلاق الموارد والمهام التي قد تنتهي بعد إزالة الشاشة حتى لا تحدث تحديثات على واجهة لم تعد موجودة.",
+          "codeExamples": [
+            "final result = await Isolate.run(() => heavyCalculation());"
+          ],
+          "durationMinutes": 15,
+          "quiz": {
+            "id": "quiz_dart_pro_concurrency",
+            "title": "اختبار: التزامن وإدارة المهام",
+            "questions": [
+              {
+                "id": "q_dart_pro_concurrency",
+                "question": "أي آلية تعزل الذاكرة والتنفيذ في Dart؟",
+                "questionAr": "أي آلية تعزل الذاكرة والتنفيذ في Dart؟",
+                "options": [
+                  "Isolate",
+                  "Future فقط",
+                  "List"
+                ],
+                "optionsAr": [
+                  "Isolate",
+                  "Future فقط",
+                  "List"
+                ],
+                "correctIndex": 0,
+                "explanation": "Isolate",
+                "explanationAr": "الإجابة الصحيحة: Isolate"
               }
             ]
           }
